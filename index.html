@@ -562,48 +562,58 @@
 
             <!-- Editorial Interactive Sector Layout -->
             <div class="sectors-editorial-explorer animate-up">
-                <!-- Sector List Navigation -->
-                <div class="sectors-nav-list">
-                    <div class="sector-nav-item active" data-sector="residential">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">القطاع السكني</span>
+                <!-- Sector List Navigation Slider Wrapper -->
+                <div class="sectors-nav-slider-wrapper">
+                    <button class="filter-nav-arrow filter-nav-arrow--prev" id="sectorScrollPrev" aria-label="العودة للقطاعات السابقة">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <div class="filter-nav-track">
+                        <div class="sectors-nav-list" id="sectorsNavList">
+                            <div class="sector-nav-item active" data-sector="residential">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">القطاع السكني</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="commercial">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">القطاع التجاري</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="governmental">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">القطاع الحكومي</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="industrial">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">القطاع الصناعي</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="medical">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">القطاع الصحي</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="educational">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">القطاع التعليمي</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="logistics">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">المستودعات والخدمات اللوجستية</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="public-services">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">المرافق والخدمات العامة</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="airports">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">المطارات والمنشآت الخاصة</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="hospitality">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">الضيافة والفنادق</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="sector-nav-item" data-sector="commercial">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">القطاع التجاري</span>
-                    </div>
-                    <div class="sector-nav-item" data-sector="governmental">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">القطاع الحكومي</span>
-                    </div>
-                    <div class="sector-nav-item" data-sector="industrial">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">القطاع الصناعي</span>
-                    </div>
-                    <div class="sector-nav-item" data-sector="medical">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">القطاع الصحي</span>
-                    </div>
-                    <div class="sector-nav-item" data-sector="educational">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">القطاع التعليمي</span>
-                    </div>
-                    <div class="sector-nav-item" data-sector="logistics">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">المستودعات والخدمات اللوجستية</span>
-                    </div>
-                    <div class="sector-nav-item" data-sector="public-services">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">المرافق والخدمات العامة</span>
-                    </div>
-                    <div class="sector-nav-item" data-sector="airports">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">المطارات والمنشآت الخاصة</span>
-                    </div>
-                    <div class="sector-nav-item" data-sector="hospitality">
-                        <span class="sector-dot"></span>
-                        <span class="sector-nav-title">الضيافة والفنادق</span>
-                    </div>
+                    <button class="filter-nav-arrow filter-nav-arrow--next" id="sectorScrollNext" aria-label="الانتقال للقطاعات التالية">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
                 </div>
 
                 <!-- Sector Detailed Showcase -->
@@ -743,13 +753,23 @@
             </div>
 
             <!-- Architectural Filters -->
-            <div class="projects-filter-bar text-center animate-up">
-                <button class="filter-btn active" data-filter="all">الكل</button>
-                <button class="filter-btn" data-filter="medical">الرعاية الصحية</button>
-                <button class="filter-btn" data-filter="educational">التعليم</button>
-                <button class="filter-btn" data-filter="governmental">القطاع الحكومي</button>
-                <button class="filter-btn" data-filter="industrial_logistics">الصناعي واللوجستي</button>
-                <button class="filter-btn" data-filter="residential_commercial">السكني والتجاري</button>
+            <div class="projects-filter-slider-wrapper text-center animate-up">
+                <button class="filter-nav-arrow filter-nav-arrow--prev" id="projectScrollPrev" aria-label="العودة للفلاتر السابقة">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <div class="filter-nav-track">
+                    <div class="projects-filter-bar" id="projectsFilterBar">
+                        <button class="filter-btn active" data-filter="all">الكل</button>
+                        <button class="filter-btn" data-filter="medical">الرعاية الصحية</button>
+                        <button class="filter-btn" data-filter="educational">التعليم</button>
+                        <button class="filter-btn" data-filter="governmental">القطاع الحكومي</button>
+                        <button class="filter-btn" data-filter="industrial_logistics">الصناعي واللوجستي</button>
+                        <button class="filter-btn" data-filter="residential_commercial">السكني والتجاري</button>
+                    </div>
+                </div>
+                <button class="filter-nav-arrow filter-nav-arrow--next" id="projectScrollNext" aria-label="الانتقال للفلاتر التالية">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
             </div>
 
             <!-- Asymmetric Editorial Gallery -->

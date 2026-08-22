@@ -484,7 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
     entranceElements.forEach(el => {
         let xVal = 0;
         let yVal = 0;
-        
+
         if (el.classList.contains('animate-up')) {
             yVal = 40;
         } else if (el.classList.contains('animate-left')) {
@@ -492,13 +492,13 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (el.classList.contains('animate-right')) {
             xVal = -45;
         }
-        
-        gsap.fromTo(el, 
-            { 
-                opacity: 0, 
-                x: xVal, 
-                y: yVal 
-            }, 
+
+        gsap.fromTo(el,
+            {
+                opacity: 0,
+                x: xVal,
+                y: yVal
+            },
             {
                 opacity: 1,
                 x: 0,
@@ -520,7 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const targetVal = parseInt(stat.getAttribute('data-target'), 10);
         const suffixVal = stat.getAttribute('data-suffix') || '';
         const obj = { value: 0 };
-        
+
         gsap.to(obj, {
             value: targetVal,
             duration: 2.2,
@@ -721,13 +721,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // GSAP Modal Open Animation
         gsap.killTweensOf([projectModal, '.modal-backdrop', '.modal-container']);
-        
+
         projectModal.style.display = 'flex';
-        
+
         gsap.fromTo(projectModal, { opacity: 0 }, { opacity: 1, duration: 0.3 });
         gsap.fromTo('.modal-backdrop', { opacity: 0 }, { opacity: 1, duration: 0.3 });
-        gsap.fromTo('.modal-container', 
-            { opacity: 0, scale: 0.95, y: 30 }, 
+        gsap.fromTo('.modal-container',
+            { opacity: 0, scale: 0.95, y: 30 },
             { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'back.out(1.2)' }
         );
     }
@@ -738,18 +738,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // GSAP Modal Close Animation
         gsap.killTweensOf([projectModal, '.modal-backdrop', '.modal-container']);
-        
-        gsap.to('.modal-container', { 
-            opacity: 0, 
-            scale: 0.95, 
-            y: 30, 
-            duration: 0.35, 
-            ease: 'power2.inOut' 
+
+        gsap.to('.modal-container', {
+            opacity: 0,
+            scale: 0.95,
+            y: 30,
+            duration: 0.35,
+            ease: 'power2.inOut'
         });
         gsap.to('.modal-backdrop', { opacity: 0, duration: 0.3 });
-        gsap.to(projectModal, { 
-            opacity: 0, 
-            duration: 0.3, 
+        gsap.to(projectModal, {
+            opacity: 0,
+            duration: 0.3,
             onComplete: () => {
                 projectModal.style.display = 'none';
                 document.body.style.overflow = ''; // Unlock background scroll
@@ -908,3 +908,88 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+
+/* ====================================================================
+   HORIZONTAL FILTER NAVIGATION SLIDERS
+   Controls horizontal scrolling and arrow states for Sectors and Projects.
+   ==================================================================== */
+
+function setupFilterSlider(wrapperSelector, prevBtnId, nextBtnId, scrollStep = 200) {
+    const wrapper = document.querySelector(wrapperSelector);
+    if (!wrapper) return;
+
+    const track = wrapper.querySelector('.filter-nav-track');
+    const prevBtn = document.getElementById(prevBtnId);
+    const nextBtn = document.getElementById(nextBtnId);
+
+    if (!track || !prevBtn || !nextBtn) return;
+
+    // Scroll helper
+    function scroll(direction) {
+        const amount = direction === 'next' ? -scrollStep : scrollStep;
+        track.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', () => scroll('prev'));
+    nextBtn.addEventListener('click', () => scroll('next'));
+
+    // Update disabled state based on scroll position
+    function updateState() {
+        const sl = track.scrollLeft;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        const threshold = 5;
+
+        // If all items fit on screen with no overflow:
+        if (maxScroll <= threshold) {
+            prevBtn.classList.add('is-disabled');
+            nextBtn.classList.add('is-disabled');
+            return;
+        }
+
+        // In RTL mode, scrollLeft is 0 at start (right) and negative going left towards end
+        const absSL = Math.abs(sl);
+
+        const atStart = absSL <= threshold;
+        const atEnd = absSL >= maxScroll - threshold;
+
+        prevBtn.classList.toggle('is-disabled', atStart);
+        nextBtn.classList.toggle('is-disabled', atEnd);
+    }
+
+    // Auto scroll active filter into view
+    track.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter], [data-sector]');
+        if (btn) {
+            requestAnimationFrame(() => {
+                const trackRect = track.getBoundingClientRect();
+                const btnRect = btn.getBoundingClientRect();
+                if (btnRect.right > trackRect.right) {
+                    track.scrollBy({ left: btnRect.right - trackRect.right + 20, behavior: 'smooth' });
+                } else if (btnRect.left < trackRect.left) {
+                    track.scrollBy({ left: btnRect.left - trackRect.left - 20, behavior: 'smooth' });
+                }
+            });
+        }
+    });
+
+    track.addEventListener('scroll', updateState);
+    window.addEventListener('resize', updateState);
+    window.addEventListener('load', updateState);
+    
+    updateState();
+    setTimeout(updateState, 150);
+    setTimeout(updateState, 500);
+}
+
+// Initialize on DOM ready
+function initFilterSliders() {
+    setupFilterSlider('.sectors-nav-slider-wrapper', 'sectorScrollPrev', 'sectorScrollNext', 180);
+    setupFilterSlider('.projects-filter-slider-wrapper', 'projectScrollPrev', 'projectScrollNext', 200);
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFilterSliders);
+} else {
+    initFilterSliders();
+}

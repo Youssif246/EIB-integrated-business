@@ -1390,6 +1390,7 @@ body::-webkit-scrollbar-thumb {
     margin-bottom: 50px;
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 12px;
 }
@@ -1405,6 +1406,8 @@ body::-webkit-scrollbar-thumb {
     border-radius: 4px;
     cursor: pointer;
     transition: var(--transition-smooth);
+    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .filter-btn:hover {
@@ -1418,6 +1421,91 @@ body::-webkit-scrollbar-thumb {
     color: var(--navy-dark);
     border-color: var(--gold-primary);
     box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+/* --- FILTER NAVIGATION SLIDERS --- */
+.sectors-nav-slider-wrapper,
+.projects-filter-slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    gap: 10px;
+}
+
+.projects-filter-slider-wrapper {
+    margin-bottom: 50px;
+}
+
+.filter-nav-track {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+    min-width: 0;
+}
+
+.filter-nav-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Ensure single row inside sliders with max-content width so track handles scrolling */
+.projects-filter-slider-wrapper .projects-filter-bar,
+.sectors-nav-slider-wrapper .sectors-nav-list {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    margin-bottom: 0;
+    padding: 6px 4px;
+    width: max-content;
+    min-width: 100%;
+    overflow: visible;
+}
+
+.filter-nav-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: rgba(12, 22, 43, 0.75);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: var(--gold-primary);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    font-size: 0.9rem;
+    z-index: 5;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.filter-nav-arrow:hover {
+    background: var(--gold-primary);
+    border-color: var(--gold-primary);
+    color: var(--navy-dark);
+}
+
+.filter-nav-arrow:active {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    color: var(--navy-dark);
+}
+
+.filter-nav-arrow.is-disabled {
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* Hide sectors scroll arrows on desktop since list is a vertical sidebar */
+@media (min-width: 1025px) {
+    .sectors-nav-slider-wrapper .filter-nav-arrow {
+        display: none;
+    }
 }
 
 /* Asymmetric grid portfolio */
@@ -1441,86 +1529,112 @@ body::-webkit-scrollbar-thumb {
 
 .project-item-wrapper.large-span .project-architectural-card {
     aspect-ratio: 21 / 9;
+    min-height: 380px;
 }
 
 .project-architectural-card {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 3;
+    min-height: 340px;
     overflow: hidden;
     border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
     box-shadow: var(--heavy-shadow);
+    cursor: pointer;
 }
 
 .project-img-holder {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
+    z-index: 1;
 }
 
 .project-img-holder img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Cinematic Gradient Overlay (Dark at bottom, clear at top) */
 .project-img-darkener {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to top, rgba(5, 10, 20, 0.95) 10%, rgba(5, 10, 20, 0.5) 50%, rgba(5, 10, 20, 0.1) 100%);
+    background: linear-gradient(to top,
+            rgba(5, 10, 20, 0.96) 0%,
+            rgba(5, 10, 20, 0.8) 35%,
+            rgba(5, 10, 20, 0.2) 70%,
+            rgba(5, 10, 20, 0.05) 100%);
     transition: var(--transition-smooth);
+    z-index: 2;
 }
 
 .project-details-overlay {
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 100%;
-    padding: 40px;
+    right: 0;
+    padding: clamp(20px, 3vw, 32px) clamp(18px, 2.5vw, 28px);
     z-index: 5;
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
+    box-sizing: border-box;
 }
 
+/* Metadata Row (Price Tag) */
 .proj-header {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 12px;
+    justify-content: flex-start;
+    margin-bottom: 10px;
+    width: 100%;
 }
 
 .proj-badge {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--navy-dark);
-    background-color: var(--gold-primary);
-    padding: 3px 12px;
-    border-radius: 2px;
-    letter-spacing: 0.5px;
+    display: none;
 }
 
 .proj-value {
-    font-family: monospace;
-    font-size: 0.85rem;
-    font-weight: 800;
-    color: var(--gold-light);
+    font-family: var(--font-main);
+    font-size: clamp(0.78rem, 1.1vw, 0.88rem);
+    font-weight: 700;
+    color: var(--gold-primary);
+    background: rgba(12, 22, 43, 0.85);
+    padding: 4px 11px;
+    border-radius: 3px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
+/* Project Title */
 .proj-title {
-    font-size: 1.6rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.5rem);
     font-weight: 800;
+    line-height: 1.4;
     color: var(--white);
-    margin-bottom: 8px;
+    margin: 0;
     transition: var(--transition-fast);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
 }
 
 .proj-meta {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
+    display: none;
 }
 
 /* Micro corner crosshair overlays for the technical grid feel */
@@ -1535,29 +1649,29 @@ body::-webkit-scrollbar-thumb {
 }
 
 .technical-corners .tc-1 {
-    top: 15px;
-    right: 15px;
+    top: 12px;
+    right: 12px;
     border-left: none;
     border-bottom: none;
 }
 
 .technical-corners .tc-2 {
-    top: 15px;
-    left: 15px;
+    top: 12px;
+    left: 12px;
     border-right: none;
     border-bottom: none;
 }
 
 .technical-corners .tc-3 {
-    bottom: 15px;
-    right: 15px;
+    bottom: 12px;
+    right: 12px;
     border-left: none;
     border-top: none;
 }
 
 .technical-corners .tc-4 {
-    bottom: 15px;
-    left: 15px;
+    bottom: 12px;
+    left: 12px;
     border-right: none;
     border-top: none;
 }
@@ -1568,7 +1682,11 @@ body::-webkit-scrollbar-thumb {
 }
 
 .project-architectural-card:hover .project-img-darkener {
-    background: linear-gradient(to top, rgba(5, 10, 20, 0.98) 15%, rgba(5, 10, 20, 0.6) 50%, rgba(5, 10, 20, 0.2) 100%);
+    background: linear-gradient(to bottom,
+            rgba(5, 10, 20, 0.82) 0%,
+            rgba(5, 10, 20, 0.2) 30%,
+            rgba(5, 10, 20, 0.65) 60%,
+            rgba(5, 10, 20, 0.98) 100%);
 }
 
 .project-architectural-card:hover .proj-title {
@@ -1576,7 +1694,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .project-architectural-card:hover .technical-corners span {
-    opacity: 0.45;
+    opacity: 0.6;
 }
 
 /* --- QUALITY & SAFETY SECTION --- */
@@ -2035,6 +2153,7 @@ body::-webkit-scrollbar-thumb {
     color: var(--text-secondary);
     line-height: 1.8;
     margin-bottom: 25px;
+    margin-top: 20px;
     max-width: 440px;
 }
 
@@ -2320,8 +2439,50 @@ body::-webkit-scrollbar-thumb {
     }
 
     .sectors-details-panel {
+        aspect-ratio: auto;
+        padding: 24px;
+        justify-content: flex-start;
+    }
+
+    .sectors-details-panel .panel-image-holder {
+        position: relative;
+        width: 100%;
         aspect-ratio: 16 / 9;
-        padding: 30px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .sectors-details-panel .panel-image-holder img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .sectors-details-panel .panel-image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, rgba(12, 22, 43, 0.4) 0%, rgba(12, 22, 43, 0.1) 100%);
+        z-index: 2;
+    }
+
+    .sectors-details-panel .panel-text-content {
+        position: relative;
+        z-index: 3;
+    }
+
+    .sectors-details-panel .panel-title {
+        font-size: 1.6rem;
+        margin: 8px 0 12px;
+    }
+
+    .sectors-details-panel .panel-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 15px;
     }
 
     .why-eib-grid {
@@ -2332,6 +2493,26 @@ body::-webkit-scrollbar-thumb {
     .contact-layout-grid {
         grid-template-columns: 1fr;
         gap: 60px;
+    }
+
+    /* Sectors nav becomes horizontal on tablet */
+    .sectors-editorial-explorer>.sectors-nav-slider-wrapper {
+        grid-column: 1 / -1;
+    }
+
+    .sectors-nav-list {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        width: max-content;
+        overflow: visible;
+    }
+
+    .sectors-nav-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .sector-nav-item {
+        flex-shrink: 0;
     }
 }
 
@@ -2348,6 +2529,11 @@ body::-webkit-scrollbar-thumb {
     .container {
         padding-right: 16px;
         padding-left: 16px;
+    }
+
+    /* Constrain filter nav within mobile viewport */
+    .filter-nav-wrapper {
+        max-width: 100vw;
     }
 
     .section-padding {
@@ -2503,40 +2689,20 @@ body::-webkit-scrollbar-thumb {
         display: flex;
     }
 
-    /* Horizontal scroll slider sectors bar on mobile */
-    .sectors-nav-list {
-        flex-direction: row;
-        overflow-x: auto;
-        padding-bottom: 12px;
-        margin-bottom: 20px;
-        gap: 10px;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .sectors-nav-list::-webkit-scrollbar {
-        display: none;
-    }
-
-    .sector-nav-item {
-        flex-shrink: 0;
-        padding: 10px 18px;
-    }
 
     .sectors-details-panel {
-        aspect-ratio: 4 / 3;
-        padding: 24px;
+        padding: 20px;
     }
 
-    .panel-title {
+    .sectors-details-panel .panel-title {
         font-size: 1.4rem;
-        margin-bottom: 10px;
+        margin: 6px 0 10px;
     }
 
-    .panel-description {
+    .sectors-details-panel .panel-description {
         font-size: 0.9rem;
         line-height: 1.65;
-        margin-bottom: 20px;
+        margin-bottom: 12px;
     }
 
     .why-eib-grid {
@@ -2550,19 +2716,52 @@ body::-webkit-scrollbar-thumb {
     }
 
     .project-item-wrapper.large-span {
-        grid-column: auto;
+        grid-column: span 1;
     }
 
+    .project-architectural-card,
     .project-item-wrapper.large-span .project-architectural-card {
         aspect-ratio: 4 / 3;
+        min-height: 350px;
     }
 
     .project-details-overlay {
-        padding: 25px 20px;
+        padding: 16px;
     }
 
     .proj-title {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
+        -webkit-line-clamp: 3;
+    }
+}
+
+/* Narrow Mobile Devices (320px - 420px) Art Direction */
+@media (max-width: 420px) {
+
+    .project-architectural-card,
+    .project-item-wrapper.large-span .project-architectural-card {
+        aspect-ratio: 1 / 1;
+        min-height: 300px;
+    }
+
+    .project-details-overlay {
+        padding: 14px;
+    }
+
+    .proj-value {
+        font-size: 0.78rem;
+        padding: 2px 7px;
+    }
+
+    .proj-title {
+        font-size: 1.1rem;
+        line-height: 1.35;
+        -webkit-line-clamp: 3;
+    }
+
+    .proj-meta {
+        font-size: 0.78rem;
+        line-height: 1.4;
     }
 
     .quality-safety-grid {
@@ -2645,7 +2844,7 @@ body::-webkit-scrollbar-thumb {
     }
 
     .stats-editorial-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
         gap: 25px;
     }
 
@@ -2837,20 +3036,20 @@ body::-webkit-scrollbar-thumb {
     .modal-body {
         grid-template-columns: 1fr;
     }
-    
+
     .modal-image-wrapper {
         height: 220px;
         min-height: auto;
     }
-    
+
     .modal-image-overlay {
         background: linear-gradient(to top, rgba(12, 22, 43, 0.95) 0%, rgba(12, 22, 43, 0.2) 100%);
     }
-    
+
     .modal-info-wrapper {
         padding: 30px 20px;
     }
-    
+
     .modal-title {
         font-size: 1.3rem;
     }
