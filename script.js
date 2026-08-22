@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
             category: 'medical',
             badge: 'صحي / حكومي',
             value: '1,000,000 ريال',
-            title: 'مستشفى الطلبة بالحرس الوطني بالرياض (قيد الإنشاء)',
+            title: 'مستشفى الطلبة بالحرس الوطني بالرياض',
             meta: 'المالك: الحرس الوطني • الصفة: باطن من باطية، شركة أعمال التكييف',
             img: 'assets/project3.png',
             owner: 'الحرس الوطني',
@@ -976,7 +976,7 @@ function setupFilterSlider(wrapperSelector, prevBtnId, nextBtnId, scrollStep = 2
     track.addEventListener('scroll', updateState);
     window.addEventListener('resize', updateState);
     window.addEventListener('load', updateState);
-    
+
     updateState();
     setTimeout(updateState, 150);
     setTimeout(updateState, 500);

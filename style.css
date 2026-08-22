@@ -1620,16 +1620,18 @@ body::-webkit-scrollbar-thumb {
 
 /* Project Title */
 .proj-title {
-    font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+    font-size: clamp(1.1rem, 1.5vw, 1.45rem);
     font-weight: 800;
     line-height: 1.4;
     color: var(--white);
     margin: 0;
     transition: var(--transition-fast);
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    overflow-wrap: break-word;
+    word-break: break-word;
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
 }
 
@@ -2490,6 +2492,33 @@ body::-webkit-scrollbar-thumb {
         gap: 20px;
     }
 
+    .projects-asymmetric-gallery {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-item-wrapper.large-span {
+        grid-column: span 1;
+    }
+
+    .project-architectural-card,
+    .project-item-wrapper.large-span .project-architectural-card {
+        aspect-ratio: 16 / 10;
+        min-height: 320px;
+    }
+
+    .project-details-overlay {
+        padding: 24px 20px;
+    }
+
+    .proj-title {
+        font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+        line-height: 1.4;
+        -webkit-line-clamp: 3;
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+
     .contact-layout-grid {
         grid-template-columns: 1fr;
         gap: 60px;
@@ -2624,6 +2653,10 @@ body::-webkit-scrollbar-thumb {
 
     .mobile-menu-toggle {
         display: flex;
+    }
+
+    .quality-safety-grid {
+        grid-template-columns: repeat(1, 1fr);
     }
 
     /* Mobile navigation overlay drawer */
@@ -2818,7 +2851,6 @@ body::-webkit-scrollbar-thumb {
 
     /* Shift back to top button slightly up on mobile to clear the WhatsApp widget */
     .back-to-top-btn {
-        bottom: 95px;
         left: 20px;
         width: 40px;
         height: 40px;
