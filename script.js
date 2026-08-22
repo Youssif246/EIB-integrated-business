@@ -1,0 +1,910 @@
+/* ==========================================================================
+   EIB - ELITE INTEGRATED BUSINESS Brand Interactions
+   Features: Services Explorer, Sectors Explorer, Dynamic Counters,
+   Portfolio Filter, Smooth ScrollSpy, Entrance Animations & Validation.
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    /* --- SERVICES DATA --- */
+    const servicesData = {
+        'general-contract': {
+            cat: 'المقاولات والإنشاءات',
+            idx: '01',
+            title: 'المقاولات العامة',
+            desc: 'نقدم حلول مقاولات متكاملة تبدأ من دراسة المشروع والتخطيط وحتى التنفيذ والتسليم، مع إدارة فعالة للوقت والتكلفة والجودة والتنسيق بين مختلف التخصصات.',
+            img: 'assets/service_general.jpg',
+            pills: ['إدارة كاملة', 'BIM COORDINATION', 'تحكم بالوقت والتكلفة']
+        },
+        'civil-const': {
+            cat: 'المقاولات والإنشاءات',
+            idx: '02',
+            title: 'الأعمال المدنية والإنشائية',
+            desc: 'تنفيذ أعمال الخرسانة المسلحة والهياكل والمباني والأعمال المدنية المرتبطة بالمشروع، وفق المخططات والمواصفات المعتمدة ومتطلبات الجودة والسلامة.',
+            img: 'assets/service_civil.jpg',
+            pills: ['أعمال خرسانية', 'هياكل معدنية', 'كود البناء السعودي']
+        },
+        'infra-const': {
+            cat: 'المقاولات والإنشاءات',
+            idx: '03',
+            title: 'أعمال البنية التحتية',
+            desc: 'تنفيذ شبكات المياه والصرف والخدمات والطرق والأعمال المدنية الخارجية والمرافق المرتبطة بالمشروعات والتطوير العمراني.',
+            img: 'assets/infrastructure.jpg',
+            pills: ['شبكات مياه وصرف', 'تأسيس طرق', 'مرافق عامة']
+        },
+        'mep-coordination': {
+            cat: 'الأعمال الكهروميكانيكية',
+            idx: '04',
+            title: 'الأعمال الكهروميكانيكية MEP',
+            desc: 'تنفيذ وتنسيق الأنظمة الكهربائية والميكانيكية والسباكة ضمن منظومة متكاملة تضمن كفاءة التشغيل وسهولة الصيانة وجودة التنفيذ.',
+            img: 'assets/service_mep.jpg',
+            pills: ['أنظمة متكاملة', 'مخططات تنسيقية', 'BIM MODELING']
+        },
+        'electrical-works': {
+            cat: 'الأعمال الكهروميكانيكية',
+            idx: '05',
+            title: 'الأعمال الكهربائية',
+            desc: 'تنفيذ أنظمة القوى والتوزيع والإنارة واللوحات الكهربائية وتمديدات الكابلات والأنظمة المساندة وفق المتطلبات الفنية للمشروع.',
+            img: 'assets/service_electric.jpg',
+            pills: ['لوحات تحكم وقوى', 'شبكات توزيع كهربائي', 'أنظمة إنارة ذكية']
+        },
+        'hvac-works': {
+            cat: 'الأعمال الكهروميكانيكية',
+            idx: '06',
+            title: 'أعمال التكييف والتهوية HVAC',
+            desc: 'تصميم وتنفيذ وتركيب أنظمة التكييف المركزي والتهوية والدكت ووحدات التبريد بما يحقق الراحة الحرارية وكفاءة التشغيل.',
+            img: 'assets/service_hvac.jpg',
+            pills: ['تكييف مركزي Chillers', 'تمديد دكت صاج', 'وحدات معالجة الهواء']
+        },
+        'plumbing-works': {
+            cat: 'الأعمال الكهروميكانيكية',
+            idx: '07',
+            title: 'السباكة وشبكات المياه',
+            desc: 'تنفيذ شبكات تغذية المياه والصرف الصحي والمضخات والخزانات والتمديدات الصحية بكفاءة واعتمادية عالية.',
+            img: 'assets/service_plumbing.jpg',
+            pills: ['مضخات وخزانات', 'شبكات تغذية وصرف', 'اعتمادية تشغيلية عالية']
+        },
+        'fire-fighting': {
+            cat: 'الأعمال الكهروميكانيكية',
+            idx: '08',
+            title: 'أنظمة مكافحة الحريق',
+            desc: 'تنفيذ شبكات الرش الآلي، مضخات الحريق، الهوزريل والأنظمة المرتبطة بالحماية من الحريق وفق متطلبات المشروع والاشتراطات المعتمدة والـ NFPA.',
+            img: 'assets/service_fire.jpg',
+            pills: ['رشاشات مياه آلية', 'مضخات حريق معتمدة', 'كود الدفاع المدني']
+        },
+        'interior-finishes': {
+            cat: 'التشطيبات',
+            idx: '09',
+            title: 'التشطيبات الداخلية',
+            desc: 'تنفيذ أعمال الجبس والدهانات والأرضيات والأسقف والديكورات والأعمال الخشبية والإضاءة والتفاصيل الداخلية بمستوى عالٍ من الجودة والفخامة.',
+            img: 'assets/service_interior.jpg',
+            pills: ['فخامة وجودة', 'ديكورات جبسية وخشبية', 'إضاءات فنية مدروسة']
+        },
+        'exterior-finishes': {
+            cat: 'التشطيبات',
+            idx: '10',
+            title: 'التشطيبات الخارجية والواجهات',
+            desc: 'تنفيذ واجهات الحجر والكلادينج والزجاج والدهانات الخارجية والعزل والتفاصيل المعمارية لإبراز هوية المبنى وتحسين أدائه ومظهره.',
+            img: 'assets/service_exterior.jpg',
+            pills: ['تركيب واجهات حجر', 'تغطية كلادينج وزجاج', 'عزل حراري ورطوبة']
+        },
+        'project-mgmt': {
+            cat: 'الإدارة والخدمات المتخصصة',
+            idx: '11',
+            title: 'إدارة المشاريع',
+            desc: 'إدارة متكاملة تشمل التخطيط والجدولة والتنسيق والمتابعة وضبط التكلفة والتقارير ومراقبة الإنجاز حتى التسليم النهائي.',
+            img: 'assets/service_mgmt.jpg',
+            pills: ['تخطيط وجدولة زمنية', 'مراقبة ميزانية وتكاليف', 'إشراف ومطابقة فنية']
+        },
+        'supply-chain': {
+            cat: 'الإدارة والخدمات المتخصصة',
+            idx: '12',
+            title: 'المشتريات وسلاسل الإمداد',
+            desc: 'إدارة عمليات توريد المواد والمعدات، وتأهيل الموردين، ومتابعة الاعتمادات والتسليم لضمان استمرارية المشروع وتقليل مخاطر التأخير.',
+            img: 'assets/service_supply.jpg',
+            pills: ['توريد خامات هندسية', 'تأهيل وفحص الموردين', 'إمدادات مستمرة آمنة']
+        },
+        'qa-qc': {
+            cat: 'الإدارة والخدمات المتخصصة',
+            idx: '13',
+            title: 'الجودة وضبط الجودة QA/QC',
+            desc: 'تطبيق خطط الجودة والفحوصات والتوثيق ومتابعة الأعمال والمواد لضمان مطابقتها للمخططات والمواصفات ومتطلبات العميل.',
+            img: 'assets/service_qaqc.jpg',
+            pills: ['أكواد جودة صارمة', 'فحوصات معملية وموقعية', 'توثيق هندسي شامل']
+        },
+        'hse-management': {
+            cat: 'الإدارة والخدمات المتخصصة',
+            idx: '14',
+            title: 'الصحة والسلامة والبيئة HSE',
+            desc: 'إدارة مخاطر مواقع العمل وتطبيق إجراءات السلامة والوقاية لحماية العاملين والممتلكات ودعم بيئة عمل آمنة ومنظمة.',
+            img: 'assets/service_hse.jpg',
+            pills: ['صفر حوادث', 'معدات حماية شخصية', 'تدريب مستمر للعمالة']
+        },
+        'operation-maintenance': {
+            cat: 'الإدارة والخدمات المتخصصة',
+            idx: '15',
+            title: 'الصيانة والتشغيل',
+            desc: 'تقديم خدمات الصيانة الوقائية والتصحيحية والتشغيل للأنظمة والمرافق بما يساعد على استمرارية الأداء وإطالة العمر التشغيلي للأصول.',
+            img: 'assets/maintenance_and_operation.png',
+            pills: ['صيانة وقائية دورية', 'تشغيل مرافق هندسية', 'استجابة سريعة للأعطال']
+        },
+        'value-eng': {
+            cat: 'الإدارة والخدمات المتخصصة',
+            idx: '16',
+            title: 'الهندسة القيمية',
+            desc: 'دراسة الحلول الفنية والبدائل التي تساعد على خفض التكلفة وتحسين الكفاءة دون التأثير على الجودة أو متطلبات الأداء الأساسية للمشروع.',
+            img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fitw=png0&h=800&q=80',
+            pills: ['بدائل ذكية فعالة', 'تخفيض التكلفة الإنشائية', 'استدامة ورفع كفاءة']
+        }
+    };
+
+    /* --- SECTORS DATA --- */
+    const sectorsData = {
+        'residential': {
+            idx: 'SECTOR ANALYSIS — S-01',
+            title: 'القطاع السكني',
+            desc: 'تنفيذ الفلل والمجمعات السكنية والمباني متعددة الوحدات، بما يشمل الأعمال الإنشائية والكهروميكانيكية والتشطيبات المتكاملة.',
+            img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fitw=png0&h=800&q=80'
+        },
+        'commercial': {
+            idx: 'SECTOR ANALYSIS — S-02',
+            title: 'القطاع التجاري',
+            desc: 'حلول متكاملة للمباني التجارية والمكاتب والمعارض والمراكز والمجمعات، مع التركيز على الجودة وسرعة التنفيذ والجاهزية التشغيلية.',
+            img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fitw=png0&h=800&q=80'
+        },
+        'governmental': {
+            idx: 'SECTOR ANALYSIS — S-03',
+            title: 'القطاع الحكومي',
+            desc: 'تنفيذ وتأهيل المباني والمرافق الحكومية وفق المتطلبات الفنية والتنظيمية، مع الالتزام بإدارة الجودة السلامة والبرامج الزمنية.',
+            img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fitw=png0&h=800&q=80'
+        },
+        'industrial': {
+            idx: 'SECTOR ANALYSIS — S-04',
+            title: 'القطاع الصناعي',
+            desc: 'تنفيذ الأعمال المدنية والكهروميكانيكية والمرافق والخدمات للمصانع والمنشآت الصناعية والمستودعات وبيئات التشغيل المختلفة.',
+            img: 'assets/industrial_sector.png'
+        },
+        'medical': {
+            idx: 'SECTOR ANALYSIS — S-05',
+            title: 'القطاع الصحي',
+            desc: 'تنفيذ وتأهيل المستشفيات والمراكز الصحية والعيادات، مع التركيز على موثوقية الأنظمة الكهروميكانيكية والخدمات الحيوية.',
+            img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fitw=png0&h=800&q=80'
+        },
+        'educational': {
+            idx: 'SECTOR ANALYSIS — S-06',
+            title: 'القطاع التعليمي',
+            desc: 'تنفيذ المدارس والكليات والمرافق التعليمية من الأعمال المدنية وحتى الأنظمة الكهروميكانيكية والتشطيبات والتجهيزات.',
+            img: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fitw=png0&h=800&q=80'
+        },
+        'logistics': {
+            idx: 'SECTOR ANALYSIS — S-07',
+            title: 'المستودعات والخدمات اللوجستية',
+            desc: 'تنفيذ المستودعات والمخازن ومرافق الدعم اللوجستي مع مراعاة كفاءة الحركة والتخزين والسلامة ومتطلبات التشغيل.',
+            img: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fitw=png0&h=800&q=80'
+        },
+        'public-services': {
+            idx: 'SECTOR ANALYSIS — S-08',
+            title: 'المرافق والخدمات العامة',
+            desc: 'تنفيذ وتأهيل البلديات والمباني الخدمية والمرافق العامة والأعمال المرتبطة بالبنية التحتية والخدمات الفنية.',
+            img: 'https://images.unsplash.com/photo-1473163928189-364b2c4e1135?auto=format&fitw=png0&h=800&q=80'
+        },
+        'airports': {
+            idx: 'SECTOR ANALYSIS — S-09',
+            title: 'المطارات والمنشآت الخاصة',
+            desc: 'تنفيذ الأعمال الإنشائية والكهروميكانيكية والتشطيبات للمرافق ذات المتطلبات التشغيلية والفنية الخاصة.',
+            img: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fitw=png0&h=800&q=80'
+        },
+        'hospitality': {
+            idx: 'SECTOR ANALYSIS — S-10',
+            title: 'الضيافة والفنادق',
+            desc: 'تنفيذ وتجديد الفنادق ومرافق الضيافة، مع حلول متكاملة للتشطيبات الفاخرة وMEP والمطابخ والخدمات الفنية.',
+            img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fitw=png0&h=800&q=80'
+        }
+    };
+
+    /* --- PROJECTS DATA (STRUCTURED PORTFOLIO) --- */
+    const projectsData = [
+        {
+            id: 'project-madinah-hospital',
+            category: 'medical',
+            badge: 'صحي / حكومي',
+            value: '73,000,000 ريال',
+            title: 'أعمال الكهروميكانيك مستشفى المدينة المنورة - 500 سرير',
+            meta: 'المالك: وزارة الصحة • الصفة: مقاول من الباطن للأعمال الكهروميكانيكية',
+            img: 'assets/project1.png',
+            owner: 'وزارة الصحة',
+            role: 'مقاول من الباطن للأعمال الكهروميكانيكية',
+            location: 'المدينة المنورة'
+        },
+        {
+            id: 'project-durra-riyadh',
+            category: 'residential_commercial',
+            badge: 'سكني وتجاري',
+            value: '33,000,000 ريال',
+            title: 'أعمال فلل كاملة - درة الرياض',
+            meta: 'المالك: الشيخ صالح كامل • الصفة: مقاول باطن',
+            img: 'assets/project2.png',
+            owner: 'الشيخ صالح كامل',
+            role: 'مقاول باطن',
+            location: 'الرياض'
+        },
+        {
+            id: 'project-student-hospital',
+            category: 'medical',
+            badge: 'صحي / حكومي',
+            value: '1,000,000 ريال',
+            title: 'مستشفى الطلبة بالحرس الوطني بالرياض (قيد الإنشاء)',
+            meta: 'المالك: الحرس الوطني • الصفة: باطن من باطية، شركة أعمال التكييف',
+            img: 'assets/project3.png',
+            owner: 'الحرس الوطني',
+            role: 'باطن من باطية، شركة أعمال التكييف',
+            location: 'الرياض'
+        },
+        {
+            id: 'project-najran-college',
+            category: 'educational',
+            badge: 'تعليمي / حكومي',
+            value: '45,500,000 ريال',
+            title: 'أعمال الكهروميكانيك كلية المجتمع بنجران',
+            meta: 'المالك: وزارة التعليم العالي • الصفة: مقاول باطن',
+            img: 'assets/project4.png',
+            owner: 'وزارة التعليم العالي',
+            role: 'مقاول باطن',
+            location: 'نجران'
+        },
+        {
+            id: 'project-albaha-college',
+            category: 'educational',
+            badge: 'تعليمي / حكومي',
+            value: '8,465,000 ريال',
+            title: 'أعمال الكهروميكانيك كلية التقنية بالباحة',
+            meta: 'المالك: المعهد التقني والفني • الصفة: مقاول باطن',
+            img: 'assets/project5.png',
+            owner: 'المعهد التقني والفني',
+            role: 'مقاول باطن',
+            location: 'الباحة'
+        },
+        {
+            id: 'project-asir-college',
+            category: 'educational',
+            badge: 'تعليمي / حكومي',
+            value: '2,000,000 ريال',
+            title: 'كلية التقنية بعسير',
+            meta: 'المالك: المؤسسة العامة للتدريب المهني • الصفة: مقاول باطن أعمال الخرسانة',
+            img: 'assets/project6.png',
+            owner: 'المؤسسة العامة للتدريب المهني',
+            role: 'مقاول باطن أعمال الخرسانة',
+            location: 'عسير'
+        },
+        {
+            id: 'project-buraidah-court',
+            category: 'governmental',
+            badge: 'حكومي',
+            value: '1,819,000 ريال',
+            title: 'مجمع محاكم بريدة (تركيب أعمال التكييف)',
+            meta: 'المالك: وزارة العدل • الصفة: مقاول باطن',
+            img: 'assets/project7.png',
+            owner: 'وزارة العدل',
+            role: 'مقاول باطن',
+            location: 'بريدة'
+        },
+        {
+            id: 'project-dawadmi-pharmacy',
+            category: 'industrial_logistics',
+            badge: 'صناعي ولوجستي',
+            value: '200,000 ريال',
+            title: 'مستودعات الأدوية بالدوادمي (أعمال التكييف)',
+            meta: 'المالك: وزارة الصحة • الصفة: مقاول باطن',
+            img: 'assets/project8.png',
+            owner: 'وزارة الصحة',
+            role: 'مقاول باطن',
+            location: 'الدوادمي'
+        },
+        {
+            id: 'project-alrass-municipality',
+            category: 'governmental',
+            badge: 'حكومي',
+            value: '1,700,000 ريال',
+            title: 'بلدية الرس (أعمال تكييف وصحي وكهرباء)',
+            meta: 'المالك: وزارة البلدية • الصفة: مقاول باطن',
+            img: 'assets/project9.png',
+            owner: 'وزارة البلدية',
+            role: 'مقاول باطن',
+            location: 'الرس'
+        },
+        {
+            id: 'project-alasyah-municipality',
+            category: 'governmental',
+            badge: 'حكومي',
+            value: '1,950,000 ريال',
+            title: 'بلدية الأسياح (أعمال تكييف وصحي وكهرباء)',
+            meta: 'المالك: وزارة البلديات والقرويات • الصفة: مقاول باطن',
+            img: 'assets/project10.png',
+            owner: 'وزارة البلديات والقرويات',
+            role: 'مقاول باطن',
+            location: 'الأسياح'
+        },
+        {
+            id: 'project-sajir-clinic',
+            category: 'medical',
+            badge: 'صحي',
+            value: '215,000 ريال',
+            title: 'العيادات الخارجية بساجر (أعمال الدكيت الداخلي)',
+            meta: 'المالك: وزارة الصحة • الصفة: مقاول باطن',
+            img: 'assets/project11.png',
+            owner: 'وزارة الصحة',
+            role: 'مقاول باطن',
+            location: 'ساجر'
+        },
+        {
+            id: 'project-umluj-hospital',
+            category: 'medical',
+            badge: 'صحي / حكومي',
+            value: '1,750,000 ريال',
+            title: 'مستشفى أملج العام',
+            meta: 'المالك: وزارة الصحة • الصفة: مقاول باطن',
+            img: 'assets/project15.png',
+            owner: 'وزارة الصحة',
+            role: 'مقاول باطن',
+            location: 'أملج'
+        },
+        {
+            id: 'project-dammam-factory',
+            category: 'industrial_logistics',
+            badge: 'صناعي',
+            value: '1,050,000 ريال',
+            title: 'مصنع جنرال بالدمام (أعمال التكييف)',
+            meta: 'المالك: مصنع جنرال • الصفة: مقاول باطن',
+            img: 'assets/project13.png',
+            owner: 'مصنع جنرال',
+            role: 'مقاول باطن',
+            location: 'الدمام'
+        },
+        {
+            id: 'project-pnu-hvac',
+            category: 'educational',
+            badge: 'تعليمي / حكومي',
+            value: '300,000 ريال',
+            title: 'أعمال التكييف بمبنى 14 جامعة الأميرة نورة',
+            meta: 'المالك: الجامعة • الصفة: مقاول باطن',
+            img: 'assets/project14.png',
+            owner: 'الجامعة',
+            role: 'مقاول باطن',
+            location: 'الرياض'
+        },
+        {
+            id: 'project-alrabie-factory',
+            category: 'industrial_logistics',
+            badge: 'صناعي',
+            value: '480,000 ريال',
+            title: 'مصنع الربيع (أعمال التكييف)',
+            meta: 'المالك: خاص • الصفة: مقاول باطن',
+            img: 'assets/project14.png',
+            owner: 'خاص',
+            role: 'مقاول باطن',
+            location: ''
+        }
+    ];
+
+
+    /* --- MOBILE MENU DRAWER --- */
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    if (menuToggle && navMenu) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close side menu drawer on link select
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    }
+
+
+    /* --- STICKY HEADER & SCROLL PROGRESS --- */
+    const header = document.getElementById('mainHeader');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const backToTopBtn = document.getElementById('backToTopBtn');
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+        // Sticky Header styling transitions
+        if (scrollTop > 80) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+
+        // Scroll progress indicator width updates
+        if (scrollProgress && totalHeight > 0) {
+            const scrolledPercentage = (scrollTop / totalHeight) * 100;
+            scrollProgress.style.width = scrolledPercentage + '%';
+        }
+
+        // Back to top button visibility threshold trigger
+        if (backToTopBtn) {
+            if (scrollTop > 500) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        }
+    });
+
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+
+    /* --- SCROLLSPY (ACTIVE LINK ON SCROLL) --- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-menu a');
+
+    function activateScrollSpy() {
+        const scrollPosition = window.scrollY + 180; //Offset for sticky bar header
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }
+    window.addEventListener('scroll', activateScrollSpy);
+
+
+    /* --- GSAP ANIMATION SYSTEM --- */
+    // Register GSAP ScrollTrigger Plugin
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Scroll Entrance Animations
+    const entranceElements = document.querySelectorAll('.animate-up, .animate-left, .animate-right');
+    entranceElements.forEach(el => {
+        let xVal = 0;
+        let yVal = 0;
+        
+        if (el.classList.contains('animate-up')) {
+            yVal = 40;
+        } else if (el.classList.contains('animate-left')) {
+            xVal = 45;
+        } else if (el.classList.contains('animate-right')) {
+            xVal = -45;
+        }
+        
+        gsap.fromTo(el, 
+            { 
+                opacity: 0, 
+                x: xVal, 
+                y: yVal 
+            }, 
+            {
+                opacity: 1,
+                x: 0,
+                y: 0,
+                duration: 0.85,
+                ease: 'power2.out',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 90%',
+                    toggleActions: 'play none none none'
+                }
+            }
+        );
+    });
+
+    // Counting Stats Animation
+    const counterNumbers = document.querySelectorAll('.stat-big-num');
+    counterNumbers.forEach(stat => {
+        const targetVal = parseInt(stat.getAttribute('data-target'), 10);
+        const suffixVal = stat.getAttribute('data-suffix') || '';
+        const obj = { value: 0 };
+        
+        gsap.to(obj, {
+            value: targetVal,
+            duration: 2.2,
+            ease: 'power1.out',
+            scrollTrigger: {
+                trigger: stat,
+                start: 'top 95%',
+                toggleActions: 'play none none none'
+            },
+            onUpdate: () => {
+                stat.textContent = Math.floor(obj.value) + suffixVal;
+            },
+            onComplete: () => {
+                stat.textContent = targetVal + suffixVal;
+            }
+        });
+    });
+
+
+    /* --- SERVICES EXPLORER NAVIGATION INTERACTIVE LOGIC --- */
+    const catTabButtons = document.querySelectorAll('.cat-tab-btn');
+    const serviceListItems = document.querySelectorAll('.service-list-item');
+
+    // Switch Category Tabs
+    catTabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Deactivate other tabs
+            catTabButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const targetCategory = btn.getAttribute('data-category');
+
+            // Switch active sub list
+            const subLists = document.querySelectorAll('.services-sub-list');
+            subLists.forEach(list => {
+                list.classList.remove('active');
+            });
+
+            const activeList = document.getElementById(`list-${targetCategory}`);
+            if (activeList) {
+                activeList.classList.add('active');
+
+                // Automatically select first service item in the newly active category list
+                const firstItem = activeList.querySelector('.service-list-item');
+                if (firstItem) {
+                    firstItem.click();
+                }
+            }
+        });
+    });
+
+    // Switch Service Item Display Content
+    serviceListItems.forEach(item => {
+        item.addEventListener('click', () => {
+            // Remove active status from all service list items
+            serviceListItems.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+
+            const serviceKey = item.getAttribute('data-service');
+            const data = servicesData[serviceKey];
+
+            if (data) {
+                const displayPanel = document.querySelector('.explorer-display-panel');
+
+                // Kill ongoing animations
+                gsap.killTweensOf(displayPanel);
+
+                // Smooth GSAP transition out, update content, then transition in
+                gsap.to(displayPanel, {
+                    opacity: 0.1,
+                    y: 8,
+                    duration: 0.15,
+                    onComplete: () => {
+                        document.getElementById('serviceDetailCat').textContent = data.cat;
+                        document.getElementById('serviceDetailIdx').textContent = data.idx;
+                        document.getElementById('serviceDetailTitle').textContent = data.title;
+                        document.getElementById('serviceDetailDesc').textContent = data.desc;
+                        document.getElementById('serviceDetailImg').setAttribute('src', data.img);
+                        document.getElementById('serviceDetailImg').setAttribute('alt', data.title);
+
+                        // Update pills
+                        const pillsContainer = displayPanel.querySelector('.display-technical-labels');
+                        pillsContainer.innerHTML = '';
+                        data.pills.forEach(pillText => {
+                            const pill = document.createElement('span');
+                            pill.className = 'tech-item-pill';
+                            pill.textContent = pillText;
+                            pillsContainer.appendChild(pill);
+                        });
+
+                        gsap.to(displayPanel, {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.35,
+                            ease: 'power2.out'
+                        });
+                    }
+                });
+            }
+        });
+    });
+
+
+    /* --- MOBILE ACCORDIONS TOGGLE LOGIC --- */
+    const mobileAccHeaders = document.querySelectorAll('.mobile-accordion-header');
+
+    mobileAccHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const accordionGroup = header.parentElement;
+            const contentPanel = accordionGroup.querySelector('.mobile-accordion-content');
+            const icon = header.querySelector('i');
+
+            // Toggle active status
+            const isActive = contentPanel.classList.toggle('active');
+
+            if (isActive) {
+                icon.style.transform = 'rotate(180deg)';
+                contentPanel.style.maxHeight = '1000px';
+                contentPanel.style.padding = '20px';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+                contentPanel.style.maxHeight = '0';
+                contentPanel.style.padding = '0 20px';
+            }
+        });
+    });
+
+
+    /* --- SECTORS EXPLORER LOGIC --- */
+    const sectorNavItems = document.querySelectorAll('.sector-nav-item');
+
+    sectorNavItems.forEach(item => {
+        item.addEventListener('click', () => {
+            sectorNavItems.forEach(i => i.classList.remove('active'));
+            item.classList.add('active');
+
+            const sectorKey = item.getAttribute('data-sector');
+            const data = sectorsData[sectorKey];
+
+            if (data) {
+                const detailsPanel = document.querySelector('.sectors-details-panel');
+
+                detailsPanel.style.opacity = '0.3';
+                detailsPanel.style.transform = 'scale(0.98)';
+
+                setTimeout(() => {
+                    document.getElementById('sectorTechLabel').textContent = data.idx;
+                    document.getElementById('sectorTitle').textContent = data.title;
+                    document.getElementById('sectorDesc').textContent = data.desc;
+                    document.getElementById('sectorImg').setAttribute('src', data.img);
+                    document.getElementById('sectorImg').setAttribute('alt', data.title);
+
+                    detailsPanel.style.opacity = '1';
+                    detailsPanel.style.transform = 'scale(1)';
+                }, 250);
+            }
+        });
+    });
+    /* --- DYNAMIC PROJECTS RENDERING --- */
+    const projectsGallery = document.querySelector('.projects-asymmetric-gallery');
+
+    // Project Details Modal Elements
+    const projectModal = document.getElementById('projectModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+
+    function openProjectModal(projectId) {
+        const project = projectsData.find(p => p.id === projectId);
+        if (!project || !projectModal) return;
+
+        document.getElementById('modalProjectImg').setAttribute('src', project.img);
+        document.getElementById('modalProjectImg').setAttribute('alt', project.title);
+
+        let arabicCategory = 'مشاريع كهروميكانيكية';
+        if (project.category === 'medical') arabicCategory = 'الرعاية الصحية';
+        else if (project.category === 'educational') arabicCategory = 'التعليم';
+        else if (project.category === 'governmental') arabicCategory = 'القطاع الحكومي';
+        else if (project.category === 'industrial_logistics') arabicCategory = 'الصناعي واللوجستي';
+        else if (project.category === 'residential_commercial') arabicCategory = 'السكني والتجاري';
+
+        document.getElementById('modalProjectCategory').textContent = arabicCategory;
+        document.getElementById('modalProjectTitle').textContent = project.title;
+        document.getElementById('modalProjectOwner').textContent = project.owner || '-';
+        document.getElementById('modalProjectRole').textContent = project.role || '-';
+        document.getElementById('modalProjectValue').textContent = project.value || '-';
+
+        const locContainer = document.getElementById('modalProjectLocationContainer');
+        const locValue = document.getElementById('modalProjectLocation');
+        if (project.location) {
+            locContainer.style.display = 'flex';
+            locValue.textContent = project.location;
+        } else {
+            locContainer.style.display = 'none';
+        }
+
+        document.body.style.overflow = 'hidden'; // Lock background scroll
+        projectModal.setAttribute('aria-hidden', 'false');
+
+        // GSAP Modal Open Animation
+        gsap.killTweensOf([projectModal, '.modal-backdrop', '.modal-container']);
+        
+        projectModal.style.display = 'flex';
+        
+        gsap.fromTo(projectModal, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+        gsap.fromTo('.modal-backdrop', { opacity: 0 }, { opacity: 1, duration: 0.3 });
+        gsap.fromTo('.modal-container', 
+            { opacity: 0, scale: 0.95, y: 30 }, 
+            { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'back.out(1.2)' }
+        );
+    }
+
+    function closeProjectModal() {
+        if (!projectModal) return;
+        projectModal.setAttribute('aria-hidden', 'true');
+
+        // GSAP Modal Close Animation
+        gsap.killTweensOf([projectModal, '.modal-backdrop', '.modal-container']);
+        
+        gsap.to('.modal-container', { 
+            opacity: 0, 
+            scale: 0.95, 
+            y: 30, 
+            duration: 0.35, 
+            ease: 'power2.inOut' 
+        });
+        gsap.to('.modal-backdrop', { opacity: 0, duration: 0.3 });
+        gsap.to(projectModal, { 
+            opacity: 0, 
+            duration: 0.3, 
+            onComplete: () => {
+                projectModal.style.display = 'none';
+                document.body.style.overflow = ''; // Unlock background scroll
+            }
+        });
+    }
+
+    if (modalCloseBtn && modalBackdrop) {
+        modalCloseBtn.addEventListener('click', closeProjectModal);
+        modalBackdrop.addEventListener('click', closeProjectModal);
+    }
+
+    // Close modal on Escape key press
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projectModal && projectModal.style.display === 'flex') {
+            closeProjectModal();
+        }
+    });
+
+    if (projectsGallery && typeof projectsData !== 'undefined') {
+        projectsGallery.innerHTML = projectsData.map(project => `
+            <div class="project-item-wrapper" data-category="${project.category}" data-id="${project.id}">
+                <div class="project-architectural-card">
+                    <div class="project-img-holder">
+                        <img src="${project.img}" alt="${project.title}" loading="lazy">
+                        <div class="project-img-darkener"></div>
+                    </div>
+                    <div class="project-details-overlay">
+                        <div class="proj-header">
+                            <span class="proj-badge">${project.badge}</span>
+                            <span class="proj-value">${project.value}</span>
+                        </div>
+                        <h3 class="proj-title">${project.title}</h3>
+                        <p class="proj-meta">${project.meta}</p>
+                    </div>
+                    <div class="technical-corners">
+                        <span class="tc-1"></span><span class="tc-2"></span>
+                        <span class="tc-3"></span><span class="tc-4"></span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+        // Bind click events to dynamically rendered cards
+        const projectCards = projectsGallery.querySelectorAll('.project-item-wrapper');
+        projectCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const projectId = card.getAttribute('data-id');
+                openProjectModal(projectId);
+            });
+        });
+    }
+
+    /* --- PROJECTS PORTFOLIO CATEGORY FILTERS --- */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filterClass = btn.getAttribute('data-filter');
+            const projectItems = document.querySelectorAll('.project-item-wrapper');
+
+            projectItems.forEach(item => {
+                const category = item.getAttribute('data-category');
+
+                if (filterClass === 'all' || category === filterClass) {
+                    item.classList.remove('hide');
+                    setTimeout(() => {
+                        item.style.transform = 'scale(1)';
+                        item.style.opacity = '1';
+                    }, 50);
+                } else {
+                    item.style.transform = 'scale(0.9)';
+                    item.style.opacity = '0';
+                    setTimeout(() => {
+                        item.classList.add('hide');
+                    }, 400);
+                }
+            });
+        });
+    });
+
+
+    /* --- CONTACT FORM VALIDATION & SUBMISSION --- */
+    const contactForm = document.getElementById('contactForm');
+    const successAlert = document.getElementById('successAlert');
+
+    if (contactForm && successAlert) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Input Elements
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const messageInput = document.getElementById('message');
+
+            let formIsValid = true;
+
+            // Name Check
+            if (!nameInput.value.trim()) {
+                nameInput.closest('.form-input-container').classList.add('error');
+                formIsValid = false;
+            } else {
+                nameInput.closest('.form-input-container').classList.remove('error');
+            }
+
+            // Email Check (Regex validation)
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailInput.value.trim() || !emailRegex.test(emailInput.value)) {
+                emailInput.closest('.form-input-container').classList.add('error');
+                formIsValid = false;
+            } else {
+                emailInput.closest('.form-input-container').classList.remove('error');
+            }
+
+            // Saudi Phone Check (Starts with 05 or 5 or +9665, total digits 9 or 10)
+            const phoneValClean = phoneInput.value.replace(/\s+/g, '');
+            const phoneRegex = /^(05|5|\+9665)[0-9]{8}$/;
+            if (!phoneInput.value.trim() || !phoneRegex.test(phoneValClean)) {
+                phoneInput.closest('.form-input-container').classList.add('error');
+                formIsValid = false;
+            } else {
+                phoneInput.closest('.form-input-container').classList.remove('error');
+            }
+
+            // Message Content Check
+            if (!messageInput.value.trim()) {
+                messageInput.closest('.form-input-container').classList.add('error');
+                formIsValid = false;
+            } else {
+                messageInput.closest('.form-input-container').classList.remove('error');
+            }
+
+            if (formIsValid) {
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = 'جاري إرسال الطلب... <i class="fa-solid fa-spinner fa-spin"></i>';
+
+                setTimeout(() => {
+                    // Hide Form and reveal custom premium success screen overlay
+                    contactForm.style.display = 'none';
+                    successAlert.classList.add('show');
+
+                    console.log('Form data submitted:', {
+                        name: nameInput.value,
+                        email: emailInput.value,
+                        phone: phoneInput.value,
+                        message: messageInput.value
+                    });
+                }, 1600);
+            }
+        });
+    }
+
+});
