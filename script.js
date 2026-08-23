@@ -135,6 +135,206 @@ document.addEventListener('DOMContentLoaded', () => {
             desc: 'دراسة الحلول الفنية والبدائل التي تساعد على خفض التكلفة وتحسين الكفاءة دون التأثير على الجودة أو متطلبات الأداء الأساسية للمشروع.',
             img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fitw=png0&h=800&q=80',
             pills: ['بدائل ذكية فعالة', 'تخفيض التكلفة الإنشائية', 'استدامة ورفع كفاءة']
+        },
+        'bridge-construction': {
+            cat: 'الجسور',
+            idx: '17',
+            title: 'تنفيذ الجسور الخرسانية والمعدنية',
+            desc: 'إنشاء وتشييد الجسور بمختلف الهياكل الخرسانية مسبقة الصب أو المصبوبة في الموقع، والجسور المعدنية ذات الكفاءة الإنشائية العالية.',
+            img: 'assets/service_bridges1.png',
+            pills: ['جسور خرسانية', 'هياكل معدنية', 'صب في الموقع', 'مسبقة الصنع']
+        },
+        'bridge-foundations': {
+            cat: 'الجسور',
+            idx: '18',
+            title: 'أعمال الأساسات والخوازيق والقواعد والركائز',
+            desc: 'حفر وتنفيذ الأساسات العميقة والخوازيق (Piles) والقواعد البيتونية وركائز الجسور لضمان استقرار الهياكل ونقل الأحمال بأمان.',
+            img: 'assets/service_bridges2.png',
+            pills: ['أساسات عميقة', 'خوازيق الجسور', 'قواعد خرسانية', 'ركائز دعم']
+        },
+        'bridge-girders': {
+            cat: 'الجسور',
+            idx: '19',
+            title: 'تنفيذ الكمرات والبلاطات وأجزاء الهيكل الحامل',
+            desc: 'تركيب الكمرات (Girders) الحاملة بمختلف الأوزان والفتحات، وتنفيذ بلاطات الأسطح لربط أجزاء الجسر الإنشائية.',
+            img: 'assets/service_bridges3.png',
+            pills: ['كمرات رئيسية', 'بلاطات إنشائية', 'ربط الهياكل', 'توزيع الأحمال']
+        },
+        'bridge-finishes': {
+            cat: 'الجسور',
+            idx: '20',
+            title: 'أعمال الحواجز والتمددات والعزل والتشطيبات',
+            desc: 'تركيب فواصل التمدد المرنة، وحواجز الحماية الجانبية، وعزل الأسطح لمنع تسرب المياه، وتجهيز أعمال الرصف والإنهاء.',
+            img: 'assets/service_bridges4.png',
+            pills: ['فواصل تمدد', 'hوائل سلامة', 'عزل رطوبة', 'رصف إسفلت']
+        },
+        'bridge-coordination': {
+            cat: 'الجسور',
+            idx: '21',
+            title: 'تنسيق الأعمال المدنية والكهروميكانيكية المرتبطة',
+            desc: 'تكامل المسارات المدنية مع الأنظمة الكهربائية والإضاءة وشبكات تصريف مياه الأمطار وتمديد الخدمات الخاصة بالجسر.',
+            img: 'assets/service_bridges5.png',
+            pills: ['تنسيق الخدمات', 'إنارة الجسور', 'تصريف مياه', 'أنظمة ذكية']
+        },
+        'bridge-management': {
+            cat: 'الجسور',
+            idx: '22',
+            title: 'إدارة التنفيذ والجدول الزمني والجودة والسلامة',
+            desc: 'إشراف كامل على مراحل التنفيذ وفق المعايير العالمية لضمان سلامة موقع العمل والتزامًا بالجودة المحددة والجدول الزمني.',
+            img: 'assets/service_bridges6.png',
+            pills: ['إدارة الجودة', 'جدول زمني', 'صحة وسلامة', 'إشراف هندسي']
+        },
+        'bridge-maintenance': {
+            cat: 'الجسور',
+            idx: '23',
+            title: 'أعمال التأهيل والصيانة ورفع الكفاءة عند الحاجة',
+            desc: 'فحص دوري لهياكل الجسور، ومعالجة شروخ الخرسانة، وصيانة فواصل التمدد لرفع الكفاءة التشغيلية وضمان السلامة العامة.',
+            img: 'assets/service_bridges7.png',
+            pills: ['صيانة جسور', 'تأهيل إنشائي', 'حقن خرسانة', 'رفع الكفاءة']
+        },
+        'tunnel-excavation': {
+            cat: 'أعمال الأنفاق',
+            idx: '24',
+            title: 'الحفر والقطع والتدعيم المؤقت والدائم',
+            desc: 'تنفيذ أعمال الحفر المتخصص للأنفاق باستخدام آلات الحفر والدعم المؤقت بجدران التدعيم، مع التثبيت الدائم لطبقات الصخور والتربة.',
+            img: 'assets/service_tunnels1.png',
+            pills: ['حفر أنفاق', 'تدعيم صخري', 'شوتكريت Shotcrete', 'تثبيت التربة']
+        },
+        'tunnel-lining': {
+            cat: 'أعمال الأنفاق',
+            idx: '25',
+            title: 'تنفيذ الهياكل والبطانات الخرسانية',
+            desc: 'إنشاء بطانة النفق الخرسانية الدائمة لحماية الهيكل الداخلي وضمان استقراره الإنشائي ضد الضغوط الخارجية المستمرة.',
+            img: 'assets/service_tunnels2.png',
+            pills: ['بطانة خرسانية', 'خرسانة مسلحة', 'هياكل الأنفاق', 'حماية إنشائية']
+        },
+        'tunnel-waterproofing': {
+            cat: 'أعمال الأنفاق',
+            idx: '26',
+            title: 'أعمال العزل والحماية من تسرب المياه',
+            desc: 'تركيب أغشية العزل المتقدمة لمعالجة تسربات المياه الجوفية وحماية حديد التسليح والأنظمة التشغيلية داخل النفق.',
+            img: 'assets/service_tunnels3.png',
+            pills: ['عزل مياه', 'مياه جوفية', 'أغشية عزل', 'حقن المياه']
+        },
+        'tunnel-drainage': {
+            cat: 'أعمال الأنفاق',
+            idx: '27',
+            title: 'شبكات التصريف داخل الأنفاق',
+            desc: 'تنفيذ أنظمة تصريف متكاملة وقنوات تجميع المياه داخل النفق لضمان عدم تراكم السوائل والمحافظة على سلامة حركة السير.',
+            img: 'assets/service_tunnels4.png',
+            pills: ['تصريف أنفاق', 'قنوات مياه', 'مضخات رفع', 'تجميع السيول']
+        },
+        'tunnel-service-chambers': {
+            cat: 'أعمال الأنفاق',
+            idx: '28',
+            title: 'تجهيز الممرات وغرف الخدمات الفنية',
+            desc: 'إنشاء ممرات الطوارئ الجانبية وغرف الخدمات التقنية اللازمة لإيواء لوحات التحكم والمولدات ومعدات الطوارئ.',
+            img: 'assets/service_tunnels5.png',
+            pills: ['غرف خدمات', 'ممرات طوارئ', 'تجهيز فني', 'لوحات تحكم']
+        },
+        'tunnel-systems': {
+            cat: 'أعمال الأنفاق',
+            idx: '29',
+            title: 'التنسيق مع أنظمة الكهرباء والتهوية والإنارة',
+            desc: 'أعمال الربط وتسهيل تمديدات التهوية الميكانيكية العملاقة والإنارة المخصصة للأنفاق وأنظمة الكشف عن الغاز والحرائق.',
+            img: 'assets/service_tunnels6.png',
+            pills: ['تهوية أنفاق', 'توزيع طاقة', 'إنارة الطوارئ', 'تكامل الأنظمة']
+        },
+        'tunnel-safety': {
+            cat: 'أعمال الأنفاق',
+            idx: '30',
+            title: 'أعمال السلامة ومخارج الطوارئ وفق نطاق المشروع',
+            desc: 'تأسيس أنظمة السلامة والأبواب المقاومة للحريق ومخارج الهروب والتهوية الاضطرارية لحماية مرتادي النفق.',
+            img: 'assets/service_tunnels7.png',
+            pills: ['مخارج طوارئ', 'سلامة وحماية', 'أبواب حريق', 'خطط إخلاء']
+        },
+        'tunnel-maintenance': {
+            cat: 'أعمال الأنفاق',
+            idx: '31',
+            title: 'إعادة التأهيل والصيانة الإنشائية',
+            desc: 'صيانة الهياكل الخرسانية التالفة، فحص شبكات العزل، صيانة أنظمة الصرف والتهوية لضمان استمرارية أمان النفق.',
+            img: 'assets/service_tunnels1.png',
+            pills: ['صيانة أنفاق', 'تأهيل هياكل', 'حقن خرساني', 'فحص دوري']
+        },
+        'stormwater-piping': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '32',
+            title: 'تنفيذ خطوط وشبكات تصريف مياه الأمطار',
+            desc: 'تمديد خطوط الأنابيب بمختلف الأقطار والمواد (مثل خرسانة مسلحة، HDPE) لنقل مياه الأمطار والسيول بكفاءة عالية.',
+            img: 'assets/service_stormwater1.png',
+            pills: ['أنابيب السيول', 'شبكات صرف', 'مواسير خرسانية', 'خطوط رئيسية']
+        },
+        'stormwater-manholes': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '33',
+            title: 'إنشاء المناهل وغرف التفتيش',
+            desc: 'تنفيذ مناهل خرسانية مسبقة الصنع أو مصبوبة بالموقع لتسهيل أعمال الوصول والصيانة لشبكة التصريف.',
+            img: 'assets/service_stormwater2.png',
+            pills: ['مناهل خرسانية', 'غرف تفتيش', 'غرف ربط', 'نقاط صيانة']
+        },
+        'stormwater-catch-basins': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '34',
+            title: 'تنفيذ مصائد المياه وفتحات التصريف',
+            desc: 'تركيب مصائد المياه الجانبية والأفقية (Gully Pots) على الطرق والساحات لتجميع المياه السطحية بكفاءة وسرعة.',
+            img: 'assets/service_stormwater3.png',
+            pills: ['مصائد مياه', 'فتحات تصريف', 'حماية الطرق', 'شبكات تجميع']
+        },
+        'stormwater-culverts': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '35',
+            title: 'تنفيذ العبارات الصندوقية والأنبوبية',
+            desc: 'إنشاء العبارات الصندوقية (Box Culverts) والأنبوبية الكبيرة لتمرير السيول ومجاري المياه أسفل الطرق ومسارات النقل.',
+            img: 'assets/service_stormwater4.png',
+            pills: ['عبارات صندوقية', 'عبارات أنبوبية', 'مجاري السيول', 'أعمال خرسانية']
+        },
+        'stormwater-channels': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '36',
+            title: 'القنوات المفتوحة والمغلقة',
+            desc: 'حفر وتبطين القنوات المفتوحة بالخرسانة لحماية التربة من الانجراف، أو إنشاء قنوات مغلقة لنقل تدفقات المياه الكبيرة.',
+            img: 'assets/service_stormwater5.png',
+            pills: ['قنوات مفتوحة', 'قنوات مغلقة', 'تبطين خرساني', 'توجيه التدفق']
+        },
+        'stormwater-earthworks': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '37',
+            title: 'أعمال الحفر والردم وإعادة التأهيل',
+            desc: 'أعمال الحفر المخصصة لمد الأنابيب والعبارات، والردم الهندسي المتطابق مع الكود السعودي، وإعادة سفلتة الطرق بعد الانتهاء.',
+            img: 'assets/service_stormwater6.png',
+            pills: ['حفر خنادق', 'ردم هندسي', 'سفلتة الطرق', 'دمك التربة']
+        },
+        'stormwater-connections': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '38',
+            title: 'ربط الشبكات بنقاط التصريف المعتمدة',
+            desc: 'ربط شبكات تصريف مياه الأمطار المحلية بنقاط المصب النهائية المعتمدة أو الأودية ومجاري الصرف العامة.',
+            img: 'assets/service_stormwater7.png',
+            pills: ['نقاط المصب', 'ربط الشبكة', 'خطوط ناقلة', 'اعتمادات رسمية']
+        },
+        'stormwater-erosion-control': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '39',
+            title: 'أعمال الحماية من الانجراف وتجمع المياه',
+            desc: 'تنفيذ كتل كسر التدفق (Riprap) والجدران الاستنادية لحماية مجاري التصريف من التآكل وتجنب تجمع المياه العشوائي.',
+            img: 'assets/service_stormwater8.png',
+            pills: ['حماية التربة', 'كسر التدفق', 'جدران استنادية', 'منع تجمع المياه']
+        },
+        'stormwater-testing': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '40',
+            title: 'اختبار الشبكات والتحقق من كفاءة التصريف',
+            desc: 'إجراء اختبارات التدفق والتسرب وضغط المياه للتأكد من مطابقة جميع أجزاء الشبكة للمواصفات وكفاءتها التشغيلية.',
+            img: 'assets/service_stormwater9.png',
+            pills: ['اختبار التدفق', 'مطابقة المواصفات', 'فحص سلامة الأنابيب', 'تشغيل تجريبي']
+        },
+        'stormwater-maintenance': {
+            cat: 'أعمال تصريف مياه الأمطار',
+            idx: '41',
+            title: 'الصيانة والتنظيف وإعادة التأهيل',
+            desc: 'إزالة الرواسب والأتربة والنفايات من شبكات وقنوات الصرف والمصائد والمناهل لضمان جاهزيتها الكاملة قبل موسم الأمطار.',
+            img: 'assets/service_stormwater10.png',
+            pills: ['تنظيف شبكات', 'إزالة الترسبات', 'جاهزية موسمية', 'صيانة وقائية']
         }
     };
 
@@ -905,6 +1105,174 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, 1600);
             }
         });
+    }
+
+    /* --- CREDENTIALS SECTION LOGIC --- */
+    const credentialsData = [
+        {
+            title: "شهادة السجل التجاري",
+            type: "وثيقة رسمية",
+            theme: "theme-green",
+            issuer: "وزارة التجارة - المملكة العربية السعودية",
+            icon: "fa-building-columns",
+            pdf: "assets/documents/certificate1.pdf",
+            preview: "assets/certificate1.png"
+        },
+        {
+            title: "شهادة تسجيل في ضريبة القيمة المضافة",
+            type: "وثيقة رسمية",
+            theme: "theme-navy",
+            issuer: "هيئة الزكاة والضريبة والجمارك",
+            icon: "fa-receipt",
+            pdf: "assets/documents/certificate2.pdf",
+            preview: "assets/certificate2.png"
+        },
+        {
+            title: "شهادة ISO/IEC 27001:2022",
+            subtitle: "نظام إدارة أمن المعلومات (ISMS)",
+            type: "شهادة دولية",
+            theme: "theme-navy",
+            issuer: "Magnitude Management Services Pvt. Ltd.",
+            icon: "fa-shield-halved",
+            pdf: "assets/documents/certificate3.pdf",
+            preview: "assets/certificate3.png"
+        },
+        {
+            title: "شهادة ISO 14001:2015",
+            subtitle: "نظام إدارة البيئة (EMS)",
+            type: "شهادة دولية",
+            theme: "theme-green",
+            issuer: "Magnitude Management Services Pvt. Ltd.",
+            icon: "fa-leaf",
+            pdf: "assets/documents/certificate5.pdf",
+            preview: "assets/certificate5.png"
+        },
+        {
+            title: "شهادة ISO 41001:2018",
+            subtitle: "نظام إدارة المرافق (FMS)",
+            type: "شهادة دولية",
+            theme: "theme-gold",
+            issuer: "Magnitude Management Services Pvt. Ltd.",
+            icon: "fa-toolbox",
+            pdf: "assets/documents/certificate4.pdf",
+            preview: "assets/certificate4.png"
+        },
+        {
+            title: "شهادة ISO 45001:2018",
+            subtitle: "نظام إدارة الصحة والسلامة المهنية",
+            type: "شهادة دولية",
+            theme: "theme-red",
+            issuer: "Magnitude Management Services Pvt. Ltd.",
+            icon: "fa-helmet-safety",
+            pdf: "assets/documents/certificate6.pdf",
+            preview: "assets/certificate6.png"
+        },
+        {
+            title: "شهادة ISO 20000-1:2018",
+            subtitle: "نظام إدارة خدمات تقنية المعلومات",
+            type: "شهادة دولية",
+            theme: "theme-purple",
+            issuer: "Magnitude Management Services Pvt. Ltd.",
+            icon: "fa-network-wired",
+            pdf: "assets/documents/certificate7.pdf",
+            preview: "assets/certificate7.png"
+        },
+        {
+            title: "شهادة ISO 20000-1:2018",
+            subtitle: "نظام إدارة خدمات تقنية المعلومات",
+            type: "شهادة دولية",
+            theme: "theme-purple",
+            issuer: "Magnitude Management Services Pvt. Ltd.",
+            icon: "fa-network-wired",
+            pdf: "assets/documents/certificate8.pdf",
+            preview: "assets/certificate8.png"
+        }
+    ];
+
+    const credentialsWrapper = document.getElementById('credentialsWrapper');
+    if (credentialsWrapper) {
+        credentialsWrapper.innerHTML = credentialsData.map(doc => {
+            const subtitleHtml = doc.subtitle ? `<h5>${doc.subtitle}</h5>` : '';
+
+            // Choose between Image preview and CSS mockup preview
+            const previewHtml = doc.preview ? `
+                <div class="cert-preview-image-container">
+                    <img src="${doc.preview}" alt="${doc.title}" class="cert-preview-img">
+                </div>
+            ` : `
+                <!-- Framed Mini-Document Preview (Pure CSS) -->
+                <div class="cert-preview-frame ${doc.theme}">
+                    <div class="cert-preview-header">
+                        <i class="fa-solid ${doc.icon}"></i>
+                        <span>EIB OFFICIAL REGISTER</span>
+                    </div>
+                    <div class="cert-preview-body">
+                        <h4>${doc.title}</h4>
+                        ${subtitleHtml}
+                        <p>المملكة العربية السعودية<br>شركة إيليت إنتيغريتد بيزنس</p>
+                    </div>
+                    <div class="cert-preview-footer">
+                        <div class="cert-preview-signature">
+                            <span class="sig-title">AUTHORIZED SIGNATURE</span>
+                            <span class="sig-line">EIB Management</span>
+                        </div>
+                        <div class="cert-preview-seal">
+                            <i class="fa-solid fa-ribbon"></i>
+                        </div>
+                        <div class="cert-preview-qr">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            return `
+                <div class="swiper-slide">
+                    <div class="cert-card-container">
+                        ${previewHtml}
+
+                        <!-- Action Button -->
+                        <div class="cert-actions-wrapper">
+                            <a href="${doc.pdf}" target="_blank" rel="noopener" class="cert-btn cert-btn-primary">
+                                عرض الوثيقة الأصلية <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // Initialize Swiper after injecting slides
+        const credentialsSwiper = new Swiper('.credentials-swiper', {
+            loop: false,
+            rtl: true,
+            slidesPerView: 1,
+            spaceBetween: 24,
+            grabCursor: true,
+            navigation: {
+                nextEl: '.swiper-button-next-cred',
+                prevEl: '.swiper-button-prev-cred',
+            },
+            pagination: {
+                el: '.swiper-pagination-cred',
+                clickable: true,
+            },
+            breakpoints: {
+                768: {
+                    slidesPerView: 2,
+                    spaceBetween: 24,
+                },
+                1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 32,
+                }
+            }
+        });
+
+        // Trigger Swiper update to make sure rendering dimensions are correct
+        setTimeout(() => {
+            credentialsSwiper.update();
+        }, 100);
     }
 
 });

@@ -22,6 +22,9 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
     <!-- Custom Style -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -54,6 +57,7 @@
                     <li><a href="#sectors">القطاعات</a></li>
                     <li><a href="#projects">مشاريعنا</a></li>
                     <li><a href="#quality-safety">الجودة والسلامة</a></li>
+                    <li><a href="#credentials">الشهادات والاعتمادات</a></li>
                     <li><a href="#contact">تواصل معنا</a></li>
                 </ul>
             </nav>
@@ -288,6 +292,9 @@
                         <button class="cat-tab-btn" data-category="mep">الأعمال الكهروميكانيكية</button>
                         <button class="cat-tab-btn" data-category="finishing">التشطيبات</button>
                         <button class="cat-tab-btn" data-category="mgmt">الإدارة والخدمات</button>
+                        <button class="cat-tab-btn" data-category="bridges">الجسور</button>
+                        <button class="cat-tab-btn" data-category="tunnels">أعمال الأنفاق</button>
+                        <button class="cat-tab-btn" data-category="stormwater">أعمال تصريف مياه الأمطار</button>
                     </div>
 
                     <!-- Services List (Changes based on selected tab) -->
@@ -384,6 +391,143 @@
                             <div class="service-list-item" data-service="value-eng">
                                 <span class="service-idx">16</span>
                                 <span class="service-name">الهندسة القيمية</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category 5: Bridges -->
+                        <div class="services-sub-list" id="list-bridges">
+                            <div class="service-list-item" data-service="bridge-construction">
+                                <span class="service-idx">17</span>
+                                <span class="service-name">تنفيذ الجسور الخرسانية والمعدنية</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-foundations">
+                                <span class="service-idx">18</span>
+                                <span class="service-name">أعمال الأساسات والخوازيق والقواعد والركائز</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-girders">
+                                <span class="service-idx">19</span>
+                                <span class="service-name">تنفيذ الكمرات والبلاطات وأجزاء الهيكل الحامل</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-finishes">
+                                <span class="service-idx">20</span>
+                                <span class="service-name">أعمال الحواجز والتمددات والعزل والتشطيبات</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-coordination">
+                                <span class="service-idx">21</span>
+                                <span class="service-name">تنسيق الأعمال المدنية والكهروميكانيكية المرتبطة</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-management">
+                                <span class="service-idx">22</span>
+                                <span class="service-name">إدارة التنفيذ والجدول الزمني والجودة والسلامة</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-maintenance">
+                                <span class="service-idx">23</span>
+                                <span class="service-name">أعمال التأهيل والصيانة ورفع الكفاءة عند الحاجة</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category 6: Tunnels -->
+                        <div class="services-sub-list" id="list-tunnels">
+                            <div class="service-list-item" data-service="tunnel-excavation">
+                                <span class="service-idx">24</span>
+                                <span class="service-name">الحفر والقطع والتدعيم المؤقت والدائم</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-lining">
+                                <span class="service-idx">25</span>
+                                <span class="service-name">تنفيذ الهياكل والبطانات الخرسانية</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-waterproofing">
+                                <span class="service-idx">26</span>
+                                <span class="service-name">أعمال العزل والحماية من تسرب المياه</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-drainage">
+                                <span class="service-idx">27</span>
+                                <span class="service-name">شبكات التصريف داخل الأنفاق</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-service-chambers">
+                                <span class="service-idx">28</span>
+                                <span class="service-name">تجهيز الممرات وغرف الخدمات الفنية</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-systems">
+                                <span class="service-idx">29</span>
+                                <span class="service-name">التنسيق مع أنظمة الكهرباء والتهوية والإنارة</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-safety">
+                                <span class="service-idx">30</span>
+                                <span class="service-name">أعمال السلامة ومخارج الطوارئ وفق نطاق المشروع</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-maintenance">
+                                <span class="service-idx">31</span>
+                                <span class="service-name">إعادة التأهيل والصيانة الإنشائية</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category 7: Stormwater -->
+                        <div class="services-sub-list" id="list-stormwater">
+                            <div class="service-list-item" data-service="stormwater-piping">
+                                <span class="service-idx">32</span>
+                                <span class="service-name">تنفيذ خطوط وشبكات تصريف مياه الأمطار</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-manholes">
+                                <span class="service-idx">33</span>
+                                <span class="service-name">إنشاء المناهل وغرف التفتيش</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-catch-basins">
+                                <span class="service-idx">34</span>
+                                <span class="service-name">تنفيذ مصائد المياه وفتحات التصريف</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-culverts">
+                                <span class="service-idx">35</span>
+                                <span class="service-name">تنفيذ العبارات الصندوقية والأنبوبية</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-channels">
+                                <span class="service-idx">36</span>
+                                <span class="service-name">القنوات المفتوحة والمغلقة</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-earthworks">
+                                <span class="service-idx">37</span>
+                                <span class="service-name">أعمال الحفر والردم وإعادة التأهيل</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-connections">
+                                <span class="service-idx">38</span>
+                                <span class="service-name">ربط الشبكات بنقاط التصريف المعتمدة</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-erosion-control">
+                                <span class="service-idx">39</span>
+                                <span class="service-name">أعمال الحماية من الانجراف وتجمع المياه</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-testing">
+                                <span class="service-idx">40</span>
+                                <span class="service-name">اختبار الشبكات والتحقق من كفاءة التصريف</span>
+                                <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-maintenance">
+                                <span class="service-idx">41</span>
+                                <span class="service-name">الصيانة والتنظيف وإعادة التأهيل</span>
                                 <i class="fa-solid fa-chevron-left arrow-icon"></i>
                             </div>
                         </div>
@@ -522,6 +666,127 @@
                             <h4>الهندسة القيمية</h4>
                             <p>دراسة الحلول الفنية والبدائل التي تساعد على خفض التكلفة وتحسين الكفاءة دون التأثير على
                                 الجودة أو متطلبات الأداء الأساسية للمشروع.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 5 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">الجسور <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="mobile-accordion-content">
+                        <div class="mobile-service-card">
+                            <h4>تنفيذ الجسور الخرسانية والمعدنية</h4>
+                            <p>إنشاء وتشييد الجسور بمختلف الهياكل الخرسانية مسبقة الصب أو المصبوبة في الموقع، والجسور المعدنية ذات الكفاءة الإنشائية العالية.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>أعمال الأساسات والخوازيق والقواعد والركائز</h4>
+                            <p>حفر وتنفيذ الأساسات العميقة والخوازيق (Piles) والقواعد البيتونية وركائز الجسور لضمان استقرار الهياكل ونقل الأحمال بأمان.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>تنفيذ الكمرات والبلاطات وأجزاء الهيكل الحامل</h4>
+                            <p>تركيب الكمرات (Girders) الحاملة بمختلف الأوزان والفتحات، وتنفيذ بلاطات الأسطح لربط أجزاء الجسر الإنشائية.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>أعمال الحواجز والتمددات والعزل والتشطيبات</h4>
+                            <p>تركيب فواصل التمدد المرنة، وحواجز الحماية الجانبية، وعزل الأسطح لمنع تسرب المياه، وتجهيز أعمال الرصف والإنهاء.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>تنسيق الأعمال المدنية والكهروميكانيكية المرتبطة</h4>
+                            <p>تكامل المسارات المدنية مع الأنظمة الكهربائية والإضاءة وشبكات تصريف مياه الأمطار وتمديد الخدمات الخاصة بالجسر.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>إدارة التنفيذ والجدول الزمني والجودة والسلامة</h4>
+                            <p>إشراف كامل على مراحل التنفيذ وفق المعايير العالمية لضمان سلامة موقع العمل والتزامًا بالجودة المحددة والجدول الزمني.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>أعمال التأهيل والصيانة ورفع الكفاءة عند الحاجة</h4>
+                            <p>فحص دوري لهياكل الجسور، ومعالجة شروخ الخرسانة، وصيانة فواصل التمدد لرفع الكفاءة التشغيلية وضمان السلامة العامة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 6 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">أعمال الأنفاق <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="mobile-accordion-content">
+                        <div class="mobile-service-card">
+                            <h4>الحفر والقطع والتدعيم المؤقت والدائم</h4>
+                            <p>تنفيذ أعمال الحفر المتخصص للأنفاق باستخدام آلات الحفر والدعم المؤقت بجدران التدعيم، مع التثبيت الدائم لطبقات الصخور والتربة.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>تنفيذ الهياكل والبطانات الخرسانية</h4>
+                            <p>إنشاء بطانة النفق الخرسانية الدائمة لحماية الهيكل الداخلي وضمان استقراره الإنشائي ضد الضغوط الخارجية المستمرة.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>أعمال العزل والحماية من تسرب المياه</h4>
+                            <p>تركيب أغشية العزل المتقدمة لمعالجة تسربات المياه الجوفية وحماية حديد التسليح والأنظمة التشغيلية داخل النفق.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>شبكات التصريف داخل الأنفاق</h4>
+                            <p>تنفيذ أنظمة تصريف متكاملة وقنوات تجميع المياه داخل النفق لضمان عدم تراكم السوائل والمحافظة على سلامة حركة السير.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>تجهيز الممرات وغرف الخدمات الفنية</h4>
+                            <p>إنشاء ممرات الطوارئ الجانبية وغرف الخدمات التقنية اللازمة لإيواء لوحات التحكم والمولدات ومعدات الطوارئ.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>التنسيق مع أنظمة الكهرباء والتهوية والإنارة</h4>
+                            <p>أعمال الربط وتسهيل تمديدات التهوية الميكانيكية العملاقة والإنارة المخصصة للأنفاق وأنظمة الكشف عن الغاز والحرائق.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>أعمال السلامة ومخارج الطوارئ وفق نطاق المشروع</h4>
+                            <p>تأسيس أنظمة السلامة والأبواب المقاومة للحريق ومخارج الهروب والتهوية الاضطرارية لحماية مرتادي النفق.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>إعادة التأهيل والصيانة الإنشائية</h4>
+                            <p>صيانة الهياكل الخرسانية التالفة، فحص شبكات العزل، صيانة أنظمة الصرف والتهوية لضمان استمرارية أمان النفق.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 7 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">أعمال تصريف مياه الأمطار <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="mobile-accordion-content">
+                        <div class="mobile-service-card">
+                            <h4>تنفيذ خطوط وشبكات تصريف مياه الأمطار</h4>
+                            <p>تمديد خطوط الأنابيب بمختلف الأقطار والمواد (مثل خرسانة مسلحة، HDPE) لنقل مياه الأمطار والسيول بكفاءة عالية.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>إنشاء المناهل وغرف التفتيش</h4>
+                            <p>تنفيذ مناهل خرسانية مسبقة الصنع أو مصبوبة بالموقع لتسهيل أعمال الوصول والصيانة لشبكة التصريف.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>تنفيذ مصائد المياه وفتحات التصريف</h4>
+                            <p>تركيب مصائد المياه الجانبية والأفقية (Gully Pots) على الطرق والساحات لتجميع المياه السطحية بكفاءة وسرعة.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>تنفيذ العبارات الصندوقية والأنبوبية</h4>
+                            <p>إنشاء العبارات الصندوقية (Box Culverts) والأنبوبية الكبيرة لتمرير السيول ومجاري المياه أسفل الطرق ومسارات النقل.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>القنوات المفتوحة والمغلقة</h4>
+                            <p>حفر وتبطين القنوات المفتوحة بالخرسانة لحماية التربة من الانجراف، أو إنشاء قنوات مغلقة لنقل تدفقات المياه الكبيرة.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>أعمال الحفر والردم وإعادة التأهيل</h4>
+                            <p>أعمال الحفر المخصصة لمد الأنابيب والعبارات، والردم الهندسي المتطابق مع الكود السعودي، وإعادة سفلتة الطرق بعد الانتهاء.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>ربط الشبكات بنقاط التصريف المعتمدة</h4>
+                            <p>ربط شبكات تصريف مياه الأمطار المحلية بنقاط المصب النهائية المعتمدة أو الأودية ومجاري الصرف العامة.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>أعمال الحماية من الانجراف وتجمع المياه</h4>
+                            <p>تنفيذ كتل كسر التدفق (Riprap) والجدران الاستنادية لحماية مجاري التصريف من التآكل وتجنب تجمع المياه العشوائي.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>اختبار الشبكات والتحقق من كفاءة التصريف</h4>
+                            <p>إجراء اختبارات التدفق والتسرب وضغط المياه للتأكد من مطابقة جميع أجزاء الشبكة للمواصفات وكفاءتها التشغيلية.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>الصيانة والتنظيف وإعادة التأهيل</h4>
+                            <p>إزالة الرواسب والأتربة والنفايات من شبكات وقنوات الصرف والمصائد والمناهل لضمان جاهزيتها الكاملة قبل موسم الأمطار.</p>
                         </div>
                     </div>
                 </div>
@@ -748,7 +1013,7 @@
                     <span class="badge-num">05</span>
                     <span class="badge-label">PORTFOLIO — سابقة الأعمال</span>
                 </div>
-                <h2 class="section-headline">مشاريع نفخر بتنفيذها</h2>
+                <h2 class="section-headline">مشاريع نفخر بتنفيذها مع شركائنا</h2>
                 <p class="section-lead-subtitle">
                     نماذج مختارة من أعمالنا تعكس تميزنا الهندسي والإنشائي وقدرتنا على إدارة المشاريع المعقدة.
                 </p>
@@ -987,6 +1252,53 @@
         </div>
     </section>
 
+    <!-- Certificates & Accreditations Section -->
+    <section id="credentials" class="credentials-section section-padding">
+        <div class="blueprint-grid-bg"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(212, 175, 55, 0.1)" stroke-width="0.75" fill="none">
+                    <circle cx="200" cy="200" r="150" stroke-dasharray="6 4" />
+                    <line x1="0" y1="200" x2="1920" y2="200" stroke-dasharray="10 10" />
+                    <line x1="200" y1="0" x2="200" y2="1000" stroke-dasharray="10 10" />
+                </g>
+                <text x="50" y="240" fill="rgba(212, 175, 55, 0.25)" font-family="monospace" font-size="11">REF_CREDENTIALS_GRID</text>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="section-header-editorial text-center animate-up">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">07</span>
+                    <span class="badge-label">CREDENTIALS — الاعتمادات والشهادات</span>
+                </div>
+                <h2 class="section-headline">الشهادات والاعتمادات الرسمية</h2>
+                <p class="section-sub-desc">
+                    نوثق التزامنا بالجودة والامتثال والمعايير المهنية من خلال مجموعة من الشهادات والاعتمادات والوثائق الرسمية.
+                </p>
+            </div>
+
+            <!-- Swiper Slider Wrapper -->
+            <div class="credentials-slider-container animate-up">
+                <div class="swiper-container credentials-swiper">
+                    <div class="swiper-wrapper" id="credentialsWrapper">
+                        <!-- Dynamic slides loaded by JS -->
+                    </div>
+                </div>
+
+                <!-- Custom Navigation Controls -->
+                <div class="slider-controls-wrapper">
+                    <button class="swiper-nav-btn swiper-button-prev-cred" aria-label="Previous Slide">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <div class="swiper-pagination-cred swiper-pagination-bullets"></div>
+                    <button class="swiper-nav-btn swiper-button-next-cred" aria-label="Next Slide">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Final CTA Section (Visual Climax) -->
     <section class="final-cta-section section-padding">
         <div class="cta-backdrop-image">
@@ -1179,6 +1491,7 @@
                         <li><a href="#sectors">القطاعات</a></li>
                         <li><a href="#projects">مشاريعنا</a></li>
                         <li><a href="#quality-safety">الجودة والسلامة</a></li>
+                        <li><a href="#credentials">الشهادات والاعتمادات</a></li>
                     </ul>
                 </div>
 
@@ -1265,6 +1578,9 @@
     <!-- GSAP Core & ScrollTrigger Plugin CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <!-- Custom Script -->
     <script src="script.js"></script>
