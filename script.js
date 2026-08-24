@@ -2696,3 +2696,81 @@ if (document.readyState === 'loading') {
 } else {
     initAll();
 }
+
+/* --- EIB Cinematic Preloader Implementation --- */
+function initEibPreloader() {
+    const preloader = document.getElementById('eibPreloader');
+    if (!preloader) return;
+
+    // Immediately lock body/html scroll
+    document.documentElement.classList.add('preloader-active');
+
+    // Accessibility check: prefers-reduced-motion
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    // Select all slide image placeholders
+    const slideImgs = document.querySelectorAll('.hero-slide-img');
+    const imagePromises = [];
+
+    // Parallel preload all slider images
+    slideImgs.forEach((imgEl) => {
+        const bgUrl = imgEl.getAttribute('data-bg');
+        if (bgUrl) {
+            const promise = new Promise((resolve) => {
+                const img = new Image();
+                img.src = bgUrl;
+                img.onload = () => {
+                    imgEl.style.backgroundImage = `url('${bgUrl}')`;
+                    imgEl.removeAttribute('data-bg');
+                    resolve(bgUrl);
+                };
+                img.onerror = () => {
+                    // Resolve anyway to prevent block
+                    resolve(bgUrl);
+                };
+            });
+            imagePromises.push(promise);
+        }
+    });
+
+    // Minimum animation duration: 2500ms (or 100ms for accessibility override)
+    const animationPromise = new Promise(resolve => setTimeout(resolve, prefersReduced ? 100 : 2500));
+
+    // Fallback maximum timeout: 5000ms
+    const timeoutPromise = new Promise(resolve => setTimeout(resolve, 5000));
+
+    // Wait for EITHER the timeout OR (both preloads and the minimum animation time)
+    const criticalLoadPromise = Promise.all([
+        Promise.all(imagePromises),
+        animationPromise
+    ]);
+
+    Promise.race([
+        criticalLoadPromise,
+        timeoutPromise
+    ]).then(() => {
+        revealWebsite();
+    });
+
+    function revealWebsite() {
+        if (preloader.classList.contains('preloader-done')) return;
+
+        // Trigger vertical split CSS transition
+        preloader.classList.add('preloader-done');
+
+        // Unlock viewport scroll
+        document.documentElement.classList.remove('preloader-active');
+
+        // Refresh ScrollTrigger metrics once panels fully slide away (1.2s transition)
+        setTimeout(() => {
+            if (window.ScrollTrigger) {
+                ScrollTrigger.refresh();
+            }
+            // Remove preloader node from DOM
+            preloader.remove();
+        }, 1250);
+    }
+}
+
+// Boot preloader immediately
+initEibPreloader();

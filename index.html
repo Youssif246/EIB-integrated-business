@@ -31,6 +31,40 @@
 
 <body>
 
+    <!-- Cinematic Blueprint Preloader -->
+    <div id="eibPreloader" class="eib-preloader">
+        <div class="preloader-panel preloader-panel-top"></div>
+        <div class="preloader-panel preloader-panel-bottom"></div>
+        
+        <div class="preloader-content">
+            <!-- Grid lines overlay -->
+            <div class="preloader-blueprint-grid"></div>
+            
+            <!-- Technical drawings details -->
+            <div class="preloader-tech-coords top-left">GRID_REF_X-01 / L = 2840.50m</div>
+            <div class="preloader-tech-coords bottom-right">COORDS: 24.8117° N / 46.6344° E</div>
+            
+            <div class="preloader-logo-container">
+                <svg class="preloader-svg-logo" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Red box outline drawing -->
+                    <rect class="blueprint-line rect-red-line" x="6" y="6" width="75" height="75" rx="12" stroke="var(--gold-primary)" stroke-width="1.5" fill="none" />
+                    <!-- Orange box outline drawing -->
+                    <rect class="blueprint-line rect-orange-line" x="39" y="39" width="75" height="75" rx="12" stroke="var(--gold-primary)" stroke-width="1.5" fill="none" />
+                    
+                    <!-- Solid color reveals -->
+                    <rect class="solid-fill fill-red" x="6" y="6" width="75" height="75" rx="12" fill="#e52b2b" />
+                    <rect class="solid-fill fill-orange" x="39" y="39" width="75" height="75" rx="12" fill="#f28f1c" fill-opacity="0.85" />
+                </svg>
+                
+                <h2 class="preloader-logo-title">EIB</h2>
+                <h3 class="preloader-logo-subtitle">ELITE INTEGRATED BUSINESS</h3>
+            </div>
+            
+            <!-- Horizontal Split Line -->
+            <div class="preloader-split-line"></div>
+        </div>
+    </div>
+
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress" id="scrollProgress"></div>
 
