@@ -53,12 +53,12 @@
                 <ul>
                     <li><a href="#home" class="active">الرئيسية</a></li>
                     <li><a href="#about">من نحن</a></li>
+                    <li><a href="#org-chart">الهيكل التنظيمي</a></li>
                     <li><a href="#services">خدماتنا</a></li>
                     <li><a href="#sectors">القطاعات</a></li>
                     <li><a href="#projects">مشاريعنا</a></li>
                     <li><a href="#quality-safety">الجودة والسلامة</a></li>
                     <li><a href="#credentials">الشهادات والاعتمادات</a></li>
-                    <li><a href="#contact">تواصل معنا</a></li>
                 </ul>
             </nav>
 
@@ -75,6 +75,24 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero-section">
+        <!-- Cinematic Background Slider -->
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <div class="hero-slide-img" data-bg="assets/hero_slider1.png"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-img" data-bg="assets/hero_slider2.png"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-img" data-bg="assets/hero_slider3.png"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-img" data-bg="assets/hero_slider4.png"></div>
+            </div>
+        </div>
+        <!-- Dark Overlay -->
+        <div class="hero-slider-overlay"></div>
+
         <div class="hero-grid-overlay"></div>
         <div class="technical-drawing-overlay">
             <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -115,8 +133,7 @@
                         شريكك الإنشائي والكهروميكانيكي الرائد بالمملكة
                     </span>
                     <h1 class="hero-title">
-                        نبني الثقة... <br>
-                        <span class="gold-text-accent">ونصنع الجودة</span>
+                        نبني الثقة... <br class="mobile-only-br"> <span class="gold-text-accent">ونصنع الجودة</span>
                     </h1>
                     <h2 class="hero-subtitle">
                         إيليت للمقاولات الإنشائية والكهروميكانيكية
@@ -132,36 +149,34 @@
                                 class="fa-solid fa-file-invoice-dollar"></i></a>
                     </div>
                 </div>
+            </div>
 
-                <!-- Graphic/Image Column (Left Side in RTL) -->
-                <div class="hero-image-holder animate-right">
-                    <div class="showcase-wrapper">
-                        <!-- Abstract gold wireframe rotated behind image -->
-                        <div class="showcase-border"></div>
-                        <div class="showcase-image-holder">
-                            <img src="assets/hero_bg.jpg" alt="مشاريع إيليت">
-                            <div class="showcase-gradient"></div>
-                        </div>
-
-                        <!-- Quality Badge Overlay -->
-                        <div class="quality-badge-float">
-                            <div class="badge-icon-gold"><i class="fa-solid fa-award"></i></div>
-                            <span>100% جودة</span>
-                        </div>
-
-                        <!-- Floating Stat Card -->
-                        <div class="floating-stats-card">
-                            <div class="floating-logo-mark">
-                                <span class="sq-red"></span>
-                                <span class="sq-orange"></span>
-                            </div>
-                            <div class="floating-stats-text">
-                                <h4>150+</h4>
-                                <p>مشروع منفذ بنجاح</p>
-                            </div>
-                        </div>
+            <!-- Slider Controls (Pagination & Arrows) -->
+            <div class="hero-slider-controls">
+                <button class="hero-slider-arrow prev-slide" aria-label="الشريحة السابقة">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <div class="hero-slider-indicators">
+                    <div class="indicator-item active" data-index="0">
+                        <span class="indicator-num">01</span>
+                        <div class="indicator-line"><span class="indicator-line-fill"></span></div>
+                    </div>
+                    <div class="indicator-item" data-index="1">
+                        <span class="indicator-num">02</span>
+                        <div class="indicator-line"><span class="indicator-line-fill"></span></div>
+                    </div>
+                    <div class="indicator-item" data-index="2">
+                        <span class="indicator-num">03</span>
+                        <div class="indicator-line"><span class="indicator-line-fill"></span></div>
+                    </div>
+                    <div class="indicator-item" data-index="3">
+                        <span class="indicator-num">04</span>
+                        <div class="indicator-line"><span class="indicator-line-fill"></span></div>
                     </div>
                 </div>
+                <button class="hero-slider-arrow next-slide" aria-label="الشريحة التالية">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
             </div>
         </div>
     </section>
@@ -234,7 +249,7 @@
                 <!-- Graphic Column -->
                 <div class="about-graphic-col animate-right">
                     <div class="curved-graphic-mask">
-                        <img src="assets/project1.jpg" alt="رؤية إيليت الهندسية" class="about-img">
+                        <img src="assets/about_image.png" alt="رؤية إيليت الهندسية" class="about-img">
                         <div class="graphic-gold-contour"></div>
                         <div class="metadata-floating-box">
                             <span class="meta-title">EIB DESIGN HEADQUARTERS</span>
@@ -245,6 +260,121 @@
             </div>
         </div>
     </section>
+
+    <!-- Organizational Structure Section -->
+    <section id="org-chart" class="org-chart-section section-padding">
+        <div class="blueprint-grid-bg"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(212, 175, 55, 0.08)" stroke-width="0.75" fill="none">
+                    <line x1="0" y1="120" x2="1920" y2="120" stroke-dasharray="10 6" />
+                    <line x1="0" y1="320" x2="1920" y2="320" stroke-dasharray="10 6" />
+                    <line x1="0" y1="520" x2="1920" y2="520" stroke-dasharray="10 6" />
+                    <line x1="960" y1="0" x2="960" y2="1080" stroke-dasharray="10 6" />
+                    <circle cx="960" cy="320" r="100" />
+                    <circle cx="960" cy="520" r="150" stroke-dasharray="5 5" />
+                </g>
+                <text x="50" y="100" fill="rgba(212, 175, 55, 0.2)" font-family="monospace" font-size="11">DWG REF:
+                    EIB_ORG_LAYOUT_V1</text>
+            </svg>
+        </div>
+
+        <div class="container relative-org-container">
+            <div class="section-header-editorial text-center animate-up">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">02</span>
+                    <span class="badge-label">STRUCTURE — الهيكل التنظيمي</span>
+                </div>
+                <h2 class="section-headline">الهيكل التنظيمي لقطاع المقاولات والبنية التحتية</h2>
+                <p class="section-sub-desc">
+                    هيكل تنظيمي متكامل يضمن الكفاءة التشغيلية، وضبط الجودة، وتسليم المشاريع وفق أعلى معايير السلامة
+                    والالتزام.
+                </p>
+            </div>
+
+            <!-- Leadership Nodes (Visual Tier) -->
+            <div class="org-leadership-tier animate-up d-none-mobile">
+                <!-- Board of Directors -->
+                <div class="org-leadership-node board-node">
+                    <div class="node-icon"><i class="fa-solid fa-users-gear"></i></div>
+                    <div class="node-info">
+                        <h3>مجلس الإدارة</h3>
+                        <span>Board of Directors</span>
+                    </div>
+                </div>
+
+                <!-- Vertical Link -->
+                <div class="org-link-vertical"></div>
+
+                <!-- CEO -->
+                <div class="org-leadership-node ceo-node">
+                    <div class="node-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="node-info">
+                        <h3>الرئيس التنفيذي</h3>
+                        <span>Chief Executive Officer</span>
+                    </div>
+                </div>
+
+                <!-- Vertical Link -->
+                <div class="org-link-vertical"></div>
+
+                <!-- Executive Director -->
+                <div class="org-leadership-node director-node" id="directorNode">
+                    <div class="node-icon"><i class="fa-solid fa-building-user"></i></div>
+                    <div class="node-info">
+                        <h3>المدير التنفيذي لقطاع المقاولات</h3>
+                        <span>Executive Director - Contracting Sector</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector SVG Canvas for Desktop (draws lines dynamically in CSS/JS) -->
+            <div class="org-connector-svg-container d-none-mobile">
+                <svg id="orgConnectorSvg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Lines drawn dynamically by JavaScript -->
+                </svg>
+            </div>
+
+            <!-- Desktop Map View (Grid of Nodes) -->
+            <div class="org-map-desktop d-none-mobile">
+                <!-- Sector 1: Core Project Delivery (Row 1) -->
+                <div class="org-grid-row row-1" id="orgDesktopRow1">
+                    <!-- Dynamic Row 1 Nodes injected by JS -->
+                </div>
+
+                <!-- Sector 2: Operations and Support (Row 2) -->
+                <div class="org-grid-row row-2" id="orgDesktopRow2">
+                    <!-- Dynamic Row 2 Nodes injected by JS -->
+                </div>
+            </div>
+
+            <!-- Mobile Interactive Accordion List -->
+            <div class="org-map-mobile d-none-desktop" id="orgMobileContainer">
+                <!-- Dynamic Accordions injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Node Details Modal -->
+    <div class="org-modal" id="orgNodeModal" role="dialog" aria-hidden="true">
+        <div class="org-modal-backdrop" id="orgModalBackdrop"></div>
+        <div class="org-modal-container">
+            <button class="org-modal-close" id="orgModalCloseBtn" aria-label="Close Details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="org-modal-header">
+                <div class="org-modal-badge" id="orgModalBadge">الإدارة</div>
+                <h3 class="org-modal-title" id="orgModalTitle">إدارة المشاريع</h3>
+                <span class="org-modal-subtitle" id="orgModalSubtitle">PMO</span>
+            </div>
+            <div class="org-modal-body">
+                <h4>المسؤوليات والوظائف الأساسية:</h4>
+                <ul class="org-modal-list" id="orgModalList">
+                    <!-- Dynamic list items -->
+                </ul>
+            </div>
+        </div>
+    </div>
 
     <!-- Services Section -->
     <section id="services" class="services-section section-padding bg-navy-secondary">
@@ -676,31 +806,38 @@
                     <div class="mobile-accordion-content">
                         <div class="mobile-service-card">
                             <h4>تنفيذ الجسور الخرسانية والمعدنية</h4>
-                            <p>إنشاء وتشييد الجسور بمختلف الهياكل الخرسانية مسبقة الصب أو المصبوبة في الموقع، والجسور المعدنية ذات الكفاءة الإنشائية العالية.</p>
+                            <p>إنشاء وتشييد الجسور بمختلف الهياكل الخرسانية مسبقة الصب أو المصبوبة في الموقع، والجسور
+                                المعدنية ذات الكفاءة الإنشائية العالية.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>أعمال الأساسات والخوازيق والقواعد والركائز</h4>
-                            <p>حفر وتنفيذ الأساسات العميقة والخوازيق (Piles) والقواعد البيتونية وركائز الجسور لضمان استقرار الهياكل ونقل الأحمال بأمان.</p>
+                            <p>حفر وتنفيذ الأساسات العميقة والخوازيق (Piles) والقواعد البيتونية وركائز الجسور لضمان
+                                استقرار الهياكل ونقل الأحمال بأمان.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>تنفيذ الكمرات والبلاطات وأجزاء الهيكل الحامل</h4>
-                            <p>تركيب الكمرات (Girders) الحاملة بمختلف الأوزان والفتحات، وتنفيذ بلاطات الأسطح لربط أجزاء الجسر الإنشائية.</p>
+                            <p>تركيب الكمرات (Girders) الحاملة بمختلف الأوزان والفتحات، وتنفيذ بلاطات الأسطح لربط أجزاء
+                                الجسر الإنشائية.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>أعمال الحواجز والتمددات والعزل والتشطيبات</h4>
-                            <p>تركيب فواصل التمدد المرنة، وحواجز الحماية الجانبية، وعزل الأسطح لمنع تسرب المياه، وتجهيز أعمال الرصف والإنهاء.</p>
+                            <p>تركيب فواصل التمدد المرنة، وحواجز الحماية الجانبية، وعزل الأسطح لمنع تسرب المياه، وتجهيز
+                                أعمال الرصف والإنهاء.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>تنسيق الأعمال المدنية والكهروميكانيكية المرتبطة</h4>
-                            <p>تكامل المسارات المدنية مع الأنظمة الكهربائية والإضاءة وشبكات تصريف مياه الأمطار وتمديد الخدمات الخاصة بالجسر.</p>
+                            <p>تكامل المسارات المدنية مع الأنظمة الكهربائية والإضاءة وشبكات تصريف مياه الأمطار وتمديد
+                                الخدمات الخاصة بالجسر.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>إدارة التنفيذ والجدول الزمني والجودة والسلامة</h4>
-                            <p>إشراف كامل على مراحل التنفيذ وفق المعايير العالمية لضمان سلامة موقع العمل والتزامًا بالجودة المحددة والجدول الزمني.</p>
+                            <p>إشراف كامل على مراحل التنفيذ وفق المعايير العالمية لضمان سلامة موقع العمل والتزامًا
+                                بالجودة المحددة والجدول الزمني.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>أعمال التأهيل والصيانة ورفع الكفاءة عند الحاجة</h4>
-                            <p>فحص دوري لهياكل الجسور، ومعالجة شروخ الخرسانة، وصيانة فواصل التمدد لرفع الكفاءة التشغيلية وضمان السلامة العامة.</p>
+                            <p>فحص دوري لهياكل الجسور، ومعالجة شروخ الخرسانة، وصيانة فواصل التمدد لرفع الكفاءة التشغيلية
+                                وضمان السلامة العامة.</p>
                         </div>
                     </div>
                 </div>
@@ -711,82 +848,101 @@
                     <div class="mobile-accordion-content">
                         <div class="mobile-service-card">
                             <h4>الحفر والقطع والتدعيم المؤقت والدائم</h4>
-                            <p>تنفيذ أعمال الحفر المتخصص للأنفاق باستخدام آلات الحفر والدعم المؤقت بجدران التدعيم، مع التثبيت الدائم لطبقات الصخور والتربة.</p>
+                            <p>تنفيذ أعمال الحفر المتخصص للأنفاق باستخدام آلات الحفر والدعم المؤقت بجدران التدعيم، مع
+                                التثبيت الدائم لطبقات الصخور والتربة.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>تنفيذ الهياكل والبطانات الخرسانية</h4>
-                            <p>إنشاء بطانة النفق الخرسانية الدائمة لحماية الهيكل الداخلي وضمان استقراره الإنشائي ضد الضغوط الخارجية المستمرة.</p>
+                            <p>إنشاء بطانة النفق الخرسانية الدائمة لحماية الهيكل الداخلي وضمان استقراره الإنشائي ضد
+                                الضغوط الخارجية المستمرة.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>أعمال العزل والحماية من تسرب المياه</h4>
-                            <p>تركيب أغشية العزل المتقدمة لمعالجة تسربات المياه الجوفية وحماية حديد التسليح والأنظمة التشغيلية داخل النفق.</p>
+                            <p>تركيب أغشية العزل المتقدمة لمعالجة تسربات المياه الجوفية وحماية حديد التسليح والأنظمة
+                                التشغيلية داخل النفق.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>شبكات التصريف داخل الأنفاق</h4>
-                            <p>تنفيذ أنظمة تصريف متكاملة وقنوات تجميع المياه داخل النفق لضمان عدم تراكم السوائل والمحافظة على سلامة حركة السير.</p>
+                            <p>تنفيذ أنظمة تصريف متكاملة وقنوات تجميع المياه داخل النفق لضمان عدم تراكم السوائل
+                                والمحافظة على سلامة حركة السير.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>تجهيز الممرات وغرف الخدمات الفنية</h4>
-                            <p>إنشاء ممرات الطوارئ الجانبية وغرف الخدمات التقنية اللازمة لإيواء لوحات التحكم والمولدات ومعدات الطوارئ.</p>
+                            <p>إنشاء ممرات الطوارئ الجانبية وغرف الخدمات التقنية اللازمة لإيواء لوحات التحكم والمولدات
+                                ومعدات الطوارئ.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>التنسيق مع أنظمة الكهرباء والتهوية والإنارة</h4>
-                            <p>أعمال الربط وتسهيل تمديدات التهوية الميكانيكية العملاقة والإنارة المخصصة للأنفاق وأنظمة الكشف عن الغاز والحرائق.</p>
+                            <p>أعمال الربط وتسهيل تمديدات التهوية الميكانيكية العملاقة والإنارة المخصصة للأنفاق وأنظمة
+                                الكشف عن الغاز والحرائق.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>أعمال السلامة ومخارج الطوارئ وفق نطاق المشروع</h4>
-                            <p>تأسيس أنظمة السلامة والأبواب المقاومة للحريق ومخارج الهروب والتهوية الاضطرارية لحماية مرتادي النفق.</p>
+                            <p>تأسيس أنظمة السلامة والأبواب المقاومة للحريق ومخارج الهروب والتهوية الاضطرارية لحماية
+                                مرتادي النفق.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>إعادة التأهيل والصيانة الإنشائية</h4>
-                            <p>صيانة الهياكل الخرسانية التالفة، فحص شبكات العزل، صيانة أنظمة الصرف والتهوية لضمان استمرارية أمان النفق.</p>
+                            <p>صيانة الهياكل الخرسانية التالفة، فحص شبكات العزل، صيانة أنظمة الصرف والتهوية لضمان
+                                استمرارية أمان النفق.</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Accordion 7 -->
                 <div class="mobile-accordion-group">
-                    <div class="mobile-accordion-header">أعمال تصريف مياه الأمطار <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="mobile-accordion-header">أعمال تصريف مياه الأمطار <i
+                            class="fa-solid fa-chevron-down"></i></div>
                     <div class="mobile-accordion-content">
                         <div class="mobile-service-card">
                             <h4>تنفيذ خطوط وشبكات تصريف مياه الأمطار</h4>
-                            <p>تمديد خطوط الأنابيب بمختلف الأقطار والمواد (مثل خرسانة مسلحة، HDPE) لنقل مياه الأمطار والسيول بكفاءة عالية.</p>
+                            <p>تمديد خطوط الأنابيب بمختلف الأقطار والمواد (مثل خرسانة مسلحة، HDPE) لنقل مياه الأمطار
+                                والسيول بكفاءة عالية.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>إنشاء المناهل وغرف التفتيش</h4>
-                            <p>تنفيذ مناهل خرسانية مسبقة الصنع أو مصبوبة بالموقع لتسهيل أعمال الوصول والصيانة لشبكة التصريف.</p>
+                            <p>تنفيذ مناهل خرسانية مسبقة الصنع أو مصبوبة بالموقع لتسهيل أعمال الوصول والصيانة لشبكة
+                                التصريف.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>تنفيذ مصائد المياه وفتحات التصريف</h4>
-                            <p>تركيب مصائد المياه الجانبية والأفقية (Gully Pots) على الطرق والساحات لتجميع المياه السطحية بكفاءة وسرعة.</p>
+                            <p>تركيب مصائد المياه الجانبية والأفقية (Gully Pots) على الطرق والساحات لتجميع المياه
+                                السطحية بكفاءة وسرعة.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>تنفيذ العبارات الصندوقية والأنبوبية</h4>
-                            <p>إنشاء العبارات الصندوقية (Box Culverts) والأنبوبية الكبيرة لتمرير السيول ومجاري المياه أسفل الطرق ومسارات النقل.</p>
+                            <p>إنشاء العبارات الصندوقية (Box Culverts) والأنبوبية الكبيرة لتمرير السيول ومجاري المياه
+                                أسفل الطرق ومسارات النقل.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>القنوات المفتوحة والمغلقة</h4>
-                            <p>حفر وتبطين القنوات المفتوحة بالخرسانة لحماية التربة من الانجراف، أو إنشاء قنوات مغلقة لنقل تدفقات المياه الكبيرة.</p>
+                            <p>حفر وتبطين القنوات المفتوحة بالخرسانة لحماية التربة من الانجراف، أو إنشاء قنوات مغلقة
+                                لنقل تدفقات المياه الكبيرة.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>أعمال الحفر والردم وإعادة التأهيل</h4>
-                            <p>أعمال الحفر المخصصة لمد الأنابيب والعبارات، والردم الهندسي المتطابق مع الكود السعودي، وإعادة سفلتة الطرق بعد الانتهاء.</p>
+                            <p>أعمال الحفر المخصصة لمد الأنابيب والعبارات، والردم الهندسي المتطابق مع الكود السعودي،
+                                وإعادة سفلتة الطرق بعد الانتهاء.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>ربط الشبكات بنقاط التصريف المعتمدة</h4>
-                            <p>ربط شبكات تصريف مياه الأمطار المحلية بنقاط المصب النهائية المعتمدة أو الأودية ومجاري الصرف العامة.</p>
+                            <p>ربط شبكات تصريف مياه الأمطار المحلية بنقاط المصب النهائية المعتمدة أو الأودية ومجاري
+                                الصرف العامة.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>أعمال الحماية من الانجراف وتجمع المياه</h4>
-                            <p>تنفيذ كتل كسر التدفق (Riprap) والجدران الاستنادية لحماية مجاري التصريف من التآكل وتجنب تجمع المياه العشوائي.</p>
+                            <p>تنفيذ كتل كسر التدفق (Riprap) والجدران الاستنادية لحماية مجاري التصريف من التآكل وتجنب
+                                تجمع المياه العشوائي.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>اختبار الشبكات والتحقق من كفاءة التصريف</h4>
-                            <p>إجراء اختبارات التدفق والتسرب وضغط المياه للتأكد من مطابقة جميع أجزاء الشبكة للمواصفات وكفاءتها التشغيلية.</p>
+                            <p>إجراء اختبارات التدفق والتسرب وضغط المياه للتأكد من مطابقة جميع أجزاء الشبكة للمواصفات
+                                وكفاءتها التشغيلية.</p>
                         </div>
                         <div class="mobile-service-card">
                             <h4>الصيانة والتنظيف وإعادة التأهيل</h4>
-                            <p>إزالة الرواسب والأتربة والنفايات من شبكات وقنوات الصرف والمصائد والمناهل لضمان جاهزيتها الكاملة قبل موسم الأمطار.</p>
+                            <p>إزالة الرواسب والأتربة والنفايات من شبكات وقنوات الصرف والمصائد والمناهل لضمان جاهزيتها
+                                الكاملة قبل موسم الأمطار.</p>
                         </div>
                     </div>
                 </div>
@@ -1262,7 +1418,8 @@
                     <line x1="0" y1="200" x2="1920" y2="200" stroke-dasharray="10 10" />
                     <line x1="200" y1="0" x2="200" y2="1000" stroke-dasharray="10 10" />
                 </g>
-                <text x="50" y="240" fill="rgba(212, 175, 55, 0.25)" font-family="monospace" font-size="11">REF_CREDENTIALS_GRID</text>
+                <text x="50" y="240" fill="rgba(212, 175, 55, 0.25)" font-family="monospace"
+                    font-size="11">REF_CREDENTIALS_GRID</text>
             </svg>
         </div>
         <div class="container">
@@ -1273,7 +1430,8 @@
                 </div>
                 <h2 class="section-headline">الشهادات والاعتمادات الرسمية</h2>
                 <p class="section-sub-desc">
-                    نوثق التزامنا بالجودة والامتثال والمعايير المهنية من خلال مجموعة من الشهادات والاعتمادات والوثائق الرسمية.
+                    نوثق التزامنا بالجودة والامتثال والمعايير المهنية من خلال مجموعة من الشهادات والاعتمادات والوثائق
+                    الرسمية.
                 </p>
             </div>
 
@@ -1487,6 +1645,7 @@
                     <ul class="footer-nav-links">
                         <li><a href="#home">الرئيسية</a></li>
                         <li><a href="#about">من نحن</a></li>
+                        <li><a href="#org-chart">الهيكل التنظيمي</a></li>
                         <li><a href="#services">خدماتنا</a></li>
                         <li><a href="#sectors">القطاعات</a></li>
                         <li><a href="#projects">مشاريعنا</a></li>

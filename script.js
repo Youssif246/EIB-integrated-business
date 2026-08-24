@@ -6,6 +6,11 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+    // Register GSAP ScrollTrigger plugin (GSAP is loaded via CDN before this script)
+    if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
+    }
+
     /* --- SERVICES DATA --- */
     const servicesData = {
         'general-contract': {
@@ -1107,6 +1112,1145 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    /* --- ORGANIZATIONAL STRUCTURE SECTION LOGIC --- */
+    const orgChartData = [
+        {
+            id: "pmo",
+            name: "إدارة المشاريع",
+            en: "PMO",
+            icon: "fa-clipboard-list",
+            row: 1,
+            responsibilities: [
+                "مدير إدارة المشاريع",
+                "مديرو المشاريع",
+                "مهندسو التخطيط",
+                "مهندسو التكلفة",
+                "مهندسو الموقع",
+                "مراقبو المستندات",
+                "التقارير ومؤشرات الأداء",
+                "إدارة التغيير والمطالبات"
+            ]
+        },
+        {
+            id: "engineering",
+            name: "الإدارة الهندسية والفنية",
+            en: "Engineering Department",
+            icon: "fa-pen-ruler",
+            row: 1,
+            responsibilities: [
+                "الهندسة المدنية والإنشائية",
+                "الهندسة المعمارية",
+                "الهندسة الكهربائية",
+                "الهندسة الميكانيكية",
+                "أنظمة التهوية والتكييف (HVAC)",
+                "السباكة والصرف الصحي",
+                "أنظمة مكافحة الحريق",
+                "نمذجة معلومات البناء (BIM) والتنسيق",
+                "التصميم والمخططات التنفيذية",
+                "دراسة الكميات والمواصفات"
+            ]
+        },
+        {
+            id: "infrastructure",
+            name: "إدارة البنية التحتية والأعمال الكبرى",
+            en: "Infrastructure & Heavy Works",
+            icon: "fa-road",
+            row: 1,
+            responsibilities: [
+                "قسم الطرق",
+                "قسم الجسور",
+                "قسم الأنفاق",
+                "قسم تصريف مياه الأمطار",
+                "قسم شبكات المياه والصرف",
+                "أعمال الموقع العامة",
+                "مشاريع البنية التحتية الخارجية"
+            ]
+        },
+        {
+            id: "buildings",
+            name: "إدارة المباني والإنشاءات",
+            en: "Buildings Construction",
+            icon: "fa-building",
+            row: 1,
+            responsibilities: [
+                "المباني الحكومية العامة",
+                "المستشفيات والمراكز الطبية",
+                "الجامعات والمدارس والمنشآت التعليمية",
+                "المجمعات والمراكز التجارية",
+                "الفنادق والمنتجعات السياحية",
+                "المصانع والمستودعات اللوجستية",
+                "المشاريع والفلل السكنية"
+            ]
+        },
+        {
+            id: "mep",
+            name: "إدارة الأعمال الكهروميكانيكية",
+            en: "MEP Department",
+            icon: "fa-bolt",
+            row: 1,
+            responsibilities: [
+                "القسم الكهربائي وشبكات الطاقة",
+                "القسم الميكانيكي والمعدات",
+                "أعمال السباكة والصرف الصحي",
+                "شبكات مكافحة الحريق والسلامة",
+                "الأنظمة والشبكات منخفضة التيار"
+            ]
+        },
+        {
+            id: "fitout",
+            name: "إدارة التشطيبات والـ Fit-Out",
+            en: "Fit-Out & Finishes",
+            icon: "fa-paint-roller",
+            row: 1,
+            responsibilities: [
+                "التشطيبات الداخلية والديكورات الفاخرة",
+                "أعمال الأرضيات والحوائط والجدران",
+                "أعمال الجبس والأسقف المستعارة",
+                "النجارة والأبواب والديكورات الخشبية",
+                "الأعمال المعدنية والزجاجية التجميلية",
+                "التصاميم والديكورات الداخلية الخاصة",
+                "أعمال الـ Fit-Out للمعارض والمكاتب"
+            ]
+        },
+        {
+            id: "quality",
+            name: "إدارة الجودة",
+            en: "QA / QC",
+            icon: "fa-shield-halved",
+            row: 1,
+            responsibilities: [
+                "مهندسو الجودة وفحص المشاريع",
+                "مفتشو الجودة بمواقع العمل",
+                "المختبرات وفحوصات المواد الإنشائية",
+                "مراقبة جودة المواد الموردة",
+                "التفتيش الهندسي وإعداد السجلات",
+                "إجراءات معالجة عدم المطابقة الفنية"
+            ]
+        },
+        {
+            id: "safety",
+            name: "إدارة السلامة والصحة والبيئة",
+            en: "HSE Department",
+            icon: "fa-helmet-safety",
+            row: 1,
+            responsibilities: [
+                "مدير السلامة والصحة المهنية",
+                "مهندسو السلامة بالمواقع",
+                "ضباط ومفتشو السلامة بالميدان",
+                "أعمال التوعية والتدريب الدوري للعمال",
+                "تقييم المخاطر بمواقع العمل وتفاديها",
+                "خطط الطوارئ والاستجابة السريعة"
+            ]
+        },
+        {
+            id: "business_dev",
+            name: "إدارة تطوير الأعمال",
+            en: "Business Development",
+            icon: "fa-chart-line",
+            row: 2,
+            responsibilities: [
+                "استقطاب المشاريع والفرص الاستثمارية",
+                "متابعة المناقصات وطلبات التأهيل",
+                "إعداد العروض الفنية والمالية",
+                "إدارة علاقات العملاء والمطورين",
+                "عقد الشراكات والتحالفات الاستراتيجية"
+            ]
+        },
+        {
+            id: "hr",
+            name: "الموارد البشرية والشؤون الإدارية",
+            en: "HR & Administration",
+            icon: "fa-users",
+            row: 2,
+            responsibilities: [
+                "التوظيف واستقطاب الكفاءات الهندسية",
+                "شؤون الموظفين والعلاقات الحكومية",
+                "التدريب وتطوير الكفاءات البشرية",
+                "تقييم الأداء والمكافآت والترقيات",
+                "الخدمات الإدارية وتسيير المكاتب"
+            ]
+        },
+        {
+            id: "finance",
+            name: "الإدارة المالية",
+            en: "Finance Department",
+            icon: "fa-scale-balanced",
+            row: 2,
+            responsibilities: [
+                "المحاسبة العامة والمراجعة الداخلية",
+                "حسابات المشاريع وتكاليف الإنشاء",
+                "إعداد الموازنات والتقارير المالية",
+                "التحليل المالي ودراسات التدفقات",
+                "الرقابة المالية والامتثال الضريبي"
+            ]
+        },
+        {
+            id: "operations",
+            name: "إدارة التشغيل والصيانة",
+            en: "Operations & Maintenance",
+            icon: "fa-wrench",
+            row: 2,
+            responsibilities: [
+                "خطط الصيانة الوقائية للمنشآت",
+                "أعمال الصيانة التصحيحية والطارئة",
+                "إدارة المرافق والخدمات العامة",
+                "الصيانة الكهروميكانيكية المتكاملة",
+                "إدارة المخزون وقطع الغيار التشغيلية"
+            ]
+        },
+        {
+            id: "warehouses",
+            name: "إدارة المستودعات والمواد",
+            en: "Warehouses & Materials",
+            icon: "fa-boxes-stacked",
+            row: 2,
+            responsibilities: [
+                "استلام المواد وفحص سلامة التوريد",
+                "تخزين المواد والمحافظة عليها هندسياً",
+                "صرف المواد ومراقبة خطوط الإنتاج",
+                "إدارة المخزون والحدود الدنيا للتوريد",
+                "أعمال الجرد الدوري والمطابقة للمخازن"
+            ]
+        },
+        {
+            id: "equipment",
+            name: "إدارة المعدات والأسطول",
+            en: "Equipment & Fleet",
+            icon: "fa-truck-monster",
+            row: 2,
+            responsibilities: [
+                "متابعة وتشغيل المعدات الثقيلة (رافعات، حفارات)",
+                "إدارة أسطول المركبات ومعدات النقل",
+                "برامج الصيانة الوقائية للآليات",
+                "الصيانة التصحيحية وإصلاح الأعطال الميدانية",
+                "سجلات المعدات وكفاءة التشغيل والاستهلاك"
+            ]
+        },
+        {
+            id: "procurement",
+            name: "إدارة المشتريات وسلسلة الإمداد",
+            en: "Procurement & Supply Chain",
+            icon: "fa-cart-flatbed",
+            row: 2,
+            responsibilities: [
+                "مشتريات المواد والمعدات الهندسية",
+                "إدارة وتأهيل الموردين والشركاء",
+                "المناقصات الخاصة بالمقاولين الفرعيين",
+                "أعمال النقليات وتوريد المواد للمواقع",
+                "الخدمات اللوجستية وتأمين سلاسل التوريد"
+            ]
+        },
+        {
+            id: "quantities",
+            name: "إدارة الكميات والتكاليف",
+            en: "Quantity Surveying & Costs",
+            icon: "fa-calculator",
+            row: 2,
+            responsibilities: [
+                "حساب وتقدير كميات المشاريع",
+                "التحكم في التكاليف والمقارنة بالميزانية",
+                "إعداد المدفوعات والمستخلصات المرحلية",
+                "إجراء الحساب الختامي للمشاريع المنجزة",
+                "توقع وإدارة التدفقات النقدية للمشاريع"
+            ]
+        },
+        {
+            id: "commercial",
+            name: "الإدارة التجارية والعقود",
+            en: "Commercial & Contracts",
+            icon: "fa-file-signature",
+            row: 2,
+            responsibilities: [
+                "دراسة وصياغة وإدارة العقود الهندسية",
+                "إدارة المطالبات المالية وتمديد الوقت (EOT)",
+                "دراسة وإعداد أوامر التغيير والمطابقة",
+                "إدارة الفواتير والمدفوعات التعاقدية",
+                "إغلاق وتسليم العقود بشكل نهائي"
+            ]
+        }
+    ];
+
+    // Render nodes dynamically
+    const row1Container = document.getElementById('orgDesktopRow1');
+    const row2Container = document.getElementById('orgDesktopRow2');
+    const mobileContainer = document.getElementById('orgMobileContainer');
+
+    if (row1Container && row2Container && mobileContainer) {
+        // Render Row 1 Desktop
+        row1Container.innerHTML = orgChartData
+            .filter(d => d.row === 1)
+            .map(d => getDesktopNodeMarkup(d))
+            .join('');
+
+        // Render Row 2 Desktop
+        row2Container.innerHTML = orgChartData
+            .filter(d => d.row === 2)
+            .map(d => getDesktopNodeMarkup(d))
+            .join('');
+
+        // Render Mobile Tree structure
+        const leadership = [
+            { level: 1, name: "مجلس الإدارة", en: "Board of Directors", icon: "fa-users-gear", id: "board" },
+            { level: 2, name: "الرئيس التنفيذي", en: "Chief Executive Officer", icon: "fa-user-tie", id: "ceo" },
+            { level: 3, name: "المدير التنفيذي لقطاع المقاولات", en: "Executive Director - Contracting Sector", icon: "fa-building-user", id: "director" }
+        ];
+
+        let mobileHtml = `
+            <div class="org-mobile-tree">
+                <!-- Level 1 Node -->
+                <div class="org-tree-node level-1" id="m-node-board">
+                    <div class="node-icon"><i class="fa-solid ${leadership[0].icon}"></i></div>
+                    <div class="node-info">
+                        <h3>${leadership[0].name}</h3>
+                        <span>${leadership[0].en}</span>
+                    </div>
+                </div>
+
+                <!-- Connector Line 1 -->
+                <div class="org-tree-connector-vertical c1"></div>
+
+                <!-- Level 2 Node -->
+                <div class="org-tree-node level-2" id="m-node-ceo">
+                    <div class="node-icon"><i class="fa-solid ${leadership[1].icon}"></i></div>
+                    <div class="node-info">
+                        <h3>${leadership[1].name}</h3>
+                        <span>${leadership[1].en}</span>
+                    </div>
+                </div>
+
+                <!-- Connector Line 2 -->
+                <div class="org-tree-connector-vertical c2"></div>
+
+                <!-- Level 3 Node -->
+                <div class="org-tree-node level-3" id="m-node-director">
+                    <div class="node-icon"><i class="fa-solid ${leadership[2].icon}"></i></div>
+                    <div class="node-info">
+                        <h3>${leadership[2].name}</h3>
+                        <span>${leadership[2].en}</span>
+                    </div>
+                </div>
+
+                <!-- Connector Line 3 -->
+                <div class="org-tree-connector-vertical c3"></div>
+
+                <!-- Sector 1 Header -->
+                <div class="org-tree-sector-header sec-1 clickable-sector-header" data-target="trunk-1">
+                    <div class="sector-badge">القطاع الأول</div>
+                    <div class="sector-header-title-group">
+                        <h4>تنفيذ المشاريع الإنشائية والبنية التحتية</h4>
+                        <i class="fa-solid fa-chevron-down sector-toggle-icon"></i>
+                    </div>
+                    <span>Core Project Delivery</span>
+                </div>
+
+                <!-- Sector 1 Trunk & Branches -->
+                <div class="org-tree-trunk trunk-1">
+                    <div class="org-tree-trunk-line"></div>
+                    ${orgChartData
+                        .filter(d => d.row === 1)
+                        .map(d => `
+                            <div class="org-tree-department-wrapper" data-id="${d.id}">
+                                <div class="org-tree-node level-4" id="m-node-${d.id}">
+                                    <div class="node-corner-accent top-left"></div>
+                                    <div class="node-corner-accent top-right"></div>
+                                    <div class="node-corner-accent bottom-left"></div>
+                                    <div class="node-corner-accent bottom-right"></div>
+                                    <div class="node-card-header">
+                                        <div class="node-card-icon"><i class="fa-solid ${d.icon}"></i></div>
+                                        <div class="node-card-title-group">
+                                            <h4>${d.name}</h4>
+                                            ${d.en ? `<span class="node-card-en">${d.en}</span>` : ''}
+                                        </div>
+                                        <i class="fa-solid fa-chevron-down branch-toggle-icon"></i>
+                                    </div>
+                                    
+                                    <!-- Dynamic Responsibilities List (Expands Downwards inside the tree structure) -->
+                                    <div class="org-tree-sub-branch" id="m-branch-${d.id}" style="display:none; opacity:0; max-height:0; overflow:hidden;">
+                                        <ul class="org-tree-sub-list">
+                                            ${d.responsibilities.map(r => `
+                                                <li class="org-tree-sub-node">
+                                                    <i class="fa-regular fa-circle-check"></i>
+                                                    <span>${r}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        `)
+                        .join('')}
+                </div>
+
+                <!-- Sector 2 Header -->
+                <div class="org-tree-sector-header sec-2 clickable-sector-header" data-target="trunk-2">
+                    <div class="sector-badge">القطاع الثاني</div>
+                    <div class="sector-header-title-group">
+                        <h4>العمليات والمساندة الفنية واللوجستية</h4>
+                        <i class="fa-solid fa-chevron-down sector-toggle-icon"></i>
+                    </div>
+                    <span>Operations & Support</span>
+                </div>
+
+                <!-- Sector 2 Trunk & Branches -->
+                <div class="org-tree-trunk trunk-2">
+                    <div class="org-tree-trunk-line"></div>
+                    ${orgChartData
+                        .filter(d => d.row === 2)
+                        .map(d => `
+                            <div class="org-tree-department-wrapper" data-id="${d.id}">
+                                <div class="org-tree-node level-4" id="m-node-${d.id}">
+                                    <div class="node-corner-accent top-left"></div>
+                                    <div class="node-corner-accent top-right"></div>
+                                    <div class="node-corner-accent bottom-left"></div>
+                                    <div class="node-corner-accent bottom-right"></div>
+                                    <div class="node-card-header">
+                                        <div class="node-card-icon"><i class="fa-solid ${d.icon}"></i></div>
+                                        <div class="node-card-title-group">
+                                            <h4>${d.name}</h4>
+                                            ${d.en ? `<span class="node-card-en">${d.en}</span>` : ''}
+                                        </div>
+                                        <i class="fa-solid fa-chevron-down branch-toggle-icon"></i>
+                                    </div>
+                                    
+                                    <!-- Dynamic Responsibilities List (Expands Downwards inside the tree structure) -->
+                                    <div class="org-tree-sub-branch" id="m-branch-${d.id}" style="display:none; opacity:0; max-height:0; overflow:hidden;">
+                                        <ul class="org-tree-sub-list">
+                                            ${d.responsibilities.map(r => `
+                                                <li class="org-tree-sub-node">
+                                                    <i class="fa-regular fa-circle-check"></i>
+                                                    <span>${r}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        `)
+                        .join('')}
+                </div>
+            </div>
+        `;
+        mobileContainer.innerHTML = mobileHtml;
+
+        // Setup Sector Accordion Toggles (Trunk Expansion)
+        const sectorHeaders = mobileContainer.querySelectorAll('.clickable-sector-header');
+        sectorHeaders.forEach(header => {
+            const targetClass = header.getAttribute('data-target');
+            const trunk = mobileContainer.querySelector(`.${targetClass}`);
+            
+            // Start collapsed by default:
+            trunk.style.display = 'none';
+            trunk.style.maxHeight = '0';
+            trunk.style.opacity = '0';
+            trunk.style.overflow = 'hidden';
+            
+            header.addEventListener('click', () => {
+                const isActive = header.classList.contains('active');
+                
+                // Collapse all sectors first (accordion behavior)
+                sectorHeaders.forEach(h => {
+                    const wasActive = h.classList.contains('active');
+                    h.classList.remove('active');
+                    const tc = h.getAttribute('data-target');
+                    const t = mobileContainer.querySelector(`.${tc}`);
+                    if (wasActive) {
+                        if (window.gsap) {
+                            gsap.to(t, { 
+                                maxHeight: 0, 
+                                opacity: 0, 
+                                duration: 0.35, 
+                                ease: 'power2.inOut',
+                                onComplete: () => {
+                                    t.style.display = 'none';
+                                    if (window.ScrollTrigger) ScrollTrigger.refresh();
+                                } 
+                            });
+                        } else {
+                            t.style.display = 'none';
+                            t.style.maxHeight = '0';
+                            t.style.opacity = '0';
+                            if (window.ScrollTrigger) ScrollTrigger.refresh();
+                        }
+                    }
+                });
+                
+                if (!isActive) {
+                    header.classList.add('active');
+                    trunk.style.display = 'block';
+                    trunk.offsetHeight; // force reflow
+                    
+                    if (window.gsap) {
+                        // Reset sub-elements inside this trunk for the schematic drawing animation
+                        const trunkLine = trunk.querySelector('.org-tree-trunk-line');
+                        const wrappers = trunk.querySelectorAll('.org-tree-department-wrapper');
+                        
+                        gsap.set(trunkLine, { scaleY: 0, transformOrigin: 'top center' });
+                        wrappers.forEach(w => {
+                            const node = w.querySelector('.org-tree-node.level-4');
+                            gsap.set(w, { '--branch-width': '0px' });
+                            gsap.set(node, { opacity: 0, scale: 0.95 });
+                        });
+                        
+                        // Create schematic drawing timeline
+                        const drawTimeline = gsap.timeline({
+                            onComplete: () => {
+                                if (window.ScrollTrigger) ScrollTrigger.refresh();
+                            }
+                        });
+                        
+                        // 1. Expand trunk container first
+                        drawTimeline.to(trunk, { 
+                            maxHeight: trunk.scrollHeight + 800, 
+                            opacity: 1, 
+                            duration: 0.4, 
+                            ease: 'power2.out' 
+                        });
+                        
+                        // 2. Draw vertical connector line
+                        drawTimeline.to(trunkLine, { 
+                            scaleY: 1, 
+                            duration: 0.45, 
+                            ease: 'none' 
+                        }, '-=0.1');
+                        
+                        // 3. Staggered department card reveals (branch link draws first, then card pops)
+                        wrappers.forEach((w, idx) => {
+                            const node = w.querySelector('.org-tree-node.level-4');
+                            drawTimeline.to(w, { 
+                                '--branch-width': '17px', 
+                                duration: 0.2, 
+                                ease: 'power1.out' 
+                            }, `+=${idx === 0 ? 0 : 0.05}`)
+                            .to(node, { 
+                                opacity: 1, 
+                                scale: 1, 
+                                duration: 0.35, 
+                                ease: 'cubic-bezier(0.16, 1, 0.3, 1)' 
+                            }, '-=0.1');
+                        });
+                    } else {
+                        trunk.style.maxHeight = 'none';
+                        trunk.style.opacity = '1';
+                        if (window.ScrollTrigger) ScrollTrigger.refresh();
+                    }
+                    
+                    // Smooth scroll to header
+                    setTimeout(() => {
+                        header.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                }
+            });
+        });
+
+        // Refresh ScrollTrigger so GSAP registers the new container height
+        if (window.ScrollTrigger) {
+            ScrollTrigger.refresh();
+        }
+
+        // Setup Mobile Accordion Toggles (Branch Expansion)
+        const mobileNodes = mobileContainer.querySelectorAll('.org-tree-node.level-4');
+        mobileNodes.forEach(node => {
+            node.addEventListener('click', (e) => {
+                const wrapper = node.closest('.org-tree-department-wrapper');
+                const subBranch = wrapper.querySelector('.org-tree-sub-branch');
+                const icon = wrapper.querySelector('.branch-toggle-icon');
+                const isExpanded = wrapper.classList.contains('org-active');
+
+                // Close all other accordions to keep layout clean
+                const allWrappers = mobileContainer.querySelectorAll('.org-tree-department-wrapper');
+                allWrappers.forEach(w => {
+                    if (w !== wrapper && w.classList.contains('org-active')) {
+                        w.classList.remove('org-active');
+                        const sb = w.querySelector('.org-tree-sub-branch');
+                        const ic = w.querySelector('.branch-toggle-icon');
+                        if (window.gsap) {
+                            gsap.to(sb, { maxHeight: 0, opacity: 0, duration: 0.35, onComplete: () => sb.style.display = 'none' });
+                            gsap.to(ic, { rotation: 0, duration: 0.3 });
+                        } else {
+                            sb.style.display = 'none';
+                            sb.style.maxHeight = '0';
+                            sb.style.opacity = '0';
+                            ic.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                });
+
+                if (isExpanded) {
+                    wrapper.classList.remove('org-active');
+                    if (window.gsap) {
+                        gsap.to(subBranch, { maxHeight: 0, opacity: 0, duration: 0.35, onComplete: () => subBranch.style.display = 'none' });
+                        gsap.to(icon, { rotation: 0, duration: 0.3 });
+                    } else {
+                        subBranch.style.display = 'none';
+                        subBranch.style.maxHeight = '0';
+                        subBranch.style.opacity = '0';
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                } else {
+                    wrapper.classList.add('org-active');
+                    subBranch.style.display = 'block';
+                    subBranch.offsetHeight; // Force layout reflow
+                    if (window.gsap) {
+                        gsap.to(subBranch, { maxHeight: subBranch.scrollHeight + 100, opacity: 1, duration: 0.45, ease: 'power2.out' });
+                        gsap.to(icon, { rotation: 180, duration: 0.3 });
+                    } else {
+                        subBranch.style.maxHeight = 'none';
+                        subBranch.style.opacity = '1';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+
+                    // Smooth scroll to card
+                    setTimeout(() => {
+                        wrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 150);
+                }
+            });
+        });
+
+        // Initialize cinematic blueprint construction entrance animations
+        initOrgEntranceAnimation();
+
+        // Setup Cinematic Entrance Animations (GSAP ScrollTrigger)
+        function initOrgEntranceAnimation() {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            
+            if (prefersReducedMotion) {
+                window.orgEntranceCompleted = true;
+                drawConnectorLines();
+                gsap.set('#org-chart .blueprint-grid-bg, #org-chart .technical-drawing-overlay, #org-chart .section-header-editorial', { opacity: 1, y: 0 });
+                gsap.set('.org-leadership-node, .org-link-vertical, .org-node-card', { opacity: 1, scale: 1 });
+                gsap.set('.org-tree-node, .org-tree-connector-vertical, .org-tree-trunk-line', { opacity: 1, scaleY: 1 });
+                gsap.set('.org-tree-department-wrapper', { '--branch-width': '17px' });
+                return;
+            }
+
+            const container = document.querySelector('.relative-org-container');
+            if (!container) return;
+
+            window.orgEntranceCompleted = false;
+
+            // Desktop vs Mobile Entrance Selector
+            if (window.innerWidth > 1024) {
+                // Desktop Timeline (trigger when 25%-35% of section enters viewport)
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '#org-chart',
+                        start: 'top 75%', // triggers when 25% enters viewport
+                        toggleActions: 'play none none none',
+                        once: true,
+                        onComplete: () => {
+                            window.orgEntranceCompleted = true;
+                            // Static redraw to ensure absolute mathematical alignment post-transforms
+                            drawConnectorLines();
+                            document.getElementById('org-chart')?.classList.add('org-entrance-done');
+                        }
+                    }
+                });
+
+                // Initial hidden state setup to prevent FOUC
+                gsap.set('#org-chart .blueprint-grid-bg', { opacity: 0 });
+                gsap.set('#org-chart .technical-drawing-overlay', { opacity: 0 });
+                gsap.set('#org-chart .section-header-editorial', { opacity: 0, y: 30 });
+                gsap.set('.org-leadership-node', { opacity: 0, scale: 0.95 });
+                gsap.set('.org-link-vertical', { scaleY: 0 });
+                gsap.set('.org-node-card', { opacity: 0, scale: 0.95 });
+
+                // Phase 01: Atmosphere Reveal
+                tl.to('#org-chart .blueprint-grid-bg', { opacity: 1, duration: 0.9 })
+                  .to('#org-chart .technical-drawing-overlay', { opacity: 1, duration: 0.9 }, '<')
+                  .to('#org-chart .section-header-editorial', { opacity: 1, y: 0, duration: 0.8, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' }, '-=0.6');
+
+                // Phase 02: Board Node Construction
+                tl.to('.board-node', { opacity: 1, scale: 1, borderColor: 'var(--card-border)', duration: 0.65, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+                  .to('.board-node', { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)', duration: 0.25, yoyo: true, repeat: 1 });
+
+                // Phase 03: Trunk 1 (Board to CEO)
+                const links = document.querySelectorAll('.org-link-vertical');
+                if (links.length >= 2) {
+                    tl.to(links[0], { scaleY: 1, transformOrigin: 'top center', duration: 0.35, ease: 'none' });
+                }
+
+                // Phase 04: CEO Node Construction
+                tl.to('.ceo-node', { opacity: 1, scale: 1, borderColor: 'var(--card-border)', duration: 0.65, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+                  .to('.ceo-node', { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)', duration: 0.25, yoyo: true, repeat: 1 });
+
+                // Phase 05: Trunk 2 (CEO to Director)
+                if (links.length >= 2) {
+                    tl.to(links[1], { scaleY: 1, transformOrigin: 'top center', duration: 0.35, ease: 'none' });
+                }
+
+                // Executive Director Node Construction
+                tl.to('.director-node', { opacity: 1, scale: 1, borderColor: 'rgba(212, 175, 55, 0.4)', duration: 0.65, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+                  .to('.director-node', { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)', duration: 0.25, yoyo: true, repeat: 1 });
+
+                // Phase 06 & 07: SVG Connector line drawings & sequential card reveals
+                appendAnimateConnectorPaths(tl);
+
+                // Final Stabilization pulse
+                tl.to('.org-leadership-node, .org-node-card', {
+                    boxShadow: '0 0 15px rgba(212, 175, 55, 0.25)',
+                    duration: 0.5,
+                    yoyo: true,
+                    repeat: 1
+                });
+            } else {
+                // Mobile Vertical Tree Animation Timeline
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '#org-chart',
+                        start: 'top 75%',
+                        toggleActions: 'play none none none',
+                        once: true,
+                        onComplete: () => {
+                            window.orgEntranceCompleted = true;
+                            document.getElementById('org-chart')?.classList.add('org-entrance-done');
+                        }
+                    }
+                });
+
+                // Set initial mobile hidden state
+                gsap.set('#org-chart .blueprint-grid-bg', { opacity: 0 });
+                gsap.set('#org-chart .technical-drawing-overlay', { opacity: 0 });
+                gsap.set('#org-chart .section-header-editorial', { opacity: 0, y: 25 });
+                gsap.set('.org-mobile-tree .org-tree-node, .org-mobile-tree .org-tree-sector-header', { opacity: 0, scale: 0.95 });
+                gsap.set('.org-mobile-tree .org-tree-connector-vertical', { scaleY: 0 });
+                gsap.set('.org-mobile-tree .org-tree-trunk-line', { scaleY: 0 });
+                gsap.set('.org-mobile-tree .org-tree-department-wrapper', { '--branch-width': '0px' });
+
+                // 1. Atmosphere reveal
+                tl.to('#org-chart .blueprint-grid-bg', { opacity: 1, duration: 0.7 })
+                  .to('#org-chart .technical-drawing-overlay', { opacity: 1, duration: 0.7 }, '<')
+                  .to('#org-chart .section-header-editorial', { opacity: 1, y: 0, duration: 0.7, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' }, '-=0.4');
+
+                // 2. Level 1 Node (Board)
+                tl.to('.org-mobile-tree #m-node-board', { opacity: 1, scale: 1, duration: 0.5, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+                  .to('.org-mobile-tree #m-node-board', { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)', duration: 0.2, yoyo: true, repeat: 1 });
+
+                // 3. Connector 1
+                tl.to('.org-mobile-tree .c1', { scaleY: 1, transformOrigin: 'top center', duration: 0.3, ease: 'none' });
+
+                // 4. Level 2 Node (CEO)
+                tl.to('.org-mobile-tree #m-node-ceo', { opacity: 1, scale: 1, duration: 0.5, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+                  .to('.org-mobile-tree #m-node-ceo', { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)', duration: 0.2, yoyo: true, repeat: 1 });
+
+                // 5. Connector 2
+                tl.to('.org-mobile-tree .c2', { scaleY: 1, transformOrigin: 'top center', duration: 0.3, ease: 'none' });
+
+                // 6. Level 3 Node (Director)
+                tl.to('.org-mobile-tree #m-node-director', { opacity: 1, scale: 1, duration: 0.5, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
+                  .to('.org-mobile-tree #m-node-director', { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)', duration: 0.2, yoyo: true, repeat: 1 });
+
+                // 7. Connector 3
+                tl.to('.org-mobile-tree .c3', { scaleY: 1, transformOrigin: 'top center', duration: 0.3, ease: 'none' });
+
+                // 8. Sector 1 Header
+                tl.to('.org-mobile-tree .sec-1', { opacity: 1, scale: 1, duration: 0.45, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+
+                // 9. Sector 2 Header
+                tl.to('.org-mobile-tree .sec-2', { opacity: 1, scale: 1, duration: 0.45, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+
+                // 10. Final mobile visible elements glow pulse
+                tl.to('.org-mobile-tree .org-tree-node:not(.level-4), .org-mobile-tree .org-tree-sector-header', {
+                    boxShadow: '0 0 12px rgba(212, 175, 55, 0.3)',
+                    duration: 0.45,
+                    yoyo: true,
+                    repeat: 1
+                });
+            }
+        }
+
+        // SVG Connector Animate function
+        function appendAnimateConnectorPaths(timeline) {
+            const svg = document.getElementById('orgConnectorSvg');
+            if (!svg) return;
+
+            svg.innerHTML = ''; // Reset
+
+            const director = document.getElementById('directorNode');
+            const row1 = document.getElementById('orgDesktopRow1');
+            const row2 = document.getElementById('orgDesktopRow2');
+            const container = document.querySelector('.relative-org-container');
+
+            if (!director || !row1 || !row2 || !container) return;
+
+            const dirPos = getRelativePos(director, container);
+            const r1Pos = getRelativePos(row1, container);
+            const r2Pos = getRelativePos(row2, container);
+
+            const dirBottomX = dirPos.left + director.offsetWidth / 2;
+            const dirBottomY = dirPos.top + director.offsetHeight;
+
+            const r1TopY = r1Pos.top;
+            const r2TopY = r2Pos.top;
+
+            const trunk1Y = dirBottomY + (r1TopY - dirBottomY) / 2;
+            const trunk2Y = r1Pos.top + row1.offsetHeight + (r2TopY - (r1Pos.top + row1.offsetHeight)) / 2;
+
+            const cardsRow1 = row1.querySelectorAll('.org-node-card');
+            const cardsRow2 = row2.querySelectorAll('.org-node-card');
+
+            // Internal helper to create paths with stroke dash offset
+            function createPath(d, className) {
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', d);
+                path.setAttribute('stroke', 'rgba(212, 175, 55, 0.25)');
+                path.setAttribute('stroke-width', '1.5');
+                path.setAttribute('fill', 'none');
+                if (className) path.setAttribute('class', className);
+                svg.appendChild(path);
+
+                const length = path.getTotalLength();
+                path.style.strokeDasharray = length;
+                path.style.strokeDashoffset = length;
+                return path;
+            }
+
+            // Internal helper to create gold junction indicator dots
+            function createJunctionDot(cx, cy) {
+                const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                dot.setAttribute('cx', cx);
+                dot.setAttribute('cy', cy);
+                dot.setAttribute('r', '4');
+                dot.setAttribute('fill', 'var(--gold-accent)');
+                dot.style.opacity = '0';
+                dot.style.transform = 'scale(0)';
+                dot.style.transformOrigin = `${cx}px ${cy}px`;
+                svg.appendChild(dot);
+                return dot;
+            }
+
+            // 1. Trunk 1 drawing (Director bottom center -> Row 1 horizontal trunk line)
+            const trunk1 = createPath(`M ${dirBottomX} ${dirBottomY} L ${dirBottomX} ${trunk1Y}`, 'trunk-1-path');
+            timeline.to(trunk1, { strokeDashoffset: 0, duration: 0.45, ease: 'none' });
+
+            // Pulse center junction dot
+            const dot1 = createJunctionDot(dirBottomX, trunk1Y);
+            timeline.to(dot1, { opacity: 1, scale: 1.5, duration: 0.15, ease: 'power1.out' })
+                    .to(dot1, { scale: 1, duration: 0.1, ease: 'power1.in' });
+
+            // Row 1 Outward branching lines & drop reveals
+            if (cardsRow1.length > 0) {
+                const firstCardPos = getRelativePos(cardsRow1[0], container);
+                const lastCardPos = getRelativePos(cardsRow1[cardsRow1.length - 1], container);
+                const startX = firstCardPos.left + cardsRow1[0].offsetWidth / 2;
+                const endX = lastCardPos.left + cardsRow1[cardsRow1.length - 1].offsetWidth / 2;
+
+                const leftBranch1 = createPath(`M ${dirBottomX} ${trunk1Y} L ${startX} ${trunk1Y}`, 'branch-1-left');
+                const rightBranch1 = createPath(`M ${dirBottomX} ${trunk1Y} L ${endX} ${trunk1Y}`, 'branch-1-right');
+
+                // Animate horizontal branch lines outward from the center in parallel
+                timeline.to([leftBranch1, rightBranch1], { strokeDashoffset: 0, duration: 0.5, ease: 'power1.inOut' }, '-=0.1');
+
+                // Staggered drops and card reveals
+                cardsRow1.forEach((card, index) => {
+                    const cardPos = getRelativePos(card, container);
+                    const cardX = cardPos.left + card.offsetWidth / 2;
+                    const cardY = cardPos.top;
+
+                    const drop = createPath(`M ${cardX} ${trunk1Y} L ${cardX} ${cardY}`, `drop-1-${index}`);
+                    timeline.to(drop, { strokeDashoffset: 0, duration: 0.25, ease: 'none' }, `r1-grow+=${index * 0.12}`);
+                    timeline.fromTo(card, 
+                        { opacity: 0, scale: 0.92, y: 15, borderColor: 'rgba(212, 175, 55, 0)' },
+                        { opacity: 1, scale: 1, y: 0, borderColor: 'var(--card-border)', duration: 0.45, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+                        `r1-grow+=${index * 0.12 + 0.1}`
+                    );
+                });
+            }
+
+            // 2. Trunk 2 drawing (Row 1 junction center -> Row 2 horizontal trunk line)
+            const trunk2 = createPath(`M ${dirBottomX} ${trunk1Y} L ${dirBottomX} ${trunk2Y}`, 'trunk-2-path');
+            timeline.to(trunk2, { strokeDashoffset: 0, duration: 0.45, ease: 'none' });
+
+            // Pulse second center junction dot
+            const dot2 = createJunctionDot(dirBottomX, trunk2Y);
+            timeline.to(dot2, { opacity: 1, scale: 1.5, duration: 0.15, ease: 'power1.out' })
+                    .to(dot2, { scale: 1, duration: 0.1, ease: 'power1.in' });
+
+            // Row 2 Outward branching lines & drop reveals
+            if (cardsRow2.length > 0) {
+                const firstCardPos2 = getRelativePos(cardsRow2[0], container);
+                const lastCardPos2 = getRelativePos(cardsRow2[cardsRow2.length - 1], container);
+                const startX2 = firstCardPos2.left + cardsRow2[0].offsetWidth / 2;
+                const endX2 = lastCardPos2.left + cardsRow2[cardsRow2.length - 1].offsetWidth / 2;
+
+                const leftBranch2 = createPath(`M ${dirBottomX} ${trunk2Y} L ${startX2} ${trunk2Y}`, 'branch-2-left');
+                const rightBranch2 = createPath(`M ${dirBottomX} ${trunk2Y} L ${endX2} ${trunk2Y}`, 'branch-2-right');
+
+                timeline.to([leftBranch2, rightBranch2], { strokeDashoffset: 0, duration: 0.5, ease: 'power1.inOut' }, '-=0.1');
+
+                cardsRow2.forEach((card, index) => {
+                    const cardPos = getRelativePos(card, container);
+                    const cardX = cardPos.left + card.offsetWidth / 2;
+                    const cardY = cardPos.top;
+
+                    const drop = createPath(`M ${cardX} ${trunk2Y} L ${cardX} ${cardY}`, `drop-2-${index}`);
+                    timeline.to(drop, { strokeDashoffset: 0, duration: 0.25, ease: 'none' }, `r2-grow+=${index * 0.12}`);
+                    timeline.fromTo(card, 
+                        { opacity: 0, scale: 0.92, y: 15, borderColor: 'rgba(212, 175, 55, 0)' },
+                        { opacity: 1, scale: 1, y: 0, borderColor: 'var(--card-border)', duration: 0.45, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' },
+                        `r2-grow+=${index * 0.12 + 0.1}`
+                    );
+                });
+            }
+        }
+    }
+
+        // Setup Desktop hover paths and click events (re-attached after dynamic node injection)
+        const desktopNodes = document.querySelectorAll('.org-node-card');
+        desktopNodes.forEach(node => {
+            node.addEventListener('mouseenter', () => {
+                if (!window.orgEntranceCompleted) return;
+                highlightConnectorPath(node);
+                desktopNodes.forEach(n => {
+                    if (n !== node) n.classList.add('org-dimmed');
+                });
+                node.classList.add('org-active');
+            });
+
+            node.addEventListener('mouseleave', () => {
+                removeHighlightPath();
+                desktopNodes.forEach(n => n.classList.remove('org-dimmed'));
+                node.classList.remove('org-active');
+            });
+
+            node.addEventListener('click', () => {
+                const nodeId = node.getAttribute('data-id');
+                openOrgModal(nodeId);
+            });
+        });
+
+    function getDesktopNodeMarkup(d) {
+        const enLabel = d.en ? `<span class="node-card-en">${d.en}</span>` : '';
+        return `
+            <div class="org-node-card" data-id="${d.id}" id="node-${d.id}">
+                <div class="node-corner-accent top-left"></div>
+                <div class="node-corner-accent top-right"></div>
+                <div class="node-corner-accent bottom-left"></div>
+                <div class="node-corner-accent bottom-right"></div>
+                <div class="node-card-header">
+                    <div class="node-card-icon"><i class="fa-solid ${d.icon}"></i></div>
+                    <div class="node-card-title-group">
+                        <h4>${d.name}</h4>
+                        ${enLabel}
+                    </div>
+                </div>
+                <div class="node-card-cta">
+                    <span>عرض المسؤوليات</span> <i class="fa-solid fa-chevron-left"></i>
+                </div>
+            </div>
+        `;
+    }
+
+    // Modal controls for Org Chart
+    const orgModal = document.getElementById('orgNodeModal');
+    const orgModalTitle = document.getElementById('orgModalTitle');
+    const orgModalSubtitle = document.getElementById('orgModalSubtitle');
+    const orgModalList = document.getElementById('orgModalList');
+    const orgModalClose = document.getElementById('orgModalCloseBtn');
+    const orgModalBackdrop = document.getElementById('orgModalBackdrop');
+
+    function openOrgModal(nodeId) {
+        const data = orgChartData.find(d => d.id === nodeId);
+        if (!data || !orgModal) return;
+
+        orgModalTitle.textContent = data.name;
+        orgModalSubtitle.textContent = data.en || '';
+        orgModalList.innerHTML = data.responsibilities.map(r => `<li><i class="fa-regular fa-circle-check"></i> ${r}</li>`).join('');
+
+        orgModal.style.display = 'flex';
+        orgModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        gsap.killTweensOf([orgModal, '#orgModalBackdrop', '.org-modal-container']);
+        gsap.fromTo(orgModal, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+        gsap.fromTo('#orgModalBackdrop', { opacity: 0 }, { opacity: 1, duration: 0.3 });
+        gsap.fromTo('.org-modal-container',
+            { opacity: 0, scale: 0.95, y: 30 },
+            { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'back.out(1.2)' }
+        );
+    }
+
+    function closeOrgModal() {
+        if (!orgModal) return;
+        orgModal.setAttribute('aria-hidden', 'true');
+
+        gsap.to('.org-modal-container', {
+            opacity: 0,
+            scale: 0.95,
+            y: 30,
+            duration: 0.35,
+            ease: 'power2.inOut'
+        });
+        gsap.to('#orgModalBackdrop', { opacity: 0, duration: 0.3 });
+        gsap.to(orgModal, {
+            opacity: 0,
+            duration: 0.3,
+            onComplete: () => {
+                orgModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+    }
+
+    if (orgModalClose && orgModalBackdrop) {
+        orgModalClose.addEventListener('click', closeOrgModal);
+        orgModalBackdrop.addEventListener('click', closeOrgModal);
+    }
+
+    // Helper function to get relative position of an element to a container
+    function getRelativePos(element, container) {
+        let top = 0;
+        let left = 0;
+        let current = element;
+        while (current && current !== container) {
+            top += current.offsetTop;
+            left += current.offsetLeft;
+            current = current.offsetParent;
+        }
+        return { top, left };
+    }
+
+    // SVG Connector Drawing logic
+    function drawConnectorLines() {
+        const svg = document.getElementById('orgConnectorSvg');
+        if (!svg || window.innerWidth <= 1024) return;
+        if (!window.orgEntranceCompleted) return;
+
+        svg.innerHTML = ''; // Clear previous
+
+        const director = document.getElementById('directorNode');
+        const row1 = document.getElementById('orgDesktopRow1');
+        const row2 = document.getElementById('orgDesktopRow2');
+        const container = document.querySelector('.relative-org-container');
+
+        if (!director || !row1 || !row2 || !container) return;
+
+        const dirPos = getRelativePos(director, container);
+        const r1Pos = getRelativePos(row1, container);
+        const r2Pos = getRelativePos(row2, container);
+
+        const dirBottomX = dirPos.left + director.offsetWidth / 2;
+        const dirBottomY = dirPos.top + director.offsetHeight;
+
+        const r1TopY = r1Pos.top;
+        const r2TopY = r2Pos.top;
+
+        const trunk1Y = dirBottomY + (r1TopY - dirBottomY) / 2;
+        const trunk2Y = r1Pos.top + row1.offsetHeight + (r2TopY - (r1Pos.top + row1.offsetHeight)) / 2;
+
+        const cardsRow1 = row1.querySelectorAll('.org-node-card');
+        const cardsRow2 = row2.querySelectorAll('.org-node-card');
+
+        let pathD = '';
+
+        // Executive Director bottom connector vertical trunk
+        pathD += `M ${dirBottomX} ${dirBottomY} L ${dirBottomX} ${trunk1Y} `;
+
+        // Row 1 Horizontal connector
+        if (cardsRow1.length > 0) {
+            const firstCardPos = getRelativePos(cardsRow1[0], container);
+            const lastCardPos = getRelativePos(cardsRow1[cardsRow1.length - 1], container);
+            const startX = firstCardPos.left + cardsRow1[0].offsetWidth / 2;
+            const endX = lastCardPos.left + cardsRow1[cardsRow1.length - 1].offsetWidth / 2;
+
+            pathD += `M ${startX} ${trunk1Y} L ${endX} ${trunk1Y} `;
+
+            cardsRow1.forEach(card => {
+                const cardPos = getRelativePos(card, container);
+                const cardX = cardPos.left + card.offsetWidth / 2;
+                const cardY = cardPos.top;
+                pathD += `M ${cardX} ${trunk1Y} L ${cardX} ${cardY} `;
+            });
+        }
+
+        // Mid-Trunk down to Row 2
+        pathD += `M ${dirBottomX} ${trunk1Y} L ${dirBottomX} ${trunk2Y} `;
+
+        // Row 2 Horizontal connector
+        if (cardsRow2.length > 0) {
+            const firstCardPos = getRelativePos(cardsRow2[0], container);
+            const lastCardPos = getRelativePos(cardsRow2[cardsRow2.length - 1], container);
+            const startX = firstCardPos.left + cardsRow2[0].offsetWidth / 2;
+            const endX = lastCardPos.left + cardsRow2[cardsRow2.length - 1].offsetWidth / 2;
+
+            pathD += `M ${startX} ${trunk2Y} L ${endX} ${trunk2Y} `;
+
+            cardsRow2.forEach(card => {
+                const cardPos = getRelativePos(card, container);
+                const cardX = cardPos.left + card.offsetWidth / 2;
+                const cardY = cardPos.top;
+                pathD += `M ${cardX} ${trunk2Y} L ${cardX} ${cardY} `;
+            });
+        }
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathD);
+        path.setAttribute('stroke', 'rgba(212, 175, 55, 0.18)');
+        path.setAttribute('stroke-width', '1.5');
+        path.setAttribute('fill', 'none');
+        path.setAttribute('id', 'connectorPath');
+        svg.appendChild(path);
+    }
+
+    function highlightConnectorPath(card) {
+        const svg = document.getElementById('orgConnectorSvg');
+        if (!svg || window.innerWidth <= 1024) return;
+
+        const oldHighlight = document.getElementById('highlightPath');
+        if (oldHighlight) oldHighlight.remove();
+
+        const director = document.getElementById('directorNode');
+        const row = card.closest('.org-grid-row');
+        const container = document.querySelector('.relative-org-container');
+
+        if (!director || !row || !container) return;
+
+        const dirPos = getRelativePos(director, container);
+        const cardPos = getRelativePos(card, container);
+
+        const dirBottomX = dirPos.left + director.offsetWidth / 2;
+        const dirBottomY = dirPos.top + director.offsetHeight;
+
+        const cardX = cardPos.left + card.offsetWidth / 2;
+        const cardY = cardPos.top;
+
+        let pathD = '';
+
+        if (row.classList.contains('row-1')) {
+            const row1 = document.getElementById('orgDesktopRow1');
+            const r1Pos = getRelativePos(row1, container);
+            const trunkY = dirBottomY + (r1Pos.top - dirBottomY) / 2;
+
+            pathD += `M ${dirBottomX} ${dirBottomY} L ${dirBottomX} ${trunkY} L ${cardX} ${trunkY} L ${cardX} ${cardY}`;
+        } else {
+            const row1 = document.getElementById('orgDesktopRow1');
+            const row2 = document.getElementById('orgDesktopRow2');
+            const r1Pos = getRelativePos(row1, container);
+            const r2Pos = getRelativePos(row2, container);
+            const trunk2Y = r1Pos.top + row1.offsetHeight + (r2Pos.top - (r1Pos.top + row1.offsetHeight)) / 2;
+
+            pathD += `M ${dirBottomX} ${dirBottomY} L ${dirBottomX} ${trunk2Y} L ${cardX} ${trunk2Y} L ${cardX} ${cardY}`;
+        }
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathD);
+        path.setAttribute('stroke', '#d4af37'); // Warm Gold
+        path.setAttribute('stroke-width', '2.5');
+        path.setAttribute('fill', 'none');
+        path.setAttribute('id', 'highlightPath');
+        svg.appendChild(path);
+    }
+
+    function removeHighlightPath() {
+        const highlight = document.getElementById('highlightPath');
+        if (highlight) highlight.remove();
+    }
+
+    // Call layout and connectors on load and resize
+    window.addEventListener('load', drawConnectorLines);
+    window.addEventListener('resize', drawConnectorLines);
+    setTimeout(drawConnectorLines, 500);
+
     /* --- CREDENTIALS SECTION LOGIC --- */
     const credentialsData = [
         {
@@ -1350,14 +2494,205 @@ function setupFilterSlider(wrapperSelector, prevBtnId, nextBtnId, scrollStep = 2
     setTimeout(updateState, 500);
 }
 
+// EIB Hero Slider Implementation
+function initHeroSlider() {
+    const slider = document.querySelector('.hero-slider');
+    if (!slider) return;
+
+    const slides = document.querySelectorAll('.hero-slide');
+    const prevBtn = document.querySelector('.hero-slider-arrow.prev-slide');
+    const nextBtn = document.querySelector('.hero-slider-arrow.next-slide');
+    const indicators = document.querySelectorAll('.hero-slider-indicators .indicator-item');
+    
+    let currentIndex = 0;
+    const slideCount = slides.length;
+    const intervalTime = 5000; // 5 seconds
+    let slideInterval;
+    let isTransitioning = false;
+
+    // Preload slide images sequentially after page load
+    function preloadAllImages() {
+        slides.forEach((slide) => {
+            const imgEl = slide.querySelector('.hero-slide-img');
+            if (imgEl && imgEl.dataset.bg) {
+                const img = new Image();
+                img.src = imgEl.dataset.bg;
+                img.onload = () => {
+                    imgEl.style.backgroundImage = `url('${imgEl.dataset.bg}')`;
+                    imgEl.removeAttribute('data-bg');
+                };
+            }
+        });
+    }
+
+    if (document.readyState === 'complete') {
+        preloadAllImages();
+    } else {
+        window.addEventListener('load', preloadAllImages);
+    }
+
+    function showSlide(index) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        // Ensure target image is loaded immediately
+        const targetSlide = slides[index];
+        const imgEl = targetSlide.querySelector('.hero-slide-img');
+        if (imgEl && imgEl.dataset.bg) {
+            imgEl.style.backgroundImage = `url('${imgEl.dataset.bg}')`;
+            imgEl.removeAttribute('data-bg');
+        }
+
+        // Deactivate current slide
+        slides[currentIndex].classList.remove('active');
+        indicators[currentIndex].classList.remove('active');
+
+        // Activate new slide
+        currentIndex = index;
+        slides[currentIndex].classList.add('active');
+        indicators[currentIndex].classList.add('active');
+
+        // Reset progress lines
+        resetProgressLines();
+        startProgressLine(currentIndex);
+
+        setTimeout(() => {
+            isTransitioning = false;
+        }, 1200); // matches CSS opacity transition
+    }
+
+    function nextSlide() {
+        const nextIdx = (currentIndex + 1) % slideCount;
+        showSlide(nextIdx);
+    }
+
+    function prevSlide() {
+        const prevIdx = (currentIndex - 1 + slideCount) % slideCount;
+        showSlide(prevIdx);
+    }
+
+    // Auto Playback Timer
+    function startTimer() {
+        stopTimer();
+        slideInterval = setInterval(nextSlide, intervalTime);
+    }
+
+    function stopTimer() {
+        if (slideInterval) {
+            clearInterval(slideInterval);
+        }
+    }
+
+    // Progress Bar Animation
+    function resetProgressLines() {
+        indicators.forEach(ind => {
+            const line = ind.querySelector('.indicator-line-fill');
+            if (line) {
+                line.style.transition = 'none';
+                line.style.width = '0%';
+            }
+        });
+    }
+
+    function startProgressLine(index) {
+        const activeInd = indicators[index];
+        if (!activeInd) return;
+        const line = activeInd.querySelector('.indicator-line-fill');
+        if (line) {
+            // Force reflow
+            void line.offsetWidth;
+            line.style.transition = `width ${intervalTime}ms linear`;
+            line.style.width = '100%';
+        }
+    }
+
+    // Event Listeners for Nav Arrows
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            startTimer(); // reset timer
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            startTimer(); // reset timer
+        });
+    }
+
+    // Event Listeners for Pagination Indicators
+    indicators.forEach((ind, idx) => {
+        ind.addEventListener('click', () => {
+            showSlide(idx);
+            startTimer(); // reset timer
+        });
+    });
+
+    // Touch Support for Mobile Swiping
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    slider.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    slider.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+        const swipeThreshold = 50;
+        const diff = touchEndX - touchStartX;
+        if (Math.abs(diff) > swipeThreshold) {
+            if (diff > 0) {
+                // Swipe Left-to-Right: Go to previous slide (Backward in RTL)
+                prevSlide();
+            } else {
+                // Swipe Right-to-Left: Go to next slide (Forward in RTL)
+                nextSlide();
+            }
+            startTimer();
+        }
+    }
+
+    // Keyboard Navigation (Only if slider is partially in viewport)
+    document.addEventListener('keydown', (e) => {
+        const rect = slider.getBoundingClientRect();
+        const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
+        
+        if (inViewport) {
+            if (e.key === 'ArrowLeft') {
+                nextSlide();
+                startTimer();
+            } else if (e.key === 'ArrowRight') {
+                prevSlide();
+                startTimer();
+            }
+        }
+    });
+
+    // Init first progress bar and timer
+    resetProgressLines();
+    startProgressLine(0);
+    startTimer();
+}
+
 // Initialize on DOM ready
 function initFilterSliders() {
     setupFilterSlider('.sectors-nav-slider-wrapper', 'sectorScrollPrev', 'sectorScrollNext', 180);
     setupFilterSlider('.projects-filter-slider-wrapper', 'projectScrollPrev', 'projectScrollNext', 200);
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initFilterSliders);
-} else {
+// Initialize all DOM components
+function initAll() {
     initFilterSliders();
+    initHeroSlider();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+} else {
+    initAll();
 }
