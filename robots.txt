@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /style.css
+Allow: /script.js
+
+Sitemap: https://eliteintegrated.sa/sitemap.xml

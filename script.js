@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'General Contracting Solutions',
             desc: 'نقدم حلول مقاولات متكاملة تبدأ من دراسة المشروع والتخطيط وحتى التنفيذ والتسليم، مع إدارة فعالة للوقت والتكلفة والجودة والتنسيق بين مختلف التخصصات.',
             descEn: 'Comprehensive contracting solutions from project feasibility study and planning to execution and final handover, with effective time, cost, quality, and multi-disciplinary management.',
-            img: 'assets/service_general.jpg',
+            img: 'assets/services/general-contract/service_general.webp',
             pills: ['إدارة كاملة', 'BIM COORDINATION', 'تحكم بالوقت والتكلفة'],
             pillsEn: ['Turnkey Management', 'BIM Coordination', 'Cost & Schedule Control']
         },
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Civil & Structural Works',
             desc: 'تنفيذ أعمال الخرسانة المسلحة والهياكل والمباني والأعمال المدنية المرتبطة بالمشروع، وفق المخططات والمواصفات المعتمدة ومتطلبات الجودة والسلامة.',
             descEn: 'Execution of reinforced concrete structures, steel skeletons, building superstructures, and civil works in strict compliance with approved engineering drawings and the Saudi Building Code.',
-            img: 'assets/service_civil.jpg',
+            img: 'assets/services/general-contract/service_civil.webp',
             pills: ['أعمال خرسانية', 'هياكل معدنية', 'كود البناء السعودي'],
             pillsEn: ['Reinforced Concrete', 'Steel Structures', 'Saudi Building Code']
         },
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Infrastructure Engineering',
             desc: 'تنفيذ شبكات المياه والصرف والخدمات والطرق والأعمال المدنية الخارجية والمرافق المرتبطة بالمشروعات والتطوير العمراني.',
             descEn: 'Execution of water and sewage networks, utility trunks, road grading, external civil works, and public infrastructure supporting urban development.',
-            img: 'assets/infrastructure.jpg',
+            img: 'assets/services/general-contract/infrastructure.webp',
             pills: ['شبكات مياه وصرف', 'تأسيس طرق', 'مرافق عامة'],
             pillsEn: ['Water & Sewer Trunks', 'Road Construction', 'Public Utilities']
         },
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Integrated MEP Systems',
             desc: 'تنفيذ وتنسيق الأنظمة الكهربائية والميكانيكية والسباكة ضمن منظومة متكاملة تضمن كفاءة التشغيل وسهولة الصيانة وجودة التنفيذ.',
             descEn: 'Complete execution and coordination of mechanical, electrical, and plumbing systems within an integrated engineering framework for operational reliability and ease of maintenance.',
-            img: 'assets/service_mep.jpg',
+            img: 'assets/services/MEP-services/service_mep.webp',
             pills: ['أنظمة متكاملة', 'مخططات تنسيقية', 'BIM MODELING'],
             pillsEn: ['Integrated Systems', 'Combined Shop Drawings', 'BIM Modeling']
         },
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Electrical & Power Systems',
             desc: 'تنفيذ أنظمة القوى والتوزيع والإنارة واللوحات الكهربائية وتمديدات الكابلات والأنظمة المساندة وفق المتطلبات الفنية للمشروع.',
             descEn: 'Installation of high/low voltage power distribution networks, main switchboards, cabling, smart architectural lighting, and auxiliary power systems.',
-            img: 'assets/service_electric.jpg',
+            img: 'assets/services/MEP-services/service_electric.webp',
             pills: ['لوحات تحكم وقوى', 'شبكات توزيع كهربائي', 'أنظمة إنارة ذكية'],
             pillsEn: ['Power & Control Panels', 'Distribution Grids', 'Smart Lighting']
         },
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'HVAC & Ventilation Systems',
             desc: 'تصميم وتنفيذ وتركيب أنظمة التكييف المركزي والتهوية والدكت ووحدات التبريد بما يحقق الراحة الحرارية وكفاءة التشغيل.',
             descEn: 'Design, supply, and installation of central HVAC systems, chillers, ductwork, air handling units, and emergency ventilation to ensure indoor air quality and energy efficiency.',
-            img: 'assets/service_hvac.jpg',
+            img: 'assets/services/MEP-services/service_hvac.webp',
             pills: ['تكييف مركزي Chillers', 'تمديد دكت صاج', 'وحدات معالجة الهواء'],
             pillsEn: ['Central Chillers', 'Ductwork Fabrication', 'Air Handling Units']
         },
@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Plumbing & Water Supply',
             desc: 'تنفيذ شبكات تغذية المياه والصرف الصحي والمضخات والخزانات والتمديدات الصحية بكفاءة واعتمادية عالية.',
             descEn: 'High-reliability execution of domestic water supply networks, sanitary drainage, booster pump sets, storage tanks, and sanitary fixtures.',
-            img: 'assets/service_plumbing.jpg',
+            img: 'assets/services/MEP-services/service_plumbing.webp',
             pills: ['مضخات وخزانات', 'شبكات تغذية وصرف', 'اعتمادية تشغيلية عالية'],
             pillsEn: ['Booster Pumps & Tanks', 'Supply & Drainage', 'High Reliability']
         },
@@ -105,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Fire Protection & Fighting Systems',
             desc: 'تنفيذ شبكات الرش الآلي، مضخات الحريق، الهوزريل والأنظمة المرتبطة بالحماية من الحريق وفق متطلبات المشروع والاشتراطات المعتمدة والـ NFPA.',
             descEn: 'Execution of automatic sprinkler networks, certified fire pump sets, hose reels, and clean agent fire suppression complying with Civil Defense and NFPA standards.',
-            img: 'assets/service_fire.jpg',
+            img: 'assets/services/MEP-services/service_fire.webp',
             pills: ['رشاشات مياه آلية', 'مضخات حريق معتمدة', 'كود الدفاع المدني'],
             pillsEn: ['Fire Sprinklers', 'Certified Fire Pumps', 'NFPA & Civil Defense']
         },
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Premium Interior Fit-Out',
             desc: 'تنفيذ أعمال الجبس والدهانات والأرضيات والأسقف والديكورات والأعمال الخشبية والإضاءة والتفاصيل الداخلية بمستوى عالٍ من الجودة والفخامة.',
             descEn: 'High-end interior finishing covering gypsum false ceilings, luxury flooring, decorative painting, joinery, wall paneling, and architectural lighting fit-out.',
-            img: 'assets/service_interior.jpg',
+            img: 'assets/services/finishes-and-fit-out/service_interior.webp',
             pills: ['فخامة وجودة', 'ديكورات جبسية وخشبية', 'إضاءات فنية مدروسة'],
             pillsEn: ['Luxury Craftsmanship', 'Gypsum & Joinery', 'Architectural Lighting']
         },
@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Exterior Facades & Cladding',
             desc: 'تنفيذ واجهات الحجر والكلادينج والزجاج والدهانات الخارجية والعزل والتفاصيل المعمارية لإبراز هوية المبنى وتحسين أدائه ومظهره.',
             descEn: 'Installation of natural stone facades, aluminum composite cladding, curtain wall glazing, exterior insulation, and architectural envelope features.',
-            img: 'assets/service_exterior.jpg',
+            img: 'assets/services/finishes-and-fit-out/service_exterior.webp',
             pills: ['تركيب واجهات حجر', 'تغطية كلادينج وزجاج', 'عزل حراري ورطوبة'],
             pillsEn: ['Natural Stone Facades', 'Curtain Wall & Cladding', 'Thermal & Moisture Barrier']
         },
@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Project Management & Oversight',
             desc: 'إدارة متكاملة تشمل التخطيط والجدولة والتنسيق والمتابعة وضبط التكلفة والتقارير ومراقبة الإنجاز حتى التسليم النهائي.',
             descEn: 'End-to-end project management encompassing master scheduling, cost control, site supervision, risk management, and formal handover.',
-            img: 'assets/service_mgmt.jpg',
+            img: 'assets/services/management-and-specialty/service_mgmt.webp',
             pills: ['تخطيط وجدولة زمنية', 'مراقبة ميزانية وتكاليف', 'إشراف ومطابقة فنية'],
             pillsEn: ['Scheduling & Planning', 'Budget & Cost Control', 'Technical Supervision']
         },
@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Procurement & Supply Chain Management',
             desc: 'إدارة عمليات توريد المواد والمعدات، وتأهيل الموردين، ومتابعة الاعتمادات والتسليم لضمان استمرارية المشروع وتقليل مخاطر التأخير.',
             descEn: 'Comprehensive management of material procurement, vendor qualification, submittals, and site logistics to maintain continuous project momentum.',
-            img: 'assets/service_supply.jpg',
+            img: 'assets/services/management-and-specialty/service_supply.webp',
             pills: ['توريد خامات هندسية', 'تأهيل وفحص الموردين', 'إمدادات مستمرة آمنة'],
             pillsEn: ['Engineering Materials', 'Vendor Prequalification', 'Streamlined Logistics']
         },
@@ -165,7 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Quality Assurance & Quality Control',
             desc: 'تطبيق خطط الجودة والفحوصات والتوثيق ومتابعة الأعمال والمواد لضمان مطابقتها للمخططات والمواصفات ومتطلبات العميل.',
             descEn: 'Implementation of rigorous quality control plans, field inspections, material testing, and engineering submittals to guarantee 100% specification compliance.',
-            img: 'assets/service_qaqc.jpg',
+            img: 'assets/services/management-and-specialty/service_qaqc.webp',
             pills: ['أكواد جودة صارمة', 'فحوصات معملية وموقعية', 'توثيق هندسي شامل'],
             pillsEn: ['Strict Quality Standards', 'Lab & Field Inspections', 'Comprehensive Records']
         },
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Health, Safety & Environment (HSE)',
             desc: 'إدارة مخاطر مواقع العمل وتطبيق إجراءات السلامة والوقاية لحماية العاملين والممتلكات ودعم بيئة عمل آمنة ومنظمة.',
             descEn: 'Site hazard evaluation, environmental compliance, safety inspections, and continuous workforce training to maintain a secure, zero-accident environment.',
-            img: 'assets/service_hse.jpg',
+            img: 'assets/services/management-and-specialty/service_hse.webp',
             pills: ['صفر حوادث', 'معدات حماية شخصية', 'تدريب مستمر للعمالة'],
             pillsEn: ['Zero Accident Target', 'PPE & Site Protocols', 'Continuous HSE Training']
         },
@@ -189,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Operations & Maintenance (O&M)',
             desc: 'تقديم خدمات الصيانة الوقائية والتصحيحية والتشغيل للأنظمة والمرافق بما يساعد على استمرارية الأداء وإطالة العمر التشغيلي للأصول.',
             descEn: 'Preventive and corrective maintenance services for electromechanical assets, facilities, and utilities to maximize operational efficiency and asset lifespan.',
-            img: 'assets/maintenance_and_operation.png',
+            img: 'assets/services/management-and-specialty/maintenance_and_operation.webp',
             pills: ['صيانة وقائية دورية', 'تشغيل مرافق هندسية', 'استجابة سريعة للأعطال'],
             pillsEn: ['Preventive Maintenance', 'Facility Operations', 'Rapid Emergency Response']
         },
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Concrete & Steel Bridge Construction',
             desc: 'إنشاء وتشييد الجسور بمختلف الهياكل الخرسانية مسبقة الصب أو المصبوبة في الموقع، والجسور المعدنية ذات الكفاءة الإنشائية العالية.',
             descEn: 'Construction of precast and cast-in-place concrete bridges, composite bridge decks, and high-capacity steel structural bridges.',
-            img: 'assets/service_bridges1.png',
+            img: 'assets/services/bridges/service_bridges1.webp',
             pills: ['جسور خرسانية', 'هياكل معدنية', 'صب في الموقع', 'مسبقة الصنع'],
             pillsEn: ['Concrete Bridges', 'Steel Superstructures', 'Cast-in-Place', 'Precast Beams']
         },
@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Bridge Foundations & Piling',
             desc: 'حفر وتنفيذ الأساسات العميقة والخوازيق (Piles) والقواعد البيتونية وركائز الجسور لضمان استقرار الهياكل ونقل الأحمال بأمان.',
             descEn: 'Execution of deep foundations, large-diameter drilled shaft piles, heavy pile caps, and reinforced concrete bridge piers for stable load transfer.',
-            img: 'assets/service_bridges2.png',
+            img: 'assets/services/bridges/service_bridges2.webp',
             pills: ['أساسات عميقة', 'خوازيق الجسور', 'قواعد خرسانية', 'ركائز دعم'],
             pillsEn: ['Deep Foundations', 'Drilled Shaft Piles', 'Heavy Concrete Caps', 'Bridge Piers']
         },
@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Prestressed Girders & Deck Slabs',
             desc: 'تركيب الكمرات (Girders) الحاملة بمختلف الأوزان والفتحات، وتنفيذ بلاطات الأسطح لربط أجزاء الجسر الإنشائية.',
             descEn: 'Erection of heavy prestressed concrete girders, steel box girders, and reinforced concrete deck slabs across long span bridge structures.',
-            img: 'assets/service_bridges3.png',
+            img: 'assets/services/bridges/service_bridges3.webp',
             pills: ['كمرات رئيسية', 'بلاطات إنشائية', 'ربط الهياكل', 'توزيع الأحمال'],
             pillsEn: ['Prestressed Girders', 'Structural Deck Slabs', 'Span Erection', 'Load Distribution']
         },
@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Expansion Joints & Bridge Accessories',
             desc: 'تركيب فواصل التمدد المرنة، وحواجز الحماية الجانبية، وعزل الأسطح لمنع تسرب المياه، وتجهيز أعمال الرصف والإنهاء.',
             descEn: 'Installation of flexible expansion joints, concrete/steel safety crash barriers, bridge deck waterproofing membranes, and asphalt paving.',
-            img: 'assets/service_bridges4.png',
+            img: 'assets/services/bridges/service_bridges4.webp',
             pills: ['فواصل تمدد', 'حواجز سلامة', 'عزل رطوبة', 'رصف إسفلت'],
             pillsEn: ['Expansion Joints', 'Crash Barriers', 'Deck Waterproofing', 'Asphalt Paving']
         },
@@ -261,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Bridge MEP & Lighting Coordination',
             desc: 'تكامل المسارات المدنية مع الأنظمة الكهربائية والإضاءة وشبكات تصريف مياه الأمطار وتمديد الخدمات الخاصة بالجسر.',
             descEn: 'Seamless integration of bridge deck stormwater drainage, high-mast roadway lighting conduits, and utility crossings into structural elements.',
-            img: 'assets/service_bridges5.png',
+            img: 'assets/services/bridges/service_bridges5.webp',
             pills: ['تنسيق الخدمات', 'إنارة الجسور', 'تصريف مياه', 'أنظمة ذكية'],
             pillsEn: ['Utility Crossings', 'Roadway Lighting', 'Deck Drainage', 'Smart Monitoring']
         },
@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Bridge Erection & Safety Oversight',
             desc: 'إشراف كامل على مراحل التنفيذ وفق المعايير العالمية لضمان سلامة موقع العمل والتزامًا بالجودة المحددة والجدول الزمني.',
             descEn: 'Full engineering management, heavy lifting safety oversight, quality assurance, and timeline adherence for high-elevation bridge construction.',
-            img: 'assets/service_bridges6.png',
+            img: 'assets/services/bridges/service_bridges6.webp',
             pills: ['إدارة الجودة', 'جدول زمني', 'صحة وسلامة', 'إشراف هندسي'],
             pillsEn: ['Quality Assurance', 'Master Schedule', 'Heavy Lifting Safety', 'Engineering Supervision']
         },
@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Bridge Inspection & Structural Rehabilitation',
             desc: 'فحص دوري لهياكل الجسور، ومعالجة شروخ الخرسانة، وصيانة فواصل التمدد لرفع الكفاءة التشغيلية وضمان السلامة العامة.',
             descEn: 'Structural condition assessment, concrete crack injection repair, elastomeric bearing pad replacement, and bridge deck rehabilitation.',
-            img: 'assets/service_bridges7.png',
+            img: 'assets/services/bridges/service_bridges7.webp',
             pills: ['صيانة جسور', 'تأهيل إنشائي', 'حقن خرسانة', 'رفع الكفاءة'],
             pillsEn: ['Bridge Inspection', 'Structural Grouting', 'Bearing Pad Service', 'Load Capacity Enhancement']
         },
@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Tunnel Excavation & Ground Support',
             desc: 'تنفيذ أعمال الحفر المتخصص للأنفاق باستخدام آلات الحفر والدعم المؤقت بجدران التدعيم، مع التثبيت الدائم لطبقات الصخور والتربة.',
             descEn: 'Specialized tunnel excavation, rock bolting, lattice girder installation, shotcrete application, and permanent soil stabilization.',
-            img: 'assets/service_tunnels1.png',
+            img: 'assets/services/tunnels/service_tunnels1.webp',
             pills: ['حفر أنفاق', 'تدعيم صخري', 'شوتكريت Shotcrete', 'تثبيت التربة'],
             pillsEn: ['Tunnel Boring/Excavation', 'Rock Bolting', 'Fiber Shotcrete', 'Soil Stabilization']
         },
@@ -309,7 +309,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Concrete Tunnel Lining',
             desc: 'إنشاء بطانة النفق الخرسانية الدائمة لحماية الهيكل الداخلي وضمان استقراره الإنشائي ضد الضغوط الخارجية المستمرة.',
             descEn: 'Execution of cast-in-place and segmentally lined reinforced concrete tunnel shells to provide long-term structural integrity against overburden pressure.',
-            img: 'assets/service_tunnels2.png',
+            img: 'assets/services/tunnels/service_tunnels2.webp',
             pills: ['بطانة خرسانية', 'خرسانة مسلحة', 'هياكل الأنفاق', 'حماية إنشائية'],
             pillsEn: ['Permanent Lining', 'Reinforced Shell', 'Segmental Lining', 'Structural Protection']
         },
@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Tunnel Waterproofing & Sealing',
             desc: 'تركيب أغشية العزل المتقدمة لمعالجة تسربات المياه الجوفية وحماية حديد التسليح والأنظمة التشغيلية داخل النفق.',
             descEn: 'Installation of high-density geotextile membranes, waterstops, and chemical injection grouting to mitigate groundwater ingress in tunnel structures.',
-            img: 'assets/service_tunnels3.png',
+            img: 'assets/services/tunnels/service_tunnels3.webp',
             pills: ['عزل مياه', 'مياه جوفية', 'أغشية عزل', 'حقن المياه'],
             pillsEn: ['Waterproofing Membrane', 'Groundwater Control', 'Waterstop Gaskets', 'Injection Grouting']
         },
@@ -333,7 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Tunnel Drainage & Pumping Stations',
             desc: 'تنفيذ أنظمة تصريف متكاملة وقنوات تجميع المياه داخل النفق لضمان عدم تراكم السوائل والمحافظة على سلامة حركة السير.',
             descEn: 'Construction of invert drainage channels, continuous slotted drains, and heavy-duty sump pumping stations to prevent roadway flooding.',
-            img: 'assets/service_tunnels4.png',
+            img: 'assets/services/tunnels/service_tunnels4.webp',
             pills: ['تصريف أنفاق', 'قنوات مياه', 'مضخات رفع', 'تجميع السيول'],
             pillsEn: ['Invert Drainage', 'Continuous Channels', 'Submersible Pumps', 'Sump Collection']
         },
@@ -345,7 +345,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Cross-Passages & Technical Niches',
             desc: 'إنشاء ممرات الطوارئ الجانبية وغرف الخدمات التقنية اللازمة لإيواء لوحات التحكم والمولدات ومعدات الطوارئ.',
             descEn: 'Execution of pedestrian emergency cross-passages, transformer niches, electrical substations, and equipment housing within the tunnel alignment.',
-            img: 'assets/service_tunnels5.png',
+            img: 'assets/services/tunnels/service_tunnels5.webp',
             pills: ['غرف خدمات', 'ممرات طوارئ', 'تجهيز فني', 'لوحات تحكم'],
             pillsEn: ['Technical Chambers', 'Emergency Cross-Passages', 'Substation Niches', 'Control Panels']
         },
@@ -357,7 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Tunnel Jet Fan Ventilation & Power Integration',
             desc: 'أعمال الربط وتسهيل تمديدات التهوية الميكانيكية العملاقة والإنارة المخصصة للأنفاق وأنظمة الكشف عن الغاز والحرائق.',
             descEn: 'Infrastructure integration for heavy jet fan mechanical ventilation, continuous tunnel illumination, gas detection, and SCADA control networks.',
-            img: 'assets/service_tunnels6.png',
+            img: 'assets/services/tunnels/service_tunnels6.webp',
             pills: ['تهوية أنفاق', 'توزيع طاقة', 'إنارة الطوارئ', 'تكامل الأنظمة'],
             pillsEn: ['Jet Fan Ventilation', 'Power Distribution', 'Emergency Lighting', 'SCADA Integration']
         },
@@ -369,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Tunnel Life Safety & Fire Evacuation',
             desc: 'تأسيس أنظمة السلامة والأبواب المقاومة للحريق ومخارج الهروب والتهوية الاضطرارية لحماية مرتادي النفق.',
             descEn: 'Installation of heavy fire-rated escape doors, emergency call stations, smoke extraction control, and life safety evacuation signage.',
-            img: 'assets/service_tunnels7.png',
+            img: 'assets/services/tunnels/service_tunnels7.webp',
             pills: ['مخارج طوارئ', 'سلامة وحماية', 'أبواب حريق', 'خطط إخلاء'],
             pillsEn: ['Emergency Escapes', 'Life Safety Systems', 'Fire-Rated Doors', 'Smoke Extraction']
         },
@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Tunnel Inspection & Maintenance',
             desc: 'صيانة الهياكل الخرسانية التالفة، فحص شبكات العزل، صيانة أنظمة الصرف والتهوية لضمان استمرارية أمان النفق.',
             descEn: 'Periodic structural lining inspection, concrete spall repair, drainage flushing, and ventilation servicing to ensure continuous tunnel safety.',
-            img: 'assets/service_tunnels1.png',
+            img: 'assets/services/tunnels/service_tunnels1.webp',
             pills: ['صيانة أنفاق', 'تأهيل هياكل', 'حقن خرساني', 'فحص دوري'],
             pillsEn: ['Tunnel Maintenance', 'Structural Grouting', 'Lining Inspection', 'Drainage Flushing']
         },
@@ -393,7 +393,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Stormwater Pipeline Networks',
             desc: 'تمديد خطوط الأنابيب بمختلف الأقطار والمواد (مثل خرسانة مسلحة، HDPE) لنقل مياه الأمطار والسيول بكفاءة عالية.',
             descEn: 'Laying of large-diameter reinforced concrete and HDPE pipeline networks for municipal stormwater transmission and flood prevention.',
-            img: 'assets/service_stormwater1.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater1.webp',
             pills: ['أنابيب السيول', 'شبكات صرف', 'مواسير خرسانية', 'خطوط رئيسية'],
             pillsEn: ['Flood Pipelines', 'Drainage Networks', 'Reinforced Concrete Pipes', 'Main Trunk Lines']
         },
@@ -405,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Precast Manholes & Junction Chambers',
             desc: 'تنفيذ مناهل خرسانية مسبقة الصنع أو مصبوبة بالموقع لتسهيل أعمال الوصول والصيانة لشبكة التصريف.',
             descEn: 'Construction of precast and cast-in-place reinforced concrete manholes, drop structures, and inspection chambers for network access.',
-            img: 'assets/service_stormwater2.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater2.webp',
             pills: ['مناهل خرسانية', 'غرف تفتيش', 'غرف ربط', 'نقاط صيانة'],
             pillsEn: ['Concrete Manholes', 'Inspection Chambers', 'Junction Structures', 'Maintenance Access']
         },
@@ -417,7 +417,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Catch Basins & Street Gully Inlets',
             desc: 'تركيب مصائد المياه الجانبية والأفقية (Gully Pots) على الطرق والساحات لتجميع المياه السطحية بكفاءة وسرعة.',
             descEn: 'Installation of curb inlet catch basins and heavy-duty road gully pots to rapidly capture surface runoff during rainfall events.',
-            img: 'assets/service_stormwater3.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater3.webp',
             pills: ['مصائد مياه', 'فتحات تصريف', 'حماية الطرق', 'شبكات تجميع'],
             pillsEn: ['Catch Basins', 'Street Gully Inlets', 'Road Protection', 'Runoff Collection']
         },
@@ -429,7 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Box & Pipe Culverts',
             desc: 'إنشاء العبارات الصندوقية (Box Culverts) والأنبوبية الكبيرة لتمرير السيول ومجاري المياه أسفل الطرق ومسارات النقل.',
             descEn: 'Construction of single and multi-cell reinforced concrete box culverts underneath transport corridors for high-volume flood discharge.',
-            img: 'assets/service_stormwater4.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater4.webp',
             pills: ['عبارات صندوقية', 'عبارات أنبوبية', 'مجاري السيول', 'أعمال خرسانية'],
             pillsEn: ['Box Culverts', 'Pipe Culverts', 'Torrent Channels', 'Cast Concrete']
         },
@@ -441,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Open & Covered Drainage Channels',
             desc: 'حفر وتبطين القنوات المفتوحة بالخرسانة لحماية التربة من الانجراف، أو إنشاء قنوات مغلقة لنقل تدفقات المياه الكبيرة.',
             descEn: 'Excavation and concrete lining of open trapezoidal channels and subterranean covered duct channels for large stormwater flows.',
-            img: 'assets/service_stormwater5.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater5.webp',
             pills: ['قنوات مفتوحة', 'قنوات مغلقة', 'تبطين خرساني', 'توجيه التدفق'],
             pillsEn: ['Open Channels', 'Covered Ducts', 'Concrete Lining', 'Flow Diversion']
         },
@@ -453,7 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Trenching, Backfilling & Road Asphalt',
             desc: 'أعمال الحفر المخصصة لمد الأنابيب والعبارات، والردم الهندسي المتطابق مع الكود السعودي، وإعادة سفلتة الطرق بعد الانتهاء.',
             descEn: 'Deep trenching, engineered backfilling, base compaction, and road asphalt reinstatement complying with municipal standards.',
-            img: 'assets/service_stormwater6.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater6.webp',
             pills: ['حفر خنادق', 'ردم هندسي', 'سفلتة الطرق', 'دمك التربة'],
             pillsEn: ['Deep Trenching', 'Engineered Backfill', 'Asphalt Reinstatement', 'Soil Compaction']
         },
@@ -465,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Outfall Connections & Discharge Mains',
             desc: 'ربط شبكات تصريف مياه الأمطار المحلية بنقاط المصب النهائية المعتمدة أو الأودية ومجاري الصرف العامة.',
             descEn: 'Connecting municipal stormwater drainage networks to approved natural wadi basins, retention ponds, or main sea outfalls.',
-            img: 'assets/service_stormwater7.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater7.webp',
             pills: ['نقاط المصب', 'ربط الشبكة', 'خطوط ناقلة', 'اعتمادات رسمية'],
             pillsEn: ['Outfall Connections', 'Network Integration', 'Transmission Lines', 'Municipal Approvals']
         },
@@ -477,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Erosion Control & Velocity Dissipators',
             desc: 'تنفيذ كتل كسر التدفق (Riprap) والجدران الاستنادية لحماية مجاري التصريف من التآكل وتجنب تجمع المياه العشوائي.',
             descEn: 'Installation of stone riprap slope protection, gabion mattresses, retaining walls, and energy dissipators to prevent soil erosion during flash floods.',
-            img: 'assets/service_stormwater8.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater8.webp',
             pills: ['حماية التربة', 'كسر التدفق', 'جدران استنادية', 'منع تجمع المياه'],
             pillsEn: ['Slope Protection', 'Riprap & Gabions', 'Retaining Walls', 'Erosion Prevention']
         },
@@ -489,7 +489,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Hydrostatic Testing & Hydraulic Inspection',
             desc: 'إجراء اختبارات التدفق والتسرب وضغط المياه للتأكد من مطابقة جميع أجزاء الشبكة للمواصفات وكفاءتها التشغيلية.',
             descEn: 'Hydrostatic pressure testing, laser pipeline alignment inspection, and hydraulic flow validation prior to municipal handover.',
-            img: 'assets/service_stormwater9.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater9.webp',
             pills: ['اختبار التدفق', 'مطابقة المواصفات', 'فحص سلامة الأنابيب', 'تشغيل تجريبي'],
             pillsEn: ['Hydrotesting', 'Specification Verification', 'Pipeline CCTV Inspection', 'Commissioning']
         },
@@ -501,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Drainage Cleaning & Pre-Monsoon Maintenance',
             desc: 'إزالة الرواسب والأتربة والنفايات من شبكات وقنوات الصرف والمصائد والمناهل لضمان جاهزيتها الكاملة قبل موسم الأمطار.',
             descEn: 'High-pressure water jetting, desilting of catch basins, channel clearing, and seasonal readiness maintenance before heavy rainfall seasons.',
-            img: 'assets/service_stormwater10.png',
+            img: 'assets/services/stormwater-drainage/service_stormwater10.webp',
             pills: ['تنظيف شبكات', 'إزالة الترسبات', 'جاهزية موسمية', 'صيانة وقائية'],
             pillsEn: ['Pipeline Jetting', 'Desilting & Cleaning', 'Seasonal Preparedness', 'Preventive Servicing']
         }
@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Industrial Sector',
             desc: 'تنفيذ الأعمال المدنية والكهروميكانيكية والمرافق والخدمات للمصانع والمنشآت الصناعية والمستودعات وبيئات التشغيل المختلفة.',
             descEn: 'Civil, electromechanical, utility, and infrastructure works for factories, industrial plants, warehouses, and specialized operating environments.',
-            img: 'assets/industrial_sector.png'
+            img: 'assets/sectors/industrial_sector.png'
         },
         'medical': {
             idx: 'SECTOR ANALYSIS — S-05',
@@ -604,7 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Madinah General Hospital Electromechanical Works (500 Beds)',
             meta: 'المالك: وزارة الصحة • الصفة: مقاول من الباطن للأعمال الكهروميكانيكية',
             metaEn: 'Owner: Ministry of Health • Role: MEP Subcontractor',
-            img: 'assets/project1.png',
+            img: 'assets/projects/project1.webp',
             owner: 'وزارة الصحة',
             ownerEn: 'Ministry of Health',
             role: 'مقاول من الباطن للأعمال الكهروميكانيكية',
@@ -623,7 +623,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Durrat Al Riyadh Full Villas Construction',
             meta: 'المالك: الشيخ صالح كامل • الصفة: مقاول باطن',
             metaEn: 'Owner: Sheikh Saleh Kamel • Role: Main Subcontractor',
-            img: 'assets/project2.png',
+            img: 'assets/projects/project2.webp',
             owner: 'الشيخ صالح كامل',
             ownerEn: 'Sheikh Saleh Kamel',
             role: 'مقاول باطن',
@@ -642,7 +642,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'National Guard Students Hospital in Riyadh (HVAC Works)',
             meta: 'المالك: الحرس الوطني • الصفة: مقاول باطن أعمال التكييف',
             metaEn: 'Owner: National Guard • Role: HVAC Subcontractor',
-            img: 'assets/project3.png',
+            img: 'assets/projects/project3.webp',
             owner: 'الحرس الوطني',
             ownerEn: 'National Guard',
             role: 'مقاول باطن أعمال التكييف',
@@ -661,7 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Najran Community College Electromechanical Works',
             meta: 'المالك: وزارة التعليم العالي • الصفة: مقاول باطن',
             metaEn: 'Owner: Ministry of Higher Education • Role: Subcontractor',
-            img: 'assets/project4.png',
+            img: 'assets/projects/project4.webp',
             owner: 'وزارة التعليم العالي',
             ownerEn: 'Ministry of Higher Education',
             role: 'مقاول باطن',
@@ -680,7 +680,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Al-Baha College of Technology Electromechanical Works',
             meta: 'المالك: المعهد التقني والفني • الصفة: مقاول باطن',
             metaEn: 'Owner: Technical & Vocational Training Corp • Role: Subcontractor',
-            img: 'assets/project5.png',
+            img: 'assets/projects/project5.webp',
             owner: 'المعهد التقني والفني',
             ownerEn: 'Technical & Vocational Training Corp',
             role: 'مقاول باطن',
@@ -699,7 +699,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Aseer College of Technology (Concrete Works)',
             meta: 'المالك: المؤسسة العامة للتدريب المهني • الصفة: مقاول باطن أعمال الخرسانة',
             metaEn: 'Owner: Technical & Vocational Training Corp • Role: Concrete Subcontractor',
-            img: 'assets/project6.png',
+            img: 'assets/projects/project6.webp',
             owner: 'المؤسسة العامة للتدريب المهني',
             ownerEn: 'Technical & Vocational Training Corp',
             role: 'مقاول باطن أعمال الخرسانة',
@@ -718,7 +718,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Buraidah Court Complex (HVAC Works)',
             meta: 'المالك: وزارة العدل • الصفة: مقاول باطن',
             metaEn: 'Owner: Ministry of Justice • Role: HVAC Subcontractor',
-            img: 'assets/project7.png',
+            img: 'assets/projects/project7.webp',
             owner: 'وزارة العدل',
             ownerEn: 'Ministry of Justice',
             role: 'مقاول باطن',
@@ -737,7 +737,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Al-Dawadmi Pharmaceutical Warehouses (HVAC Works)',
             meta: 'المالك: وزارة الصحة • الصفة: مقاول باطن',
             metaEn: 'Owner: Ministry of Health • Role: HVAC Subcontractor',
-            img: 'assets/project8.png',
+            img: 'assets/projects/project8.webp',
             owner: 'وزارة الصحة',
             ownerEn: 'Ministry of Health',
             role: 'مقاول باطن',
@@ -756,7 +756,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Al-Rass Municipality (HVAC, MEP & Plumbing)',
             meta: 'المالك: وزارة البلدية • الصفة: مقاول باطن',
             metaEn: 'Owner: Ministry of Municipal Affairs • Role: Subcontractor',
-            img: 'assets/project9.png',
+            img: 'assets/projects/project9.webp',
             owner: 'وزارة البلدية',
             ownerEn: 'Ministry of Municipal Affairs',
             role: 'مقاول باطن',
@@ -775,7 +775,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Al-Asyah Municipality (HVAC, MEP & Plumbing)',
             meta: 'المالك: وزارة البلديات والقرويات • الصفة: مقاول باطن',
             metaEn: 'Owner: Ministry of Municipal & Rural Affairs • Role: Subcontractor',
-            img: 'assets/project10.png',
+            img: 'assets/projects/project10.webp',
             owner: 'وزارة البلديات والقرويات',
             ownerEn: 'Ministry of Municipal & Rural Affairs',
             role: 'مقاول باطن',
@@ -794,7 +794,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Sajir Outpatient Clinics (Internal Ducting Works)',
             meta: 'المالك: وزارة الصحة • الصفة: مقاول باطن',
             metaEn: 'Owner: Ministry of Health • Role: Subcontractor',
-            img: 'assets/project11.png',
+            img: 'assets/projects/project11.webp',
             owner: 'وزارة الصحة',
             ownerEn: 'Ministry of Health',
             role: 'مقاول باطن',
@@ -813,7 +813,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Umluj General Hospital',
             meta: 'المالك: وزارة الصحة • الصفة: مقاول باطن',
             metaEn: 'Owner: Ministry of Health • Role: Subcontractor',
-            img: 'assets/project15.png',
+            img: 'assets/projects/project15.webp',
             owner: 'وزارة الصحة',
             ownerEn: 'Ministry of Health',
             role: 'مقاول باطن',
@@ -832,7 +832,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'General Factory in Dammam (HVAC Works)',
             meta: 'المالك: مصنع جنرال • الصفة: مقاول باطن',
             metaEn: 'Owner: General Factory • Role: HVAC Subcontractor',
-            img: 'assets/project13.png',
+            img: 'assets/projects/project13.webp',
             owner: 'مصنع جنرال',
             ownerEn: 'General Factory',
             role: 'مقاول باطن',
@@ -851,7 +851,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Princess Nourah University Building 14 HVAC Works',
             meta: 'المالك: الجامعة • الصفة: مقاول باطن',
             metaEn: 'Owner: Princess Nourah University • Role: Subcontractor',
-            img: 'assets/project14.png',
+            img: 'assets/projects/project14.webp',
             owner: 'الجامعة',
             ownerEn: 'Princess Nourah University',
             role: 'مقاول باطن',
@@ -870,7 +870,7 @@ document.addEventListener('DOMContentLoaded', () => {
             titleEn: 'Al Rabie Factory (HVAC Works)',
             meta: 'المالك: خاص • الصفة: مقاول باطن',
             metaEn: 'Owner: Private Client • Role: HVAC Subcontractor',
-            img: 'assets/project14.png',
+            img: 'assets/projects/project14.webp',
             owner: 'خاص',
             ownerEn: 'Private Client',
             role: 'مقاول باطن',
@@ -1299,7 +1299,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="project-item-wrapper ${spanClass}" data-category="${project.category}" data-id="${project.id}">
                     <div class="project-architectural-card">
                         <div class="project-img-holder">
-                            <img src="${project.img}" alt="${title}" loading="lazy">
+                            <img src="${project.img}" alt="${title}" loading="lazy" width="1200" height="800">
                             <div class="project-img-darkener"></div>
                         </div>
                         <div class="project-details-overlay">
@@ -1322,7 +1322,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Bind click events to dynamically rendered cards
         const projectCards = projectsGallery.querySelectorAll('.project-item-wrapper');
         // Click to open project modal disabled
-        projectCards.forEach(card => {});
+        projectCards.forEach(card => { });
     }
 
     /* --- PROJECTS PORTFOLIO CATEGORY FILTERS --- */
@@ -1915,12 +1915,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="org-tree-trunk trunk-1">
                     <div class="org-tree-trunk-line"></div>
                     ${orgChartData
-                        .filter(d => d.row === 1)
-                        .map(d => {
-                            const title = isEnTree ? (d.en || d.name) : d.name;
-                            const subText = isEnTree ? '' : d.en;
-                            const listItems = isEnTree ? (d.responsibilitiesEn || d.responsibilities) : d.responsibilities;
-                            return `
+                .filter(d => d.row === 1)
+                .map(d => {
+                    const title = isEnTree ? (d.en || d.name) : d.name;
+                    const subText = isEnTree ? '' : d.en;
+                    const listItems = isEnTree ? (d.responsibilitiesEn || d.responsibilities) : d.responsibilities;
+                    return `
                             <div class="org-tree-department-wrapper" data-id="${d.id}">
                                 <div class="org-tree-node level-4" id="m-node-${d.id}">
                                     <div class="node-corner-accent top-left"></div>
@@ -1950,8 +1950,8 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                             </div>
                         `;
-                        })
-                        .join('')}
+                })
+                .join('')}
                 </div>
 
                 <!-- Sector 2 Header -->
@@ -1968,12 +1968,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="org-tree-trunk trunk-2">
                     <div class="org-tree-trunk-line"></div>
                     ${orgChartData
-                        .filter(d => d.row === 2)
-                        .map(d => {
-                            const title = isEnTree ? (d.en || d.name) : d.name;
-                            const subText = isEnTree ? '' : d.en;
-                            const listItems = isEnTree ? (d.responsibilitiesEn || d.responsibilities) : d.responsibilities;
-                            return `
+                .filter(d => d.row === 2)
+                .map(d => {
+                    const title = isEnTree ? (d.en || d.name) : d.name;
+                    const subText = isEnTree ? '' : d.en;
+                    const listItems = isEnTree ? (d.responsibilitiesEn || d.responsibilities) : d.responsibilities;
+                    return `
                             <div class="org-tree-department-wrapper" data-id="${d.id}">
                                 <div class="org-tree-node level-4" id="m-node-${d.id}">
                                     <div class="node-corner-accent top-left"></div>
@@ -2003,8 +2003,8 @@ document.addEventListener('DOMContentLoaded', () => {
                                 </div>
                             </div>
                         `;
-                        })
-                        .join('')}
+                })
+                .join('')}
                 </div>
             </div>
         `;
@@ -2015,16 +2015,16 @@ document.addEventListener('DOMContentLoaded', () => {
         sectorHeaders.forEach(header => {
             const targetClass = header.getAttribute('data-target');
             const trunk = mobileContainer.querySelector(`.${targetClass}`);
-            
+
             // Start collapsed by default:
             trunk.style.display = 'none';
             trunk.style.maxHeight = '0';
             trunk.style.opacity = '0';
             trunk.style.overflow = 'hidden';
-            
+
             header.addEventListener('click', () => {
                 const isActive = header.classList.contains('active');
-                
+
                 // Collapse all sectors first (accordion behavior)
                 sectorHeaders.forEach(h => {
                     const wasActive = h.classList.contains('active');
@@ -2033,15 +2033,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     const t = mobileContainer.querySelector(`.${tc}`);
                     if (wasActive) {
                         if (window.gsap) {
-                            gsap.to(t, { 
-                                maxHeight: 0, 
-                                opacity: 0, 
-                                duration: 0.35, 
+                            gsap.to(t, {
+                                maxHeight: 0,
+                                opacity: 0,
+                                duration: 0.35,
                                 ease: 'power2.inOut',
                                 onComplete: () => {
                                     t.style.display = 'none';
                                     if (window.ScrollTrigger) ScrollTrigger.refresh();
-                                } 
+                                }
                             });
                         } else {
                             t.style.display = 'none';
@@ -2051,67 +2051,67 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     }
                 });
-                
+
                 if (!isActive) {
                     header.classList.add('active');
                     trunk.style.display = 'block';
                     trunk.offsetHeight; // force reflow
-                    
+
                     if (window.gsap) {
                         // Reset sub-elements inside this trunk for the schematic drawing animation
                         const trunkLine = trunk.querySelector('.org-tree-trunk-line');
                         const wrappers = trunk.querySelectorAll('.org-tree-department-wrapper');
-                        
+
                         gsap.set(trunkLine, { scaleY: 0, transformOrigin: 'top center' });
                         wrappers.forEach(w => {
                             const node = w.querySelector('.org-tree-node.level-4');
                             gsap.set(w, { '--branch-width': '0px' });
                             gsap.set(node, { opacity: 0, scale: 0.95 });
                         });
-                        
+
                         // Create schematic drawing timeline
                         const drawTimeline = gsap.timeline({
                             onComplete: () => {
                                 if (window.ScrollTrigger) ScrollTrigger.refresh();
                             }
                         });
-                        
+
                         // 1. Expand trunk container first
-                        drawTimeline.to(trunk, { 
-                            maxHeight: trunk.scrollHeight + 800, 
-                            opacity: 1, 
-                            duration: 0.4, 
-                            ease: 'power2.out' 
+                        drawTimeline.to(trunk, {
+                            maxHeight: trunk.scrollHeight + 800,
+                            opacity: 1,
+                            duration: 0.4,
+                            ease: 'power2.out'
                         });
-                        
+
                         // 2. Draw vertical connector line
-                        drawTimeline.to(trunkLine, { 
-                            scaleY: 1, 
-                            duration: 0.45, 
-                            ease: 'none' 
+                        drawTimeline.to(trunkLine, {
+                            scaleY: 1,
+                            duration: 0.45,
+                            ease: 'none'
                         }, '-=0.1');
-                        
+
                         // 3. Staggered department card reveals (branch link draws first, then card pops)
                         wrappers.forEach((w, idx) => {
                             const node = w.querySelector('.org-tree-node.level-4');
-                            drawTimeline.to(w, { 
-                                '--branch-width': '17px', 
-                                duration: 0.2, 
-                                ease: 'power1.out' 
+                            drawTimeline.to(w, {
+                                '--branch-width': '17px',
+                                duration: 0.2,
+                                ease: 'power1.out'
                             }, `+=${idx === 0 ? 0 : 0.05}`)
-                            .to(node, { 
-                                opacity: 1, 
-                                scale: 1, 
-                                duration: 0.35, 
-                                ease: 'cubic-bezier(0.16, 1, 0.3, 1)' 
-                            }, '-=0.1');
+                                .to(node, {
+                                    opacity: 1,
+                                    scale: 1,
+                                    duration: 0.35,
+                                    ease: 'cubic-bezier(0.16, 1, 0.3, 1)'
+                                }, '-=0.1');
                         });
                     } else {
                         trunk.style.maxHeight = 'none';
                         trunk.style.opacity = '1';
                         if (window.ScrollTrigger) ScrollTrigger.refresh();
                     }
-                    
+
                     // Smooth scroll to header
                     setTimeout(() => {
                         header.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -2191,7 +2191,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Setup Cinematic Entrance Animations (GSAP ScrollTrigger)
         function initOrgEntranceAnimation() {
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            
+
             if (prefersReducedMotion) {
                 window.orgEntranceCompleted = true;
                 drawConnectorLines();
@@ -2235,12 +2235,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Phase 01: Atmosphere Reveal
                 tl.to('#org-chart .blueprint-grid-bg', { opacity: 1, duration: 0.9 })
-                  .to('#org-chart .technical-drawing-overlay', { opacity: 1, duration: 0.9 }, '<')
-                  .to('#org-chart .section-header-editorial', { opacity: 1, y: 0, duration: 0.8, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' }, '-=0.6');
+                    .to('#org-chart .technical-drawing-overlay', { opacity: 1, duration: 0.9 }, '<')
+                    .to('#org-chart .section-header-editorial', { opacity: 1, y: 0, duration: 0.8, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' }, '-=0.6');
 
                 // Phase 02: Board Node Construction
                 tl.to('.board-node', { opacity: 1, scale: 1, borderColor: 'var(--card-border)', duration: 0.65, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
-                  .to('.board-node', { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)', duration: 0.25, yoyo: true, repeat: 1 });
+                    .to('.board-node', { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)', duration: 0.25, yoyo: true, repeat: 1 });
 
                 // Phase 03: Trunk 1 (Board to CEO)
                 const links = document.querySelectorAll('.org-link-vertical');
@@ -2250,7 +2250,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Phase 04: CEO Node Construction
                 tl.to('.ceo-node', { opacity: 1, scale: 1, borderColor: 'var(--card-border)', duration: 0.65, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
-                  .to('.ceo-node', { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)', duration: 0.25, yoyo: true, repeat: 1 });
+                    .to('.ceo-node', { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)', duration: 0.25, yoyo: true, repeat: 1 });
 
                 // Phase 05: Trunk 2 (CEO to Director)
                 if (links.length >= 2) {
@@ -2259,7 +2259,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Executive Director Node Construction
                 tl.to('.director-node', { opacity: 1, scale: 1, borderColor: 'rgba(212, 175, 55, 0.4)', duration: 0.65, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
-                  .to('.director-node', { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)', duration: 0.25, yoyo: true, repeat: 1 });
+                    .to('.director-node', { boxShadow: '0 0 20px rgba(212, 175, 55, 0.4)', duration: 0.25, yoyo: true, repeat: 1 });
 
                 // Phase 06 & 07: SVG Connector line drawings & sequential card reveals
                 appendAnimateConnectorPaths(tl);
@@ -2297,26 +2297,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // 1. Atmosphere reveal
                 tl.to('#org-chart .blueprint-grid-bg', { opacity: 1, duration: 0.7 })
-                  .to('#org-chart .technical-drawing-overlay', { opacity: 1, duration: 0.7 }, '<')
-                  .to('#org-chart .section-header-editorial', { opacity: 1, y: 0, duration: 0.7, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' }, '-=0.4');
+                    .to('#org-chart .technical-drawing-overlay', { opacity: 1, duration: 0.7 }, '<')
+                    .to('#org-chart .section-header-editorial', { opacity: 1, y: 0, duration: 0.7, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' }, '-=0.4');
 
                 // 2. Level 1 Node (Board)
                 tl.to('.org-mobile-tree #m-node-board', { opacity: 1, scale: 1, duration: 0.5, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
-                  .to('.org-mobile-tree #m-node-board', { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)', duration: 0.2, yoyo: true, repeat: 1 });
+                    .to('.org-mobile-tree #m-node-board', { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)', duration: 0.2, yoyo: true, repeat: 1 });
 
                 // 3. Connector 1
                 tl.to('.org-mobile-tree .c1', { scaleY: 1, transformOrigin: 'top center', duration: 0.3, ease: 'none' });
 
                 // 4. Level 2 Node (CEO)
                 tl.to('.org-mobile-tree #m-node-ceo', { opacity: 1, scale: 1, duration: 0.5, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
-                  .to('.org-mobile-tree #m-node-ceo', { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)', duration: 0.2, yoyo: true, repeat: 1 });
+                    .to('.org-mobile-tree #m-node-ceo', { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)', duration: 0.2, yoyo: true, repeat: 1 });
 
                 // 5. Connector 2
                 tl.to('.org-mobile-tree .c2', { scaleY: 1, transformOrigin: 'top center', duration: 0.3, ease: 'none' });
 
                 // 6. Level 3 Node (Director)
                 tl.to('.org-mobile-tree #m-node-director', { opacity: 1, scale: 1, duration: 0.5, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' })
-                  .to('.org-mobile-tree #m-node-director', { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)', duration: 0.2, yoyo: true, repeat: 1 });
+                    .to('.org-mobile-tree #m-node-director', { boxShadow: '0 0 15px rgba(212, 175, 55, 0.3)', duration: 0.2, yoyo: true, repeat: 1 });
 
                 // 7. Connector 3
                 tl.to('.org-mobile-tree .c3', { scaleY: 1, transformOrigin: 'top center', duration: 0.3, ease: 'none' });
@@ -2404,7 +2404,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Pulse center junction dot
             const dot1 = createJunctionDot(dirBottomX, trunk1Y);
             timeline.to(dot1, { opacity: 1, scale: 1.5, duration: 0.15, ease: 'power1.out' })
-                    .to(dot1, { scale: 1, duration: 0.1, ease: 'power1.in' });
+                .to(dot1, { scale: 1, duration: 0.1, ease: 'power1.in' });
 
             // Row 1 Outward branching lines & drop reveals
             if (cardsRow1.length > 0) {
@@ -2427,7 +2427,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     const drop = createPath(`M ${cardX} ${trunk1Y} L ${cardX} ${cardY}`, `drop-1-${index}`);
                     timeline.to(drop, { strokeDashoffset: 0, duration: 0.25, ease: 'none' }, `r1-grow+=${index * 0.12}`);
-                    timeline.fromTo(card, 
+                    timeline.fromTo(card,
                         { opacity: 0, scale: 0.92, y: 15, borderColor: 'rgba(212, 175, 55, 0)' },
                         { opacity: 1, scale: 1, y: 0, borderColor: 'var(--card-border)', duration: 0.45, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' },
                         `r1-grow+=${index * 0.12 + 0.1}`
@@ -2442,7 +2442,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Pulse second center junction dot
             const dot2 = createJunctionDot(dirBottomX, trunk2Y);
             timeline.to(dot2, { opacity: 1, scale: 1.5, duration: 0.15, ease: 'power1.out' })
-                    .to(dot2, { scale: 1, duration: 0.1, ease: 'power1.in' });
+                .to(dot2, { scale: 1, duration: 0.1, ease: 'power1.in' });
 
             // Row 2 Outward branching lines & drop reveals
             if (cardsRow2.length > 0) {
@@ -2463,7 +2463,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     const drop = createPath(`M ${cardX} ${trunk2Y} L ${cardX} ${cardY}`, `drop-2-${index}`);
                     timeline.to(drop, { strokeDashoffset: 0, duration: 0.25, ease: 'none' }, `r2-grow+=${index * 0.12}`);
-                    timeline.fromTo(card, 
+                    timeline.fromTo(card,
                         { opacity: 0, scale: 0.92, y: 15, borderColor: 'rgba(212, 175, 55, 0)' },
                         { opacity: 1, scale: 1, y: 0, borderColor: 'var(--card-border)', duration: 0.45, ease: 'cubic-bezier(0.16, 1, 0.3, 1)' },
                         `r2-grow+=${index * 0.12 + 0.1}`
@@ -2473,29 +2473,29 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-        // Setup Desktop hover paths and click events (re-attached after dynamic node injection)
-        const desktopNodes = document.querySelectorAll('.org-node-card');
-        desktopNodes.forEach(node => {
-            node.addEventListener('mouseenter', () => {
-                if (!window.orgEntranceCompleted) return;
-                highlightConnectorPath(node);
-                desktopNodes.forEach(n => {
-                    if (n !== node) n.classList.add('org-dimmed');
-                });
-                node.classList.add('org-active');
+    // Setup Desktop hover paths and click events (re-attached after dynamic node injection)
+    const desktopNodes = document.querySelectorAll('.org-node-card');
+    desktopNodes.forEach(node => {
+        node.addEventListener('mouseenter', () => {
+            if (!window.orgEntranceCompleted) return;
+            highlightConnectorPath(node);
+            desktopNodes.forEach(n => {
+                if (n !== node) n.classList.add('org-dimmed');
             });
-
-            node.addEventListener('mouseleave', () => {
-                removeHighlightPath();
-                desktopNodes.forEach(n => n.classList.remove('org-dimmed'));
-                node.classList.remove('org-active');
-            });
-
-            node.addEventListener('click', () => {
-                const nodeId = node.getAttribute('data-id');
-                openOrgModal(nodeId);
-            });
+            node.classList.add('org-active');
         });
+
+        node.addEventListener('mouseleave', () => {
+            removeHighlightPath();
+            desktopNodes.forEach(n => n.classList.remove('org-dimmed'));
+            node.classList.remove('org-active');
+        });
+
+        node.addEventListener('click', () => {
+            const nodeId = node.getAttribute('data-id');
+            openOrgModal(nodeId);
+        });
+    });
 
     function getDesktopNodeMarkup(d) {
         const isEn = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
@@ -2752,7 +2752,7 @@ document.addEventListener('DOMContentLoaded', () => {
             issuerEn: "Ministry of Commerce - Kingdom of Saudi Arabia",
             icon: "fa-building-columns",
             pdf: "assets/documents/certificate1.pdf",
-            preview: "assets/certificate1.png"
+            preview: "assets/certificates/certificate1.webp"
         },
         {
             title: "شهادة تسجيل في ضريبة القيمة المضافة",
@@ -2764,7 +2764,7 @@ document.addEventListener('DOMContentLoaded', () => {
             issuerEn: "Zakat, Tax and Customs Authority (ZATCA)",
             icon: "fa-receipt",
             pdf: "assets/documents/certificate2.pdf",
-            preview: "assets/certificate2.png"
+            preview: "assets/certificates/certificate2.webp"
         },
         {
             title: "شهادة ISO/IEC 27001:2022",
@@ -2778,7 +2778,7 @@ document.addEventListener('DOMContentLoaded', () => {
             issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-shield-halved",
             pdf: "assets/documents/certificate3.pdf",
-            preview: "assets/certificate3.png"
+            preview: "assets/certificates/certificate3.webp"
         },
         {
             title: "شهادة ISO 14001:2015",
@@ -2792,7 +2792,7 @@ document.addEventListener('DOMContentLoaded', () => {
             issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-leaf",
             pdf: "assets/documents/certificate5.pdf",
-            preview: "assets/certificate5.png"
+            preview: "assets/certificates/certificate5.webp"
         },
         {
             title: "شهادة ISO 41001:2018",
@@ -2806,7 +2806,7 @@ document.addEventListener('DOMContentLoaded', () => {
             issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-toolbox",
             pdf: "assets/documents/certificate4.pdf",
-            preview: "assets/certificate4.png"
+            preview: "assets/certificates/certificate4.webp"
         },
         {
             title: "شهادة ISO 45001:2018",
@@ -2820,7 +2820,7 @@ document.addEventListener('DOMContentLoaded', () => {
             issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-helmet-safety",
             pdf: "assets/documents/certificate6.pdf",
-            preview: "assets/certificate6.png"
+            preview: "assets/certificates/certificate6.webp"
         },
         {
             title: "شهادة ISO 20000-1:2018",
@@ -2834,7 +2834,7 @@ document.addEventListener('DOMContentLoaded', () => {
             issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-network-wired",
             pdf: "assets/documents/certificate7.pdf",
-            preview: "assets/certificate7.png"
+            preview: "assets/certificates/certificate7.webp"
         },
         {
             title: "شهادة ISO 20000-1:2018",
@@ -2848,7 +2848,7 @@ document.addEventListener('DOMContentLoaded', () => {
             issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-network-wired",
             pdf: "assets/documents/certificate8.pdf",
-            preview: "assets/certificate8.png"
+            preview: "assets/certificates/certificate8.webp"
         }
     ];
 
@@ -2864,7 +2864,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Choose between Image preview and CSS mockup preview
             const previewHtml = doc.preview ? `
                 <div class="cert-preview-image-container">
-                    <img src="${doc.preview}" alt="${title}" class="cert-preview-img">
+                    <img src="${doc.preview}" alt="${title}" class="cert-preview-img" loading="lazy" width="400" height="565">
                 </div>
             ` : `
                 <!-- Framed Mini-Document Preview (Pure CSS) -->
@@ -3344,7 +3344,7 @@ function initEibPreloader() {
 
     // Accessibility check: prefers-reduced-motion
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    
+
     // Select all slide image placeholders
     const slideImgs = document.querySelectorAll('.hero-slide-img');
     const imagePromises = [];
