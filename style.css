@@ -1784,7 +1784,7 @@ html.menu-open body {
     border-radius: 4px;
     border: 1px solid rgba(255, 255, 255, 0.05);
     box-shadow: var(--heavy-shadow);
-    cursor: pointer;
+    cursor: default;
     box-sizing: border-box;
 }
 
@@ -2546,6 +2546,66 @@ html.menu-open body {
     font-size: 0.82rem;
     color: var(--text-muted);
     letter-spacing: 0.2px;
+}
+
+/* --- DEVELOPER CREDIT BADGE --- */
+.developer-credit-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+    vertical-align: middle;
+}
+
+.developer-credit-wrapper .credit-label {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.developer-credit-wrapper .credit-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(37, 211, 102, 0.25);
+    background: rgba(37, 211, 102, 0.04);
+    text-decoration: none;
+    direction: ltr; /* Force icon on left, name on right */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.developer-credit-wrapper .credit-badge i {
+    color: #25D366;
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.developer-credit-wrapper .credit-badge .credit-name {
+    color: var(--gold-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    font-family: var(--font-main);
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Hover State */
+.developer-credit-wrapper .credit-badge:hover {
+    border-color: rgba(37, 211, 102, 0.55);
+    background: rgba(37, 211, 102, 0.08);
+    box-shadow: 0 0 15px rgba(37, 211, 102, 0.15);
+    transform: translateY(-2px);
+}
+
+.developer-credit-wrapper .credit-badge:hover i {
+    transform: scale(1.15) rotate(10deg);
+}
+
+.developer-credit-wrapper .credit-badge:hover .credit-name {
+    color: var(--gold-light);
+    text-shadow: 0 0 8px rgba(243, 229, 171, 0.3);
 }
 
 /* --- BACK TO TOP & FLOATING WHATSAPP --- */
@@ -3661,7 +3721,7 @@ html.menu-open body {
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    cursor: default;
     z-index: 10;
     transition: var(--transition-smooth);
 }
@@ -6248,4 +6308,9 @@ html.lightbox-active {
         transition: none !important;
         transform: none !important;
     }
+}
+
+/* Permanently disable project modal popup */
+#projectModal {
+    display: none !important;
 }

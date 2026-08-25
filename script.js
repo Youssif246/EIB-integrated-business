@@ -1114,6 +1114,20 @@ document.addEventListener('DOMContentLoaded', () => {
             const icon = header.querySelector('i');
 
             // Toggle active status
+            // Close all other accordions
+            mobileAccHeaders.forEach(otherHeader => {
+                if (otherHeader !== header) {
+                    const otherGroup = otherHeader.parentElement;
+                    const otherPanel = otherGroup.querySelector('.mobile-accordion-content');
+                    const otherIcon = otherHeader.querySelector('i');
+
+                    otherPanel.classList.remove('active');
+                    if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+                    otherPanel.style.maxHeight = '0';
+                    otherPanel.style.padding = '0 20px';
+                }
+            });
+
             const isActive = contentPanel.classList.toggle('active');
 
             if (isActive) {
@@ -1172,6 +1186,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalBackdrop = document.getElementById('modalBackdrop');
 
     function openProjectModal(projectId) {
+        return; // Project modal popup completely disabled
         const project = projectsData.find(p => p.id === projectId);
         if (!project || !projectModal) return;
 
@@ -1306,12 +1321,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Bind click events to dynamically rendered cards
         const projectCards = projectsGallery.querySelectorAll('.project-item-wrapper');
-        projectCards.forEach(card => {
-            card.addEventListener('click', () => {
-                const projectId = card.getAttribute('data-id');
-                openProjectModal(projectId);
-            });
-        });
+        // Click to open project modal disabled
+        projectCards.forEach(card => {});
     }
 
     /* --- PROJECTS PORTFOLIO CATEGORY FILTERS --- */
