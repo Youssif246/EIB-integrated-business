@@ -15,331 +15,495 @@ document.addEventListener('DOMContentLoaded', () => {
     const servicesData = {
         'general-contract': {
             cat: 'المقاولات والإنشاءات',
+            catEn: 'General Contracting',
             idx: '01',
             title: 'المقاولات العامة',
+            titleEn: 'General Contracting Solutions',
             desc: 'نقدم حلول مقاولات متكاملة تبدأ من دراسة المشروع والتخطيط وحتى التنفيذ والتسليم، مع إدارة فعالة للوقت والتكلفة والجودة والتنسيق بين مختلف التخصصات.',
+            descEn: 'Comprehensive contracting solutions from project feasibility study and planning to execution and final handover, with effective time, cost, quality, and multi-disciplinary management.',
             img: 'assets/service_general.jpg',
-            pills: ['إدارة كاملة', 'BIM COORDINATION', 'تحكم بالوقت والتكلفة']
+            pills: ['إدارة كاملة', 'BIM COORDINATION', 'تحكم بالوقت والتكلفة'],
+            pillsEn: ['Turnkey Management', 'BIM Coordination', 'Cost & Schedule Control']
         },
         'civil-const': {
             cat: 'المقاولات والإنشاءات',
+            catEn: 'General Contracting',
             idx: '02',
             title: 'الأعمال المدنية والإنشائية',
+            titleEn: 'Civil & Structural Works',
             desc: 'تنفيذ أعمال الخرسانة المسلحة والهياكل والمباني والأعمال المدنية المرتبطة بالمشروع، وفق المخططات والمواصفات المعتمدة ومتطلبات الجودة والسلامة.',
+            descEn: 'Execution of reinforced concrete structures, steel skeletons, building superstructures, and civil works in strict compliance with approved engineering drawings and the Saudi Building Code.',
             img: 'assets/service_civil.jpg',
-            pills: ['أعمال خرسانية', 'هياكل معدنية', 'كود البناء السعودي']
+            pills: ['أعمال خرسانية', 'هياكل معدنية', 'كود البناء السعودي'],
+            pillsEn: ['Reinforced Concrete', 'Steel Structures', 'Saudi Building Code']
         },
         'infra-const': {
             cat: 'المقاولات والإنشاءات',
+            catEn: 'General Contracting',
             idx: '03',
             title: 'أعمال البنية التحتية',
+            titleEn: 'Infrastructure Engineering',
             desc: 'تنفيذ شبكات المياه والصرف والخدمات والطرق والأعمال المدنية الخارجية والمرافق المرتبطة بالمشروعات والتطوير العمراني.',
+            descEn: 'Execution of water and sewage networks, utility trunks, road grading, external civil works, and public infrastructure supporting urban development.',
             img: 'assets/infrastructure.jpg',
-            pills: ['شبكات مياه وصرف', 'تأسيس طرق', 'مرافق عامة']
+            pills: ['شبكات مياه وصرف', 'تأسيس طرق', 'مرافق عامة'],
+            pillsEn: ['Water & Sewer Trunks', 'Road Construction', 'Public Utilities']
         },
         'mep-coordination': {
             cat: 'الأعمال الكهروميكانيكية',
+            catEn: 'MEP Engineering',
             idx: '04',
             title: 'الأعمال الكهروميكانيكية MEP',
+            titleEn: 'Integrated MEP Systems',
             desc: 'تنفيذ وتنسيق الأنظمة الكهربائية والميكانيكية والسباكة ضمن منظومة متكاملة تضمن كفاءة التشغيل وسهولة الصيانة وجودة التنفيذ.',
+            descEn: 'Complete execution and coordination of mechanical, electrical, and plumbing systems within an integrated engineering framework for operational reliability and ease of maintenance.',
             img: 'assets/service_mep.jpg',
-            pills: ['أنظمة متكاملة', 'مخططات تنسيقية', 'BIM MODELING']
+            pills: ['أنظمة متكاملة', 'مخططات تنسيقية', 'BIM MODELING'],
+            pillsEn: ['Integrated Systems', 'Combined Shop Drawings', 'BIM Modeling']
         },
         'electrical-works': {
             cat: 'الأعمال الكهروميكانيكية',
+            catEn: 'MEP Engineering',
             idx: '05',
             title: 'الأعمال الكهربائية',
+            titleEn: 'Electrical & Power Systems',
             desc: 'تنفيذ أنظمة القوى والتوزيع والإنارة واللوحات الكهربائية وتمديدات الكابلات والأنظمة المساندة وفق المتطلبات الفنية للمشروع.',
+            descEn: 'Installation of high/low voltage power distribution networks, main switchboards, cabling, smart architectural lighting, and auxiliary power systems.',
             img: 'assets/service_electric.jpg',
-            pills: ['لوحات تحكم وقوى', 'شبكات توزيع كهربائي', 'أنظمة إنارة ذكية']
+            pills: ['لوحات تحكم وقوى', 'شبكات توزيع كهربائي', 'أنظمة إنارة ذكية'],
+            pillsEn: ['Power & Control Panels', 'Distribution Grids', 'Smart Lighting']
         },
         'hvac-works': {
             cat: 'الأعمال الكهروميكانيكية',
+            catEn: 'MEP Engineering',
             idx: '06',
             title: 'أعمال التكييف والتهوية HVAC',
+            titleEn: 'HVAC & Ventilation Systems',
             desc: 'تصميم وتنفيذ وتركيب أنظمة التكييف المركزي والتهوية والدكت ووحدات التبريد بما يحقق الراحة الحرارية وكفاءة التشغيل.',
+            descEn: 'Design, supply, and installation of central HVAC systems, chillers, ductwork, air handling units, and emergency ventilation to ensure indoor air quality and energy efficiency.',
             img: 'assets/service_hvac.jpg',
-            pills: ['تكييف مركزي Chillers', 'تمديد دكت صاج', 'وحدات معالجة الهواء']
+            pills: ['تكييف مركزي Chillers', 'تمديد دكت صاج', 'وحدات معالجة الهواء'],
+            pillsEn: ['Central Chillers', 'Ductwork Fabrication', 'Air Handling Units']
         },
         'plumbing-works': {
             cat: 'الأعمال الكهروميكانيكية',
+            catEn: 'MEP Engineering',
             idx: '07',
             title: 'السباكة وشبكات المياه',
+            titleEn: 'Plumbing & Water Supply',
             desc: 'تنفيذ شبكات تغذية المياه والصرف الصحي والمضخات والخزانات والتمديدات الصحية بكفاءة واعتمادية عالية.',
+            descEn: 'High-reliability execution of domestic water supply networks, sanitary drainage, booster pump sets, storage tanks, and sanitary fixtures.',
             img: 'assets/service_plumbing.jpg',
-            pills: ['مضخات وخزانات', 'شبكات تغذية وصرف', 'اعتمادية تشغيلية عالية']
+            pills: ['مضخات وخزانات', 'شبكات تغذية وصرف', 'اعتمادية تشغيلية عالية'],
+            pillsEn: ['Booster Pumps & Tanks', 'Supply & Drainage', 'High Reliability']
         },
         'fire-fighting': {
             cat: 'الأعمال الكهروميكانيكية',
+            catEn: 'MEP Engineering',
             idx: '08',
             title: 'أنظمة مكافحة الحريق',
+            titleEn: 'Fire Protection & Fighting Systems',
             desc: 'تنفيذ شبكات الرش الآلي، مضخات الحريق، الهوزريل والأنظمة المرتبطة بالحماية من الحريق وفق متطلبات المشروع والاشتراطات المعتمدة والـ NFPA.',
+            descEn: 'Execution of automatic sprinkler networks, certified fire pump sets, hose reels, and clean agent fire suppression complying with Civil Defense and NFPA standards.',
             img: 'assets/service_fire.jpg',
-            pills: ['رشاشات مياه آلية', 'مضخات حريق معتمدة', 'كود الدفاع المدني']
+            pills: ['رشاشات مياه آلية', 'مضخات حريق معتمدة', 'كود الدفاع المدني'],
+            pillsEn: ['Fire Sprinklers', 'Certified Fire Pumps', 'NFPA & Civil Defense']
         },
         'interior-finishes': {
             cat: 'التشطيبات',
+            catEn: 'Finishes & Fit-Out',
             idx: '09',
             title: 'التشطيبات الداخلية',
+            titleEn: 'Premium Interior Fit-Out',
             desc: 'تنفيذ أعمال الجبس والدهانات والأرضيات والأسقف والديكورات والأعمال الخشبية والإضاءة والتفاصيل الداخلية بمستوى عالٍ من الجودة والفخامة.',
+            descEn: 'High-end interior finishing covering gypsum false ceilings, luxury flooring, decorative painting, joinery, wall paneling, and architectural lighting fit-out.',
             img: 'assets/service_interior.jpg',
-            pills: ['فخامة وجودة', 'ديكورات جبسية وخشبية', 'إضاءات فنية مدروسة']
+            pills: ['فخامة وجودة', 'ديكورات جبسية وخشبية', 'إضاءات فنية مدروسة'],
+            pillsEn: ['Luxury Craftsmanship', 'Gypsum & Joinery', 'Architectural Lighting']
         },
         'exterior-finishes': {
             cat: 'التشطيبات',
+            catEn: 'Finishes & Fit-Out',
             idx: '10',
             title: 'التشطيبات الخارجية والواجهات',
+            titleEn: 'Exterior Facades & Cladding',
             desc: 'تنفيذ واجهات الحجر والكلادينج والزجاج والدهانات الخارجية والعزل والتفاصيل المعمارية لإبراز هوية المبنى وتحسين أدائه ومظهره.',
+            descEn: 'Installation of natural stone facades, aluminum composite cladding, curtain wall glazing, exterior insulation, and architectural envelope features.',
             img: 'assets/service_exterior.jpg',
-            pills: ['تركيب واجهات حجر', 'تغطية كلادينج وزجاج', 'عزل حراري ورطوبة']
+            pills: ['تركيب واجهات حجر', 'تغطية كلادينج وزجاج', 'عزل حراري ورطوبة'],
+            pillsEn: ['Natural Stone Facades', 'Curtain Wall & Cladding', 'Thermal & Moisture Barrier']
         },
         'project-mgmt': {
             cat: 'الإدارة والخدمات المتخصصة',
+            catEn: 'Management & Specialty Services',
             idx: '11',
             title: 'إدارة المشاريع',
+            titleEn: 'Project Management & Oversight',
             desc: 'إدارة متكاملة تشمل التخطيط والجدولة والتنسيق والمتابعة وضبط التكلفة والتقارير ومراقبة الإنجاز حتى التسليم النهائي.',
+            descEn: 'End-to-end project management encompassing master scheduling, cost control, site supervision, risk management, and formal handover.',
             img: 'assets/service_mgmt.jpg',
-            pills: ['تخطيط وجدولة زمنية', 'مراقبة ميزانية وتكاليف', 'إشراف ومطابقة فنية']
+            pills: ['تخطيط وجدولة زمنية', 'مراقبة ميزانية وتكاليف', 'إشراف ومطابقة فنية'],
+            pillsEn: ['Scheduling & Planning', 'Budget & Cost Control', 'Technical Supervision']
         },
         'supply-chain': {
             cat: 'الإدارة والخدمات المتخصصة',
+            catEn: 'Management & Specialty Services',
             idx: '12',
             title: 'المشتريات وسلاسل الإمداد',
+            titleEn: 'Procurement & Supply Chain Management',
             desc: 'إدارة عمليات توريد المواد والمعدات، وتأهيل الموردين، ومتابعة الاعتمادات والتسليم لضمان استمرارية المشروع وتقليل مخاطر التأخير.',
+            descEn: 'Comprehensive management of material procurement, vendor qualification, submittals, and site logistics to maintain continuous project momentum.',
             img: 'assets/service_supply.jpg',
-            pills: ['توريد خامات هندسية', 'تأهيل وفحص الموردين', 'إمدادات مستمرة آمنة']
+            pills: ['توريد خامات هندسية', 'تأهيل وفحص الموردين', 'إمدادات مستمرة آمنة'],
+            pillsEn: ['Engineering Materials', 'Vendor Prequalification', 'Streamlined Logistics']
         },
         'qa-qc': {
             cat: 'الإدارة والخدمات المتخصصة',
+            catEn: 'Management & Specialty Services',
             idx: '13',
             title: 'الجودة وضبط الجودة QA/QC',
+            titleEn: 'Quality Assurance & Quality Control',
             desc: 'تطبيق خطط الجودة والفحوصات والتوثيق ومتابعة الأعمال والمواد لضمان مطابقتها للمخططات والمواصفات ومتطلبات العميل.',
+            descEn: 'Implementation of rigorous quality control plans, field inspections, material testing, and engineering submittals to guarantee 100% specification compliance.',
             img: 'assets/service_qaqc.jpg',
-            pills: ['أكواد جودة صارمة', 'فحوصات معملية وموقعية', 'توثيق هندسي شامل']
+            pills: ['أكواد جودة صارمة', 'فحوصات معملية وموقعية', 'توثيق هندسي شامل'],
+            pillsEn: ['Strict Quality Standards', 'Lab & Field Inspections', 'Comprehensive Records']
         },
         'hse-management': {
             cat: 'الإدارة والخدمات المتخصصة',
+            catEn: 'Management & Specialty Services',
             idx: '14',
             title: 'الصحة والسلامة والبيئة HSE',
+            titleEn: 'Health, Safety & Environment (HSE)',
             desc: 'إدارة مخاطر مواقع العمل وتطبيق إجراءات السلامة والوقاية لحماية العاملين والممتلكات ودعم بيئة عمل آمنة ومنظمة.',
+            descEn: 'Site hazard evaluation, environmental compliance, safety inspections, and continuous workforce training to maintain a secure, zero-accident environment.',
             img: 'assets/service_hse.jpg',
-            pills: ['صفر حوادث', 'معدات حماية شخصية', 'تدريب مستمر للعمالة']
+            pills: ['صفر حوادث', 'معدات حماية شخصية', 'تدريب مستمر للعمالة'],
+            pillsEn: ['Zero Accident Target', 'PPE & Site Protocols', 'Continuous HSE Training']
         },
         'operation-maintenance': {
             cat: 'الإدارة والخدمات المتخصصة',
+            catEn: 'Management & Specialty Services',
             idx: '15',
             title: 'الصيانة والتشغيل',
+            titleEn: 'Operations & Maintenance (O&M)',
             desc: 'تقديم خدمات الصيانة الوقائية والتصحيحية والتشغيل للأنظمة والمرافق بما يساعد على استمرارية الأداء وإطالة العمر التشغيلي للأصول.',
+            descEn: 'Preventive and corrective maintenance services for electromechanical assets, facilities, and utilities to maximize operational efficiency and asset lifespan.',
             img: 'assets/maintenance_and_operation.png',
-            pills: ['صيانة وقائية دورية', 'تشغيل مرافق هندسية', 'استجابة سريعة للأعطال']
+            pills: ['صيانة وقائية دورية', 'تشغيل مرافق هندسية', 'استجابة سريعة للأعطال'],
+            pillsEn: ['Preventive Maintenance', 'Facility Operations', 'Rapid Emergency Response']
         },
         'value-eng': {
             cat: 'الإدارة والخدمات المتخصصة',
+            catEn: 'Management & Specialty Services',
             idx: '16',
             title: 'الهندسة القيمية',
+            titleEn: 'Value Engineering',
             desc: 'دراسة الحلول الفنية والبدائل التي تساعد على خفض التكلفة وتحسين الكفاءة دون التأثير على الجودة أو متطلبات الأداء الأساسية للمشروع.',
+            descEn: 'Evaluating technical alternatives and material substitutions to optimize construction budgets and enhance operational efficiency without compromising performance or design intent.',
             img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fitw=png0&h=800&q=80',
-            pills: ['بدائل ذكية فعالة', 'تخفيض التكلفة الإنشائية', 'استدامة ورفع كفاءة']
+            pills: ['بدائل ذكية فعالة', 'تخفيض التكلفة الإنشائية', 'استدامة ورفع كفاءة'],
+            pillsEn: ['Smart Material Alternatives', 'Construction Cost Savings', 'Long-term Sustainability']
         },
         'bridge-construction': {
             cat: 'الجسور',
+            catEn: 'Bridge Engineering',
             idx: '17',
             title: 'تنفيذ الجسور الخرسانية والمعدنية',
+            titleEn: 'Concrete & Steel Bridge Construction',
             desc: 'إنشاء وتشييد الجسور بمختلف الهياكل الخرسانية مسبقة الصب أو المصبوبة في الموقع، والجسور المعدنية ذات الكفاءة الإنشائية العالية.',
+            descEn: 'Construction of precast and cast-in-place concrete bridges, composite bridge decks, and high-capacity steel structural bridges.',
             img: 'assets/service_bridges1.png',
-            pills: ['جسور خرسانية', 'هياكل معدنية', 'صب في الموقع', 'مسبقة الصنع']
+            pills: ['جسور خرسانية', 'هياكل معدنية', 'صب في الموقع', 'مسبقة الصنع'],
+            pillsEn: ['Concrete Bridges', 'Steel Superstructures', 'Cast-in-Place', 'Precast Beams']
         },
         'bridge-foundations': {
             cat: 'الجسور',
+            catEn: 'Bridge Engineering',
             idx: '18',
             title: 'أعمال الأساسات والخوازيق والقواعد والركائز',
+            titleEn: 'Bridge Foundations & Piling',
             desc: 'حفر وتنفيذ الأساسات العميقة والخوازيق (Piles) والقواعد البيتونية وركائز الجسور لضمان استقرار الهياكل ونقل الأحمال بأمان.',
+            descEn: 'Execution of deep foundations, large-diameter drilled shaft piles, heavy pile caps, and reinforced concrete bridge piers for stable load transfer.',
             img: 'assets/service_bridges2.png',
-            pills: ['أساسات عميقة', 'خوازيق الجسور', 'قواعد خرسانية', 'ركائز دعم']
+            pills: ['أساسات عميقة', 'خوازيق الجسور', 'قواعد خرسانية', 'ركائز دعم'],
+            pillsEn: ['Deep Foundations', 'Drilled Shaft Piles', 'Heavy Concrete Caps', 'Bridge Piers']
         },
         'bridge-girders': {
             cat: 'الجسور',
+            catEn: 'Bridge Engineering',
             idx: '19',
             title: 'تنفيذ الكمرات والبلاطات وأجزاء الهيكل الحامل',
+            titleEn: 'Prestressed Girders & Deck Slabs',
             desc: 'تركيب الكمرات (Girders) الحاملة بمختلف الأوزان والفتحات، وتنفيذ بلاطات الأسطح لربط أجزاء الجسر الإنشائية.',
+            descEn: 'Erection of heavy prestressed concrete girders, steel box girders, and reinforced concrete deck slabs across long span bridge structures.',
             img: 'assets/service_bridges3.png',
-            pills: ['كمرات رئيسية', 'بلاطات إنشائية', 'ربط الهياكل', 'توزيع الأحمال']
+            pills: ['كمرات رئيسية', 'بلاطات إنشائية', 'ربط الهياكل', 'توزيع الأحمال'],
+            pillsEn: ['Prestressed Girders', 'Structural Deck Slabs', 'Span Erection', 'Load Distribution']
         },
         'bridge-finishes': {
             cat: 'الجسور',
+            catEn: 'Bridge Engineering',
             idx: '20',
             title: 'أعمال الحواجز والتمددات والعزل والتشطيبات',
+            titleEn: 'Expansion Joints & Bridge Accessories',
             desc: 'تركيب فواصل التمدد المرنة، وحواجز الحماية الجانبية، وعزل الأسطح لمنع تسرب المياه، وتجهيز أعمال الرصف والإنهاء.',
+            descEn: 'Installation of flexible expansion joints, concrete/steel safety crash barriers, bridge deck waterproofing membranes, and asphalt paving.',
             img: 'assets/service_bridges4.png',
-            pills: ['فواصل تمدد', 'hوائل سلامة', 'عزل رطوبة', 'رصف إسفلت']
+            pills: ['فواصل تمدد', 'حواجز سلامة', 'عزل رطوبة', 'رصف إسفلت'],
+            pillsEn: ['Expansion Joints', 'Crash Barriers', 'Deck Waterproofing', 'Asphalt Paving']
         },
         'bridge-coordination': {
             cat: 'الجسور',
+            catEn: 'Bridge Engineering',
             idx: '21',
             title: 'تنسيق الأعمال المدنية والكهروميكانيكية المرتبطة',
+            titleEn: 'Bridge MEP & Lighting Coordination',
             desc: 'تكامل المسارات المدنية مع الأنظمة الكهربائية والإضاءة وشبكات تصريف مياه الأمطار وتمديد الخدمات الخاصة بالجسر.',
+            descEn: 'Seamless integration of bridge deck stormwater drainage, high-mast roadway lighting conduits, and utility crossings into structural elements.',
             img: 'assets/service_bridges5.png',
-            pills: ['تنسيق الخدمات', 'إنارة الجسور', 'تصريف مياه', 'أنظمة ذكية']
+            pills: ['تنسيق الخدمات', 'إنارة الجسور', 'تصريف مياه', 'أنظمة ذكية'],
+            pillsEn: ['Utility Crossings', 'Roadway Lighting', 'Deck Drainage', 'Smart Monitoring']
         },
         'bridge-management': {
             cat: 'الجسور',
+            catEn: 'Bridge Engineering',
             idx: '22',
             title: 'إدارة التنفيذ والجدول الزمني والجودة والسلامة',
+            titleEn: 'Bridge Erection & Safety Oversight',
             desc: 'إشراف كامل على مراحل التنفيذ وفق المعايير العالمية لضمان سلامة موقع العمل والتزامًا بالجودة المحددة والجدول الزمني.',
+            descEn: 'Full engineering management, heavy lifting safety oversight, quality assurance, and timeline adherence for high-elevation bridge construction.',
             img: 'assets/service_bridges6.png',
-            pills: ['إدارة الجودة', 'جدول زمني', 'صحة وسلامة', 'إشراف هندسي']
+            pills: ['إدارة الجودة', 'جدول زمني', 'صحة وسلامة', 'إشراف هندسي'],
+            pillsEn: ['Quality Assurance', 'Master Schedule', 'Heavy Lifting Safety', 'Engineering Supervision']
         },
         'bridge-maintenance': {
             cat: 'الجسور',
+            catEn: 'Bridge Engineering',
             idx: '23',
             title: 'أعمال التأهيل والصيانة ورفع الكفاءة عند الحاجة',
+            titleEn: 'Bridge Inspection & Structural Rehabilitation',
             desc: 'فحص دوري لهياكل الجسور، ومعالجة شروخ الخرسانة، وصيانة فواصل التمدد لرفع الكفاءة التشغيلية وضمان السلامة العامة.',
+            descEn: 'Structural condition assessment, concrete crack injection repair, elastomeric bearing pad replacement, and bridge deck rehabilitation.',
             img: 'assets/service_bridges7.png',
-            pills: ['صيانة جسور', 'تأهيل إنشائي', 'حقن خرسانة', 'رفع الكفاءة']
+            pills: ['صيانة جسور', 'تأهيل إنشائي', 'حقن خرسانة', 'رفع الكفاءة'],
+            pillsEn: ['Bridge Inspection', 'Structural Grouting', 'Bearing Pad Service', 'Load Capacity Enhancement']
         },
         'tunnel-excavation': {
             cat: 'أعمال الأنفاق',
+            catEn: 'Tunnel Engineering',
             idx: '24',
             title: 'الحفر والقطع والتدعيم المؤقت والدائم',
+            titleEn: 'Tunnel Excavation & Ground Support',
             desc: 'تنفيذ أعمال الحفر المتخصص للأنفاق باستخدام آلات الحفر والدعم المؤقت بجدران التدعيم، مع التثبيت الدائم لطبقات الصخور والتربة.',
+            descEn: 'Specialized tunnel excavation, rock bolting, lattice girder installation, shotcrete application, and permanent soil stabilization.',
             img: 'assets/service_tunnels1.png',
-            pills: ['حفر أنفاق', 'تدعيم صخري', 'شوتكريت Shotcrete', 'تثبيت التربة']
+            pills: ['حفر أنفاق', 'تدعيم صخري', 'شوتكريت Shotcrete', 'تثبيت التربة'],
+            pillsEn: ['Tunnel Boring/Excavation', 'Rock Bolting', 'Fiber Shotcrete', 'Soil Stabilization']
         },
         'tunnel-lining': {
             cat: 'أعمال الأنفاق',
+            catEn: 'Tunnel Engineering',
             idx: '25',
             title: 'تنفيذ الهياكل والبطانات الخرسانية',
+            titleEn: 'Concrete Tunnel Lining',
             desc: 'إنشاء بطانة النفق الخرسانية الدائمة لحماية الهيكل الداخلي وضمان استقراره الإنشائي ضد الضغوط الخارجية المستمرة.',
+            descEn: 'Execution of cast-in-place and segmentally lined reinforced concrete tunnel shells to provide long-term structural integrity against overburden pressure.',
             img: 'assets/service_tunnels2.png',
-            pills: ['بطانة خرسانية', 'خرسانة مسلحة', 'هياكل الأنفاق', 'حماية إنشائية']
+            pills: ['بطانة خرسانية', 'خرسانة مسلحة', 'هياكل الأنفاق', 'حماية إنشائية'],
+            pillsEn: ['Permanent Lining', 'Reinforced Shell', 'Segmental Lining', 'Structural Protection']
         },
         'tunnel-waterproofing': {
             cat: 'أعمال الأنفاق',
+            catEn: 'Tunnel Engineering',
             idx: '26',
             title: 'أعمال العزل والحماية من تسرب المياه',
+            titleEn: 'Tunnel Waterproofing & Sealing',
             desc: 'تركيب أغشية العزل المتقدمة لمعالجة تسربات المياه الجوفية وحماية حديد التسليح والأنظمة التشغيلية داخل النفق.',
+            descEn: 'Installation of high-density geotextile membranes, waterstops, and chemical injection grouting to mitigate groundwater ingress in tunnel structures.',
             img: 'assets/service_tunnels3.png',
-            pills: ['عزل مياه', 'مياه جوفية', 'أغشية عزل', 'حقن المياه']
+            pills: ['عزل مياه', 'مياه جوفية', 'أغشية عزل', 'حقن المياه'],
+            pillsEn: ['Waterproofing Membrane', 'Groundwater Control', 'Waterstop Gaskets', 'Injection Grouting']
         },
         'tunnel-drainage': {
             cat: 'أعمال الأنفاق',
+            catEn: 'Tunnel Engineering',
             idx: '27',
             title: 'شبكات التصريف داخل الأنفاق',
+            titleEn: 'Tunnel Drainage & Pumping Stations',
             desc: 'تنفيذ أنظمة تصريف متكاملة وقنوات تجميع المياه داخل النفق لضمان عدم تراكم السوائل والمحافظة على سلامة حركة السير.',
+            descEn: 'Construction of invert drainage channels, continuous slotted drains, and heavy-duty sump pumping stations to prevent roadway flooding.',
             img: 'assets/service_tunnels4.png',
-            pills: ['تصريف أنفاق', 'قنوات مياه', 'مضخات رفع', 'تجميع السيول']
+            pills: ['تصريف أنفاق', 'قنوات مياه', 'مضخات رفع', 'تجميع السيول'],
+            pillsEn: ['Invert Drainage', 'Continuous Channels', 'Submersible Pumps', 'Sump Collection']
         },
         'tunnel-service-chambers': {
             cat: 'أعمال الأنفاق',
+            catEn: 'Tunnel Engineering',
             idx: '28',
             title: 'تجهيز الممرات وغرف الخدمات الفنية',
+            titleEn: 'Cross-Passages & Technical Niches',
             desc: 'إنشاء ممرات الطوارئ الجانبية وغرف الخدمات التقنية اللازمة لإيواء لوحات التحكم والمولدات ومعدات الطوارئ.',
+            descEn: 'Execution of pedestrian emergency cross-passages, transformer niches, electrical substations, and equipment housing within the tunnel alignment.',
             img: 'assets/service_tunnels5.png',
-            pills: ['غرف خدمات', 'ممرات طوارئ', 'تجهيز فني', 'لوحات تحكم']
+            pills: ['غرف خدمات', 'ممرات طوارئ', 'تجهيز فني', 'لوحات تحكم'],
+            pillsEn: ['Technical Chambers', 'Emergency Cross-Passages', 'Substation Niches', 'Control Panels']
         },
         'tunnel-systems': {
             cat: 'أعمال الأنفاق',
+            catEn: 'Tunnel Engineering',
             idx: '29',
             title: 'التنسيق مع أنظمة الكهرباء والتهوية والإنارة',
+            titleEn: 'Tunnel Jet Fan Ventilation & Power Integration',
             desc: 'أعمال الربط وتسهيل تمديدات التهوية الميكانيكية العملاقة والإنارة المخصصة للأنفاق وأنظمة الكشف عن الغاز والحرائق.',
+            descEn: 'Infrastructure integration for heavy jet fan mechanical ventilation, continuous tunnel illumination, gas detection, and SCADA control networks.',
             img: 'assets/service_tunnels6.png',
-            pills: ['تهوية أنفاق', 'توزيع طاقة', 'إنارة الطوارئ', 'تكامل الأنظمة']
+            pills: ['تهوية أنفاق', 'توزيع طاقة', 'إنارة الطوارئ', 'تكامل الأنظمة'],
+            pillsEn: ['Jet Fan Ventilation', 'Power Distribution', 'Emergency Lighting', 'SCADA Integration']
         },
         'tunnel-safety': {
             cat: 'أعمال الأنفاق',
+            catEn: 'Tunnel Engineering',
             idx: '30',
             title: 'أعمال السلامة ومخارج الطوارئ وفق نطاق المشروع',
+            titleEn: 'Tunnel Life Safety & Fire Evacuation',
             desc: 'تأسيس أنظمة السلامة والأبواب المقاومة للحريق ومخارج الهروب والتهوية الاضطرارية لحماية مرتادي النفق.',
+            descEn: 'Installation of heavy fire-rated escape doors, emergency call stations, smoke extraction control, and life safety evacuation signage.',
             img: 'assets/service_tunnels7.png',
-            pills: ['مخارج طوارئ', 'سلامة وحماية', 'أبواب حريق', 'خطط إخلاء']
+            pills: ['مخارج طوارئ', 'سلامة وحماية', 'أبواب حريق', 'خطط إخلاء'],
+            pillsEn: ['Emergency Escapes', 'Life Safety Systems', 'Fire-Rated Doors', 'Smoke Extraction']
         },
         'tunnel-maintenance': {
             cat: 'أعمال الأنفاق',
+            catEn: 'Tunnel Engineering',
             idx: '31',
             title: 'إعادة التأهيل والصيانة الإنشائية',
+            titleEn: 'Tunnel Inspection & Maintenance',
             desc: 'صيانة الهياكل الخرسانية التالفة، فحص شبكات العزل، صيانة أنظمة الصرف والتهوية لضمان استمرارية أمان النفق.',
+            descEn: 'Periodic structural lining inspection, concrete spall repair, drainage flushing, and ventilation servicing to ensure continuous tunnel safety.',
             img: 'assets/service_tunnels1.png',
-            pills: ['صيانة أنفاق', 'تأهيل هياكل', 'حقن خرساني', 'فحص دوري']
+            pills: ['صيانة أنفاق', 'تأهيل هياكل', 'حقن خرساني', 'فحص دوري'],
+            pillsEn: ['Tunnel Maintenance', 'Structural Grouting', 'Lining Inspection', 'Drainage Flushing']
         },
         'stormwater-piping': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '32',
             title: 'تنفيذ خطوط وشبكات تصريف مياه الأمطار',
+            titleEn: 'Stormwater Pipeline Networks',
             desc: 'تمديد خطوط الأنابيب بمختلف الأقطار والمواد (مثل خرسانة مسلحة، HDPE) لنقل مياه الأمطار والسيول بكفاءة عالية.',
+            descEn: 'Laying of large-diameter reinforced concrete and HDPE pipeline networks for municipal stormwater transmission and flood prevention.',
             img: 'assets/service_stormwater1.png',
-            pills: ['أنابيب السيول', 'شبكات صرف', 'مواسير خرسانية', 'خطوط رئيسية']
+            pills: ['أنابيب السيول', 'شبكات صرف', 'مواسير خرسانية', 'خطوط رئيسية'],
+            pillsEn: ['Flood Pipelines', 'Drainage Networks', 'Reinforced Concrete Pipes', 'Main Trunk Lines']
         },
         'stormwater-manholes': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '33',
             title: 'إنشاء المناهل وغرف التفتيش',
+            titleEn: 'Precast Manholes & Junction Chambers',
             desc: 'تنفيذ مناهل خرسانية مسبقة الصنع أو مصبوبة بالموقع لتسهيل أعمال الوصول والصيانة لشبكة التصريف.',
+            descEn: 'Construction of precast and cast-in-place reinforced concrete manholes, drop structures, and inspection chambers for network access.',
             img: 'assets/service_stormwater2.png',
-            pills: ['مناهل خرسانية', 'غرف تفتيش', 'غرف ربط', 'نقاط صيانة']
+            pills: ['مناهل خرسانية', 'غرف تفتيش', 'غرف ربط', 'نقاط صيانة'],
+            pillsEn: ['Concrete Manholes', 'Inspection Chambers', 'Junction Structures', 'Maintenance Access']
         },
         'stormwater-catch-basins': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '34',
             title: 'تنفيذ مصائد المياه وفتحات التصريف',
+            titleEn: 'Catch Basins & Street Gully Inlets',
             desc: 'تركيب مصائد المياه الجانبية والأفقية (Gully Pots) على الطرق والساحات لتجميع المياه السطحية بكفاءة وسرعة.',
+            descEn: 'Installation of curb inlet catch basins and heavy-duty road gully pots to rapidly capture surface runoff during rainfall events.',
             img: 'assets/service_stormwater3.png',
-            pills: ['مصائد مياه', 'فتحات تصريف', 'حماية الطرق', 'شبكات تجميع']
+            pills: ['مصائد مياه', 'فتحات تصريف', 'حماية الطرق', 'شبكات تجميع'],
+            pillsEn: ['Catch Basins', 'Street Gully Inlets', 'Road Protection', 'Runoff Collection']
         },
         'stormwater-culverts': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '35',
             title: 'تنفيذ العبارات الصندوقية والأنبوبية',
+            titleEn: 'Box & Pipe Culverts',
             desc: 'إنشاء العبارات الصندوقية (Box Culverts) والأنبوبية الكبيرة لتمرير السيول ومجاري المياه أسفل الطرق ومسارات النقل.',
+            descEn: 'Construction of single and multi-cell reinforced concrete box culverts underneath transport corridors for high-volume flood discharge.',
             img: 'assets/service_stormwater4.png',
-            pills: ['عبارات صندوقية', 'عبارات أنبوبية', 'مجاري السيول', 'أعمال خرسانية']
+            pills: ['عبارات صندوقية', 'عبارات أنبوبية', 'مجاري السيول', 'أعمال خرسانية'],
+            pillsEn: ['Box Culverts', 'Pipe Culverts', 'Torrent Channels', 'Cast Concrete']
         },
         'stormwater-channels': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '36',
             title: 'القنوات المفتوحة والمغلقة',
+            titleEn: 'Open & Covered Drainage Channels',
             desc: 'حفر وتبطين القنوات المفتوحة بالخرسانة لحماية التربة من الانجراف، أو إنشاء قنوات مغلقة لنقل تدفقات المياه الكبيرة.',
+            descEn: 'Excavation and concrete lining of open trapezoidal channels and subterranean covered duct channels for large stormwater flows.',
             img: 'assets/service_stormwater5.png',
-            pills: ['قنوات مفتوحة', 'قنوات مغلقة', 'تبطين خرساني', 'توجيه التدفق']
+            pills: ['قنوات مفتوحة', 'قنوات مغلقة', 'تبطين خرساني', 'توجيه التدفق'],
+            pillsEn: ['Open Channels', 'Covered Ducts', 'Concrete Lining', 'Flow Diversion']
         },
         'stormwater-earthworks': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '37',
             title: 'أعمال الحفر والردم وإعادة التأهيل',
+            titleEn: 'Trenching, Backfilling & Road Asphalt',
             desc: 'أعمال الحفر المخصصة لمد الأنابيب والعبارات، والردم الهندسي المتطابق مع الكود السعودي، وإعادة سفلتة الطرق بعد الانتهاء.',
+            descEn: 'Deep trenching, engineered backfilling, base compaction, and road asphalt reinstatement complying with municipal standards.',
             img: 'assets/service_stormwater6.png',
-            pills: ['حفر خنادق', 'ردم هندسي', 'سفلتة الطرق', 'دمك التربة']
+            pills: ['حفر خنادق', 'ردم هندسي', 'سفلتة الطرق', 'دمك التربة'],
+            pillsEn: ['Deep Trenching', 'Engineered Backfill', 'Asphalt Reinstatement', 'Soil Compaction']
         },
         'stormwater-connections': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '38',
             title: 'ربط الشبكات بنقاط التصريف المعتمدة',
+            titleEn: 'Outfall Connections & Discharge Mains',
             desc: 'ربط شبكات تصريف مياه الأمطار المحلية بنقاط المصب النهائية المعتمدة أو الأودية ومجاري الصرف العامة.',
+            descEn: 'Connecting municipal stormwater drainage networks to approved natural wadi basins, retention ponds, or main sea outfalls.',
             img: 'assets/service_stormwater7.png',
-            pills: ['نقاط المصب', 'ربط الشبكة', 'خطوط ناقلة', 'اعتمادات رسمية']
+            pills: ['نقاط المصب', 'ربط الشبكة', 'خطوط ناقلة', 'اعتمادات رسمية'],
+            pillsEn: ['Outfall Connections', 'Network Integration', 'Transmission Lines', 'Municipal Approvals']
         },
         'stormwater-erosion-control': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '39',
             title: 'أعمال الحماية من الانجراف وتجمع المياه',
+            titleEn: 'Erosion Control & Velocity Dissipators',
             desc: 'تنفيذ كتل كسر التدفق (Riprap) والجدران الاستنادية لحماية مجاري التصريف من التآكل وتجنب تجمع المياه العشوائي.',
+            descEn: 'Installation of stone riprap slope protection, gabion mattresses, retaining walls, and energy dissipators to prevent soil erosion during flash floods.',
             img: 'assets/service_stormwater8.png',
-            pills: ['حماية التربة', 'كسر التدفق', 'جدران استنادية', 'منع تجمع المياه']
+            pills: ['حماية التربة', 'كسر التدفق', 'جدران استنادية', 'منع تجمع المياه'],
+            pillsEn: ['Slope Protection', 'Riprap & Gabions', 'Retaining Walls', 'Erosion Prevention']
         },
         'stormwater-testing': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '40',
             title: 'اختبار الشبكات والتحقق من كفاءة التصريف',
+            titleEn: 'Hydrostatic Testing & Hydraulic Inspection',
             desc: 'إجراء اختبارات التدفق والتسرب وضغط المياه للتأكد من مطابقة جميع أجزاء الشبكة للمواصفات وكفاءتها التشغيلية.',
+            descEn: 'Hydrostatic pressure testing, laser pipeline alignment inspection, and hydraulic flow validation prior to municipal handover.',
             img: 'assets/service_stormwater9.png',
-            pills: ['اختبار التدفق', 'مطابقة المواصفات', 'فحص سلامة الأنابيب', 'تشغيل تجريبي']
+            pills: ['اختبار التدفق', 'مطابقة المواصفات', 'فحص سلامة الأنابيب', 'تشغيل تجريبي'],
+            pillsEn: ['Hydrotesting', 'Specification Verification', 'Pipeline CCTV Inspection', 'Commissioning']
         },
         'stormwater-maintenance': {
             cat: 'أعمال تصريف مياه الأمطار',
+            catEn: 'Stormwater Drainage',
             idx: '41',
             title: 'الصيانة والتنظيف وإعادة التأهيل',
+            titleEn: 'Drainage Cleaning & Pre-Monsoon Maintenance',
             desc: 'إزالة الرواسب والأتربة والنفايات من شبكات وقنوات الصرف والمصائد والمناهل لضمان جاهزيتها الكاملة قبل موسم الأمطار.',
+            descEn: 'High-pressure water jetting, desilting of catch basins, channel clearing, and seasonal readiness maintenance before heavy rainfall seasons.',
             img: 'assets/service_stormwater10.png',
-            pills: ['تنظيف شبكات', 'إزالة الترسبات', 'جاهزية موسمية', 'صيانة وقائية']
+            pills: ['تنظيف شبكات', 'إزالة الترسبات', 'جاهزية موسمية', 'صيانة وقائية'],
+            pillsEn: ['Pipeline Jetting', 'Desilting & Cleaning', 'Seasonal Preparedness', 'Preventive Servicing']
         }
     };
 
@@ -348,61 +512,81 @@ document.addEventListener('DOMContentLoaded', () => {
         'residential': {
             idx: 'SECTOR ANALYSIS — S-01',
             title: 'القطاع السكني',
+            titleEn: 'Residential Sector',
             desc: 'تنفيذ الفلل والمجمعات السكنية والمباني متعددة الوحدات، بما يشمل الأعمال الإنشائية والكهروميكانيكية والتشطيبات المتكاملة.',
+            descEn: 'Execution of luxury villas, residential complexes, and multi-unit developments, covering structural, MEP, and integrated high-end finishes.',
             img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fitw=png0&h=800&q=80'
         },
         'commercial': {
             idx: 'SECTOR ANALYSIS — S-02',
             title: 'القطاع التجاري',
+            titleEn: 'Commercial Sector',
             desc: 'حلول متكاملة للمباني التجارية والمكاتب والمعارض والمراكز والمجمعات، مع التركيز على الجودة وسرعة التنفيذ والجاهزية التشغيلية.',
+            descEn: 'Comprehensive solutions for commercial towers, office buildings, showrooms, and shopping malls, prioritizing quality, speed, and operational readiness.',
             img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fitw=png0&h=800&q=80'
         },
         'governmental': {
             idx: 'SECTOR ANALYSIS — S-03',
             title: 'القطاع الحكومي',
+            titleEn: 'Government Sector',
             desc: 'تنفيذ وتأهيل المباني والمرافق الحكومية وفق المتطلبات الفنية والتنظيمية، مع الالتزام بإدارة الجودة السلامة والبرامج الزمنية.',
+            descEn: 'Construction and refurbishment of public government facilities in compliance with technical specifications, safety protocols, and approved timelines.',
             img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fitw=png0&h=800&q=80'
         },
         'industrial': {
             idx: 'SECTOR ANALYSIS — S-04',
             title: 'القطاع الصناعي',
+            titleEn: 'Industrial Sector',
             desc: 'تنفيذ الأعمال المدنية والكهروميكانيكية والمرافق والخدمات للمصانع والمنشآت الصناعية والمستودعات وبيئات التشغيل المختلفة.',
+            descEn: 'Civil, electromechanical, utility, and infrastructure works for factories, industrial plants, warehouses, and specialized operating environments.',
             img: 'assets/industrial_sector.png'
         },
         'medical': {
             idx: 'SECTOR ANALYSIS — S-05',
             title: 'القطاع الصحي',
+            titleEn: 'Healthcare Sector',
             desc: 'تنفيذ وتأهيل المستشفيات والمراكز الصحية والعيادات، مع التركيز على موثوقية الأنظمة الكهروميكانيكية والخدمات الحيوية.',
+            descEn: 'Development and fitting out of hospitals, medical centers, and specialized clinics, focusing on critical MEP system reliability and medical safety.',
             img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fitw=png0&h=800&q=80'
         },
         'educational': {
             idx: 'SECTOR ANALYSIS — S-06',
             title: 'القطاع التعليمي',
+            titleEn: 'Educational Sector',
             desc: 'تنفيذ المدارس والكليات والمرافق التعليمية من الأعمال المدنية وحتى الأنظمة الكهروميكانيكية والتشطيبات والتجهيزات.',
+            descEn: 'Turnkey delivery of schools, colleges, and university campuses, spanning civil works, MEP installations, and educational fit-out.',
             img: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fitw=png0&h=800&q=80'
         },
         'logistics': {
             idx: 'SECTOR ANALYSIS — S-07',
             title: 'المستودعات والخدمات اللوجستية',
+            titleEn: 'Warehousing & Logistics',
             desc: 'تنفيذ المستودعات والمخازن ومرافق الدعم اللوجستي مع مراعاة كفاءة الحركة والتخزين والسلامة ومتطلبات التشغيل.',
+            descEn: 'Construction of logistics hubs, storage warehouses, and distribution centers, ensuring efficient workflow, safety, and heavy operational resilience.',
             img: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fitw=png0&h=800&q=80'
         },
         'public-services': {
             idx: 'SECTOR ANALYSIS — S-08',
             title: 'المرافق والخدمات العامة',
+            titleEn: 'Public Utilities & Services',
             desc: 'تنفيذ وتأهيل البلديات والمباني الخدمية والمرافق العامة والأعمال المرتبطة بالبنية التحتية والخدمات الفنية.',
+            descEn: 'Execution and rehabilitation of municipal facilities, public utility buildings, and infrastructure-related engineering works.',
             img: 'https://images.unsplash.com/photo-1473163928189-364b2c4e1135?auto=format&fitw=png0&h=800&q=80'
         },
         'airports': {
             idx: 'SECTOR ANALYSIS — S-09',
             title: 'المطارات والمنشآت الخاصة',
+            titleEn: 'Airports & Special Facilities',
             desc: 'تنفيذ الأعمال الإنشائية والكهروميكانيكية والتشطيبات للمرافق ذات المتطلبات التشغيلية والفنية الخاصة.',
+            descEn: 'Structural, MEP, and specialized finishing works for aviation facilities and mission-critical high-security environments.',
             img: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fitw=png0&h=800&q=80'
         },
         'hospitality': {
             idx: 'SECTOR ANALYSIS — S-10',
             title: 'الضيافة والفنادق',
+            titleEn: 'Hospitality & Hotels',
             desc: 'تنفيذ وتجديد الفنادق ومرافق الضيافة، مع حلول متكاملة للتشطيبات الفاخرة وMEP والمطابخ والخدمات الفنية.',
+            descEn: 'Construction and luxury refurbishment of hotels and resorts, featuring specialized fit-out, MEP, commercial kitchen, and technical systems.',
             img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fitw=png0&h=800&q=80'
         }
     };
@@ -413,204 +597,289 @@ document.addEventListener('DOMContentLoaded', () => {
             id: 'project-madinah-hospital',
             category: 'medical',
             badge: 'صحي / حكومي',
+            badgeEn: 'Healthcare / Government',
             value: '73,000,000 ريال',
+            valueEn: '73,000,000 SAR',
             title: 'أعمال الكهروميكانيك مستشفى المدينة المنورة - 500 سرير',
+            titleEn: 'Madinah General Hospital Electromechanical Works (500 Beds)',
             meta: 'المالك: وزارة الصحة • الصفة: مقاول من الباطن للأعمال الكهروميكانيكية',
+            metaEn: 'Owner: Ministry of Health • Role: MEP Subcontractor',
             img: 'assets/project1.png',
             owner: 'وزارة الصحة',
+            ownerEn: 'Ministry of Health',
             role: 'مقاول من الباطن للأعمال الكهروميكانيكية',
-            location: 'المدينة المنورة'
+            roleEn: 'MEP Subcontractor',
+            location: 'المدينة المنورة',
+            locationEn: 'Madinah'
         },
         {
             id: 'project-durra-riyadh',
             category: 'residential_commercial',
             badge: 'سكني وتجاري',
+            badgeEn: 'Commercial / Residential',
             value: '33,000,000 ريال',
+            valueEn: '33,000,000 SAR',
             title: 'أعمال فلل كاملة - درة الرياض',
+            titleEn: 'Durrat Al Riyadh Full Villas Construction',
             meta: 'المالك: الشيخ صالح كامل • الصفة: مقاول باطن',
+            metaEn: 'Owner: Sheikh Saleh Kamel • Role: Main Subcontractor',
             img: 'assets/project2.png',
             owner: 'الشيخ صالح كامل',
+            ownerEn: 'Sheikh Saleh Kamel',
             role: 'مقاول باطن',
-            location: 'الرياض'
+            roleEn: 'Main Subcontractor',
+            location: 'الرياض',
+            locationEn: 'Riyadh'
         },
         {
             id: 'project-student-hospital',
             category: 'medical',
             badge: 'صحي / حكومي',
+            badgeEn: 'Healthcare / Government',
             value: '1,000,000 ريال',
+            valueEn: '1,000,000 SAR',
             title: 'مستشفى الطلبة بالحرس الوطني بالرياض',
-            meta: 'المالك: الحرس الوطني • الصفة: باطن من باطية، شركة أعمال التكييف',
+            titleEn: 'National Guard Students Hospital in Riyadh (HVAC Works)',
+            meta: 'المالك: الحرس الوطني • الصفة: مقاول باطن أعمال التكييف',
+            metaEn: 'Owner: National Guard • Role: HVAC Subcontractor',
             img: 'assets/project3.png',
             owner: 'الحرس الوطني',
-            role: 'باطن من باطية، شركة أعمال التكييف',
-            location: 'الرياض'
+            ownerEn: 'National Guard',
+            role: 'مقاول باطن أعمال التكييف',
+            roleEn: 'HVAC Subcontractor',
+            location: 'الرياض',
+            locationEn: 'Riyadh'
         },
         {
             id: 'project-najran-college',
             category: 'educational',
             badge: 'تعليمي / حكومي',
+            badgeEn: 'Education / Government',
             value: '45,500,000 ريال',
+            valueEn: '45,500,000 SAR',
             title: 'أعمال الكهروميكانيك كلية المجتمع بنجران',
+            titleEn: 'Najran Community College Electromechanical Works',
             meta: 'المالك: وزارة التعليم العالي • الصفة: مقاول باطن',
+            metaEn: 'Owner: Ministry of Higher Education • Role: Subcontractor',
             img: 'assets/project4.png',
             owner: 'وزارة التعليم العالي',
+            ownerEn: 'Ministry of Higher Education',
             role: 'مقاول باطن',
-            location: 'نجران'
+            roleEn: 'Subcontractor',
+            location: 'نجران',
+            locationEn: 'Najran'
         },
         {
             id: 'project-albaha-college',
             category: 'educational',
             badge: 'تعليمي / حكومي',
+            badgeEn: 'Education / Government',
             value: '8,465,000 ريال',
+            valueEn: '8,465,000 SAR',
             title: 'أعمال الكهروميكانيك كلية التقنية بالباحة',
+            titleEn: 'Al-Baha College of Technology Electromechanical Works',
             meta: 'المالك: المعهد التقني والفني • الصفة: مقاول باطن',
+            metaEn: 'Owner: Technical & Vocational Training Corp • Role: Subcontractor',
             img: 'assets/project5.png',
             owner: 'المعهد التقني والفني',
+            ownerEn: 'Technical & Vocational Training Corp',
             role: 'مقاول باطن',
-            location: 'الباحة'
+            roleEn: 'Subcontractor',
+            location: 'الباحة',
+            locationEn: 'Al-Baha'
         },
         {
             id: 'project-asir-college',
             category: 'educational',
             badge: 'تعليمي / حكومي',
+            badgeEn: 'Education / Government',
             value: '2,000,000 ريال',
+            valueEn: '2,000,000 SAR',
             title: 'كلية التقنية بعسير',
+            titleEn: 'Aseer College of Technology (Concrete Works)',
             meta: 'المالك: المؤسسة العامة للتدريب المهني • الصفة: مقاول باطن أعمال الخرسانة',
+            metaEn: 'Owner: Technical & Vocational Training Corp • Role: Concrete Subcontractor',
             img: 'assets/project6.png',
             owner: 'المؤسسة العامة للتدريب المهني',
+            ownerEn: 'Technical & Vocational Training Corp',
             role: 'مقاول باطن أعمال الخرسانة',
-            location: 'عسير'
+            roleEn: 'Concrete Subcontractor',
+            location: 'عسير',
+            locationEn: 'Aseer'
         },
         {
             id: 'project-buraidah-court',
             category: 'governmental',
             badge: 'حكومي',
+            badgeEn: 'Facilities / Government',
             value: '1,819,000 ريال',
+            valueEn: '1,819,000 SAR',
             title: 'مجمع محاكم بريدة (تركيب أعمال التكييف)',
+            titleEn: 'Buraidah Court Complex (HVAC Works)',
             meta: 'المالك: وزارة العدل • الصفة: مقاول باطن',
+            metaEn: 'Owner: Ministry of Justice • Role: HVAC Subcontractor',
             img: 'assets/project7.png',
             owner: 'وزارة العدل',
+            ownerEn: 'Ministry of Justice',
             role: 'مقاول باطن',
-            location: 'بريدة'
+            roleEn: 'HVAC Subcontractor',
+            location: 'بريدة',
+            locationEn: 'Buraidah'
         },
         {
             id: 'project-dawadmi-pharmacy',
             category: 'industrial_logistics',
             badge: 'صناعي ولوجستي',
+            badgeEn: 'Industrial & Logistics',
             value: '200,000 ريال',
+            valueEn: '200,000 SAR',
             title: 'مستودعات الأدوية بالدوادمي (أعمال التكييف)',
+            titleEn: 'Al-Dawadmi Pharmaceutical Warehouses (HVAC Works)',
             meta: 'المالك: وزارة الصحة • الصفة: مقاول باطن',
+            metaEn: 'Owner: Ministry of Health • Role: HVAC Subcontractor',
             img: 'assets/project8.png',
             owner: 'وزارة الصحة',
+            ownerEn: 'Ministry of Health',
             role: 'مقاول باطن',
-            location: 'الدوادمي'
+            roleEn: 'HVAC Subcontractor',
+            location: 'الدوادمي',
+            locationEn: 'Al-Dawadmi'
         },
         {
             id: 'project-alrass-municipality',
             category: 'governmental',
             badge: 'حكومي',
+            badgeEn: 'Government',
             value: '1,700,000 ريال',
+            valueEn: '1,700,000 SAR',
             title: 'بلدية الرس (أعمال تكييف وصحي وكهرباء)',
+            titleEn: 'Al-Rass Municipality (HVAC, MEP & Plumbing)',
             meta: 'المالك: وزارة البلدية • الصفة: مقاول باطن',
+            metaEn: 'Owner: Ministry of Municipal Affairs • Role: Subcontractor',
             img: 'assets/project9.png',
             owner: 'وزارة البلدية',
+            ownerEn: 'Ministry of Municipal Affairs',
             role: 'مقاول باطن',
-            location: 'الرس'
+            roleEn: 'Subcontractor',
+            location: 'الرس',
+            locationEn: 'Al-Rass'
         },
         {
             id: 'project-alasyah-municipality',
             category: 'governmental',
             badge: 'حكومي',
+            badgeEn: 'Government',
             value: '1,950,000 ريال',
+            valueEn: '1,950,000 SAR',
             title: 'بلدية الأسياح (أعمال تكييف وصحي وكهرباء)',
+            titleEn: 'Al-Asyah Municipality (HVAC, MEP & Plumbing)',
             meta: 'المالك: وزارة البلديات والقرويات • الصفة: مقاول باطن',
+            metaEn: 'Owner: Ministry of Municipal & Rural Affairs • Role: Subcontractor',
             img: 'assets/project10.png',
             owner: 'وزارة البلديات والقرويات',
+            ownerEn: 'Ministry of Municipal & Rural Affairs',
             role: 'مقاول باطن',
-            location: 'الأسياح'
+            roleEn: 'Subcontractor',
+            location: 'الأسياح',
+            locationEn: 'Al-Asyah'
         },
         {
             id: 'project-sajir-clinic',
             category: 'medical',
             badge: 'صحي',
+            badgeEn: 'Healthcare',
             value: '215,000 ريال',
+            valueEn: '215,000 SAR',
             title: 'العيادات الخارجية بساجر (أعمال الدكيت الداخلي)',
+            titleEn: 'Sajir Outpatient Clinics (Internal Ducting Works)',
             meta: 'المالك: وزارة الصحة • الصفة: مقاول باطن',
+            metaEn: 'Owner: Ministry of Health • Role: Subcontractor',
             img: 'assets/project11.png',
             owner: 'وزارة الصحة',
+            ownerEn: 'Ministry of Health',
             role: 'مقاول باطن',
-            location: 'ساجر'
+            roleEn: 'Subcontractor',
+            location: 'ساجر',
+            locationEn: 'Sajir'
         },
         {
             id: 'project-umluj-hospital',
             category: 'medical',
             badge: 'صحي / حكومي',
+            badgeEn: 'Healthcare / Government',
             value: '1,750,000 ريال',
+            valueEn: '1,750,000 SAR',
             title: 'مستشفى أملج العام',
+            titleEn: 'Umluj General Hospital',
             meta: 'المالك: وزارة الصحة • الصفة: مقاول باطن',
+            metaEn: 'Owner: Ministry of Health • Role: Subcontractor',
             img: 'assets/project15.png',
             owner: 'وزارة الصحة',
+            ownerEn: 'Ministry of Health',
             role: 'مقاول باطن',
-            location: 'أملج'
+            roleEn: 'Subcontractor',
+            location: 'أملج',
+            locationEn: 'Umluj'
         },
         {
             id: 'project-dammam-factory',
             category: 'industrial_logistics',
             badge: 'صناعي',
+            badgeEn: 'Industrial & Logistics',
             value: '1,050,000 ريال',
+            valueEn: '1,050,000 SAR',
             title: 'مصنع جنرال بالدمام (أعمال التكييف)',
+            titleEn: 'General Factory in Dammam (HVAC Works)',
             meta: 'المالك: مصنع جنرال • الصفة: مقاول باطن',
+            metaEn: 'Owner: General Factory • Role: HVAC Subcontractor',
             img: 'assets/project13.png',
             owner: 'مصنع جنرال',
+            ownerEn: 'General Factory',
             role: 'مقاول باطن',
-            location: 'الدمام'
+            roleEn: 'HVAC Subcontractor',
+            location: 'الدمام',
+            locationEn: 'Dammam'
         },
         {
             id: 'project-pnu-hvac',
             category: 'educational',
             badge: 'تعليمي / حكومي',
+            badgeEn: 'Education / Government',
             value: '300,000 ريال',
+            valueEn: '300,000 SAR',
             title: 'أعمال التكييف بمبنى 14 جامعة الأميرة نورة',
+            titleEn: 'Princess Nourah University Building 14 HVAC Works',
             meta: 'المالك: الجامعة • الصفة: مقاول باطن',
+            metaEn: 'Owner: Princess Nourah University • Role: Subcontractor',
             img: 'assets/project14.png',
             owner: 'الجامعة',
+            ownerEn: 'Princess Nourah University',
             role: 'مقاول باطن',
-            location: 'الرياض'
+            roleEn: 'Subcontractor',
+            location: 'الرياض',
+            locationEn: 'Riyadh'
         },
         {
             id: 'project-alrabie-factory',
             category: 'industrial_logistics',
             badge: 'صناعي',
+            badgeEn: 'Industrial & Logistics',
             value: '480,000 ريال',
+            valueEn: '480,000 SAR',
             title: 'مصنع الربيع (أعمال التكييف)',
+            titleEn: 'Al Rabie Factory (HVAC Works)',
             meta: 'المالك: خاص • الصفة: مقاول باطن',
+            metaEn: 'Owner: Private Client • Role: HVAC Subcontractor',
             img: 'assets/project14.png',
             owner: 'خاص',
+            ownerEn: 'Private Client',
             role: 'مقاول باطن',
-            location: ''
+            roleEn: 'HVAC Subcontractor',
+            location: 'الرياض',
+            locationEn: 'Riyadh'
         }
     ];
 
-
-    /* --- MOBILE MENU DRAWER --- */
-    const menuToggle = document.getElementById('menuToggle');
-    const navMenu = document.getElementById('navMenu');
-
-    if (menuToggle && navMenu) {
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-
-        // Close side menu drawer on link select
-        const navLinks = navMenu.querySelectorAll('a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
-    }
 
 
     /* --- STICKY HEADER & SCROLL PROGRESS --- */
@@ -799,17 +1068,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     y: 8,
                     duration: 0.15,
                     onComplete: () => {
-                        document.getElementById('serviceDetailCat').textContent = data.cat;
+                        const isEnService = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
+                        const cat = isEnService ? (data.catEn || data.cat) : data.cat;
+                        const title = isEnService ? (data.titleEn || data.title) : data.title;
+                        const desc = isEnService ? (data.descEn || data.desc) : data.desc;
+                        const activePills = isEnService ? (data.pillsEn || data.pills) : data.pills;
+
+                        document.getElementById('serviceDetailCat').textContent = cat;
                         document.getElementById('serviceDetailIdx').textContent = data.idx;
-                        document.getElementById('serviceDetailTitle').textContent = data.title;
-                        document.getElementById('serviceDetailDesc').textContent = data.desc;
+                        document.getElementById('serviceDetailTitle').textContent = title;
+                        document.getElementById('serviceDetailDesc').textContent = desc;
                         document.getElementById('serviceDetailImg').setAttribute('src', data.img);
-                        document.getElementById('serviceDetailImg').setAttribute('alt', data.title);
+                        document.getElementById('serviceDetailImg').setAttribute('alt', title);
 
                         // Update pills
                         const pillsContainer = displayPanel.querySelector('.display-technical-labels');
                         pillsContainer.innerHTML = '';
-                        data.pills.forEach(pillText => {
+                        activePills.forEach(pillText => {
                             const pill = document.createElement('span');
                             pill.className = 'tech-item-pill';
                             pill.textContent = pillText;
@@ -871,12 +1146,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 detailsPanel.style.opacity = '0.3';
                 detailsPanel.style.transform = 'scale(0.98)';
 
+                const isEnSector = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
+                const title = isEnSector ? (data.titleEn || data.title) : data.title;
+                const desc = isEnSector ? (data.descEn || data.desc) : data.desc;
+
                 setTimeout(() => {
                     document.getElementById('sectorTechLabel').textContent = data.idx;
-                    document.getElementById('sectorTitle').textContent = data.title;
-                    document.getElementById('sectorDesc').textContent = data.desc;
+                    document.getElementById('sectorTitle').textContent = title;
+                    document.getElementById('sectorDesc').textContent = desc;
                     document.getElementById('sectorImg').setAttribute('src', data.img);
-                    document.getElementById('sectorImg').setAttribute('alt', data.title);
+                    document.getElementById('sectorImg').setAttribute('alt', title);
 
                     detailsPanel.style.opacity = '1';
                     detailsPanel.style.transform = 'scale(1)';
@@ -896,27 +1175,45 @@ document.addEventListener('DOMContentLoaded', () => {
         const project = projectsData.find(p => p.id === projectId);
         if (!project || !projectModal) return;
 
+        const isEn = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
+
+        const title = isEn ? (project.titleEn || project.title) : project.title;
+        const owner = isEn ? (project.ownerEn || project.owner || '-') : (project.owner || '-');
+        const role = isEn ? (project.roleEn || project.role || '-') : (project.role || '-');
+        const value = isEn ? (project.valueEn || project.value || '-') : (project.value || '-');
+        const locationText = isEn ? (project.locationEn || project.location) : project.location;
+
         document.getElementById('modalProjectImg').setAttribute('src', project.img);
-        document.getElementById('modalProjectImg').setAttribute('alt', project.title);
+        document.getElementById('modalProjectImg').setAttribute('alt', title);
 
-        let arabicCategory = 'مشاريع كهروميكانيكية';
-        if (project.category === 'medical') arabicCategory = 'الرعاية الصحية';
-        else if (project.category === 'educational') arabicCategory = 'التعليم';
-        else if (project.category === 'governmental') arabicCategory = 'القطاع الحكومي';
-        else if (project.category === 'industrial_logistics') arabicCategory = 'الصناعي واللوجستي';
-        else if (project.category === 'residential_commercial') arabicCategory = 'السكني والتجاري';
+        let categoryText = '';
+        if (isEn) {
+            if (project.category === 'medical') categoryText = 'Healthcare';
+            else if (project.category === 'educational') categoryText = 'Education';
+            else if (project.category === 'governmental') categoryText = 'Government';
+            else if (project.category === 'industrial_logistics') categoryText = 'Industrial & Logistics';
+            else if (project.category === 'residential_commercial') categoryText = 'Residential & Commercial';
+            else categoryText = 'Electromechanical Works';
+        } else {
+            if (project.category === 'medical') categoryText = 'الرعاية الصحية';
+            else if (project.category === 'educational') categoryText = 'التعليم';
+            else if (project.category === 'governmental') categoryText = 'القطاع الحكومي';
+            else if (project.category === 'industrial_logistics') categoryText = 'الصناعي واللوجستي';
+            else if (project.category === 'residential_commercial') categoryText = 'السكني والتجاري';
+            else categoryText = 'مشاريع كهروميكانيكية';
+        }
 
-        document.getElementById('modalProjectCategory').textContent = arabicCategory;
-        document.getElementById('modalProjectTitle').textContent = project.title;
-        document.getElementById('modalProjectOwner').textContent = project.owner || '-';
-        document.getElementById('modalProjectRole').textContent = project.role || '-';
-        document.getElementById('modalProjectValue').textContent = project.value || '-';
+        document.getElementById('modalProjectCategory').textContent = categoryText;
+        document.getElementById('modalProjectTitle').textContent = title;
+        document.getElementById('modalProjectOwner').textContent = owner;
+        document.getElementById('modalProjectRole').textContent = role;
+        document.getElementById('modalProjectValue').textContent = value;
 
         const locContainer = document.getElementById('modalProjectLocationContainer');
         const locValue = document.getElementById('modalProjectLocation');
-        if (project.location) {
+        if (locationText) {
             locContainer.style.display = 'flex';
-            locValue.textContent = project.location;
+            locValue.textContent = locationText;
         } else {
             locContainer.style.display = 'none';
         }
@@ -975,28 +1272,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (projectsGallery && typeof projectsData !== 'undefined') {
-        projectsGallery.innerHTML = projectsData.map(project => `
-            <div class="project-item-wrapper" data-category="${project.category}" data-id="${project.id}">
-                <div class="project-architectural-card">
-                    <div class="project-img-holder">
-                        <img src="${project.img}" alt="${project.title}" loading="lazy">
-                        <div class="project-img-darkener"></div>
-                    </div>
-                    <div class="project-details-overlay">
-                        <div class="proj-header">
-                            <span class="proj-badge">${project.badge}</span>
-                            <span class="proj-value">${project.value}</span>
+        const isEnGallery = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
+        projectsGallery.innerHTML = projectsData.map((project, index) => {
+            const badge = isEnGallery ? (project.badgeEn || project.badge) : project.badge;
+            const value = isEnGallery ? (project.valueEn || project.value) : project.value;
+            const title = isEnGallery ? (project.titleEn || project.title) : project.title;
+            const meta = isEnGallery ? (project.metaEn || project.meta) : project.meta;
+            const spanClass = (index === 0 || index === 5) ? 'large-span' : '';
+
+            return `
+                <div class="project-item-wrapper ${spanClass}" data-category="${project.category}" data-id="${project.id}">
+                    <div class="project-architectural-card">
+                        <div class="project-img-holder">
+                            <img src="${project.img}" alt="${title}" loading="lazy">
+                            <div class="project-img-darkener"></div>
                         </div>
-                        <h3 class="proj-title">${project.title}</h3>
-                        <p class="proj-meta">${project.meta}</p>
-                    </div>
-                    <div class="technical-corners">
-                        <span class="tc-1"></span><span class="tc-2"></span>
-                        <span class="tc-3"></span><span class="tc-4"></span>
+                        <div class="project-details-overlay">
+                            <div class="proj-header">
+                                <span class="proj-badge">${badge}</span>
+                                <span class="proj-value">${value}</span>
+                            </div>
+                            <h3 class="proj-title">${title}</h3>
+                            <p class="proj-meta">${meta}</p>
+                        </div>
+                        <div class="technical-corners">
+                            <span class="tc-1"></span><span class="tc-2"></span>
+                            <span class="tc-3"></span><span class="tc-4"></span>
+                        </div>
                     </div>
                 </div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
 
         // Bind click events to dynamically rendered cards
         const projectCards = projectsGallery.querySelectorAll('.project-item-wrapper');
@@ -1094,7 +1400,9 @@ document.addEventListener('DOMContentLoaded', () => {
             if (formIsValid) {
                 const submitBtn = document.getElementById('submitBtn');
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = 'جاري إرسال الطلب... <i class="fa-solid fa-spinner fa-spin"></i>';
+                const isEnForm = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
+                const loadingText = isEnForm ? 'Sending Request...' : 'جاري إرسال الطلب...';
+                submitBtn.innerHTML = `${loadingText} <i class="fa-solid fa-spinner fa-spin"></i>`;
 
                 setTimeout(() => {
                     // Hide Form and reveal custom premium success screen overlay
@@ -1129,6 +1437,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 "مراقبو المستندات",
                 "التقارير ومؤشرات الأداء",
                 "إدارة التغيير والمطالبات"
+            ],
+            responsibilitiesEn: [
+                "PMO Director",
+                "Project Managers",
+                "Planning & Scheduling Engineers",
+                "Cost Control Engineers",
+                "Site & Field Engineers",
+                "Document Controllers",
+                "KPI & Performance Reporting",
+                "Change Management & Claims"
             ]
         },
         {
@@ -1148,6 +1466,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 "نمذجة معلومات البناء (BIM) والتنسيق",
                 "التصميم والمخططات التنفيذية",
                 "دراسة الكميات والمواصفات"
+            ],
+            responsibilitiesEn: [
+                "Civil & Structural Engineering",
+                "Architectural Engineering",
+                "Electrical Engineering",
+                "Mechanical Engineering",
+                "HVAC Systems & Engineering",
+                "Plumbing & Public Health",
+                "Fire Fighting Systems Design",
+                "BIM Modeling & Coordination",
+                "Design & Shop Drawings Execution",
+                "Bill of Quantities & Specifications"
             ]
         },
         {
@@ -1164,6 +1494,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 "قسم شبكات المياه والصرف",
                 "أعمال الموقع العامة",
                 "مشاريع البنية التحتية الخارجية"
+            ],
+            responsibilitiesEn: [
+                "Roads & Highways Division",
+                "Bridges & Structures Division",
+                "Tunnels & Underground Works",
+                "Stormwater Drainage Networks",
+                "Water Supply & Sewage Networks",
+                "General Site Works & Grading",
+                "External Infrastructure Projects"
             ]
         },
         {
@@ -1180,6 +1519,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 "الفنادق والمنتجعات السياحية",
                 "المصانع والمستودعات اللوجستية",
                 "المشاريع والفلل السكنية"
+            ],
+            responsibilitiesEn: [
+                "Public & Government Buildings",
+                "Hospitals & Healthcare Facilities",
+                "Universities, Schools & Educational Facilities",
+                "Commercial Malls & Shopping Centers",
+                "Hotels & Hospitality Resorts",
+                "Factories & Logistics Warehouses",
+                "Residential Complexes & Luxury Villas"
             ]
         },
         {
@@ -1194,6 +1542,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 "أعمال السباكة والصرف الصحي",
                 "شبكات مكافحة الحريق والسلامة",
                 "الأنظمة والشبكات منخفضة التيار"
+            ],
+            responsibilitiesEn: [
+                "Electrical Division & Power Networks",
+                "Mechanical Division & Equipment",
+                "Plumbing & Sanitary Systems",
+                "Fire Fighting & Life Safety Networks",
+                "Low Current Systems & Automation"
             ]
         },
         {
@@ -1210,6 +1565,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 "الأعمال المعدنية والزجاجية التجميلية",
                 "التصاميم والديكورات الداخلية الخاصة",
                 "أعمال الـ Fit-Out للمعارض والمكاتب"
+            ],
+            responsibilitiesEn: [
+                "Luxury Interior Finishes & Decor",
+                "Flooring, Wall Cladding & Finishes",
+                "Gypsum & Suspended Ceilings",
+                "Joinery, Doors & Architectural Woodwork",
+                "Decorative Metal & Glass Works",
+                "Bespoke Interior Architecture",
+                "Turnkey Fit-Out for Showrooms & Offices"
             ]
         },
         {
@@ -1225,6 +1589,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 "مراقبة جودة المواد الموردة",
                 "التفتيش الهندسي وإعداد السجلات",
                 "إجراءات معالجة عدم المطابقة الفنية"
+            ],
+            responsibilitiesEn: [
+                "Quality Assurance & Control Engineers",
+                "Site Quality Inspectors",
+                "Structural Material Testing & Labs",
+                "Supplied Material Quality Audits",
+                "Engineering Inspections & Records",
+                "Non-Conformance Resolution & Remediation"
             ]
         },
         {
@@ -1240,6 +1612,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 "أعمال التوعية والتدريب الدوري للعمال",
                 "تقييم المخاطر بمواقع العمل وتفاديها",
                 "خطط الطوارئ والاستجابة السريعة"
+            ],
+            responsibilitiesEn: [
+                "Occupational HSE Manager",
+                "Site Safety Engineers",
+                "Field Safety Officers & Inspectors",
+                "Workforce Training & Awareness Programs",
+                "Site Risk Assessment & Mitigation",
+                "Emergency Response & Contingency Plans"
             ]
         },
         {
@@ -1254,6 +1634,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 "إعداد العروض الفنية والمالية",
                 "إدارة علاقات العملاء والمطورين",
                 "عقد الشراكات والتحالفات الاستراتيجية"
+            ],
+            responsibilitiesEn: [
+                "Project Sourcing & Investment Deals",
+                "Tenders & Prequalification Submissions",
+                "Technical & Financial Proposals",
+                "Client & Developer Relations",
+                "Strategic Partnerships & Alliances"
             ]
         },
         {
@@ -1268,6 +1655,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 "التدريب وتطوير الكفاءات البشرية",
                 "تقييم الأداء والمكافآت والترقيات",
                 "الخدمات الإدارية وتسيير المكاتب"
+            ],
+            responsibilitiesEn: [
+                "Engineering Talent Acquisition",
+                "Personnel & Government Relations",
+                "Workforce Training & Skill Development",
+                "Performance Appraisals & Rewards",
+                "Admin Services & Office Management"
             ]
         },
         {
@@ -1282,6 +1676,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 "إعداد الموازنات والتقارير المالية",
                 "التحليل المالي ودراسات التدفقات",
                 "الرقابة المالية والامتثال الضريبي"
+            ],
+            responsibilitiesEn: [
+                "General Accounting & Auditing",
+                "Project Cost Accounting",
+                "Budgeting & Financial Reporting",
+                "Financial Analysis & Cash Flow",
+                "Financial Control & Tax Compliance"
             ]
         },
         {
@@ -1296,6 +1697,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 "إدارة المرافق والخدمات العامة",
                 "الصيانة الكهروميكانيكية المتكاملة",
                 "إدارة المخزون وقطع الغيار التشغيلية"
+            ],
+            responsibilitiesEn: [
+                "Facility Preventive Maintenance Plans",
+                "Corrective & Emergency Repairs",
+                "Facilities Management & Services",
+                "Integrated MEP Maintenance",
+                "Spare Parts & Operational Inventory"
             ]
         },
         {
@@ -1306,10 +1714,17 @@ document.addEventListener('DOMContentLoaded', () => {
             row: 2,
             responsibilities: [
                 "استلام المواد وفحص سلامة التوريد",
-                "تخزين المواد والمحافظة عليها هندسياً",
+                "تخزين المواد والمافظة عليها هندسياً",
                 "صرف المواد ومراقبة خطوط الإنتاج",
                 "إدارة المخزون والحدود الدنيا للتوريد",
                 "أعمال الجرد الدوري والمطابقة للمخازن"
+            ],
+            responsibilitiesEn: [
+                "Material Receiving & Inspection",
+                "Material Storage & Protection",
+                "Material Issuance & Production Tracking",
+                "Stock Inventory & Reorder Control",
+                "Periodic Warehouse Audits"
             ]
         },
         {
@@ -1324,6 +1739,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 "برامج الصيانة الوقائية للآليات",
                 "الصيانة التصحيحية وإصلاح الأعطال الميدانية",
                 "سجلات المعدات وكفاءة التشغيل والاستهلاك"
+            ],
+            responsibilitiesEn: [
+                "Heavy Machinery Operation (Cranes, Excavators)",
+                "Fleet & Logistics Vehicles Management",
+                "Machinery Preventive Maintenance",
+                "Site Repair & Field Breakdown Control",
+                "Equipment Efficiency Analytics"
             ]
         },
         {
@@ -1338,6 +1760,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 "المناقصات الخاصة بالمقاولين الفرعيين",
                 "أعمال النقليات وتوريد المواد للمواقع",
                 "الخدمات اللوجستية وتأمين سلاسل التوريد"
+            ],
+            responsibilitiesEn: [
+                "Engineering Materials & Equipment Procurement",
+                "Supplier & Subcontractor Qualification",
+                "Subcontract Tenders & Bidding",
+                "Logistics, Freight & Material Delivery",
+                "Supply Chain Risk Management"
             ]
         },
         {
@@ -1352,6 +1781,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 "إعداد المدفوعات والمستخلصات المرحلية",
                 "إجراء الحساب الختامي للمشاريع المنجزة",
                 "توقع وإدارة التدفقات النقدية للمشاريع"
+            ],
+            responsibilitiesEn: [
+                "Quantity Take-off & Cost Estimation",
+                "Budget Control & Variance Analysis",
+                "Interim Payment Certificates (IPCs)",
+                "Final Account Settlement for Completed Projects",
+                "Cash Flow Forecasting"
             ]
         },
         {
@@ -1366,6 +1802,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 "دراسة وإعداد أوامر التغيير والمطابقة",
                 "إدارة الفواتير والمدفوعات التعاقدية",
                 "إغلاق وتسليم العقود بشكل نهائي"
+            ],
+            responsibilitiesEn: [
+                "Engineering Contracts Drafting & Review",
+                "Claims Management & Extension of Time (EOT)",
+                "Variation Orders (VO) Evaluation",
+                "Contractual Invoicing & Payments Control",
+                "Contract Closeout & Handover"
             ]
         }
     ];
@@ -1389,11 +1832,25 @@ document.addEventListener('DOMContentLoaded', () => {
             .join('');
 
         // Render Mobile Tree structure
-        const leadership = [
+        const isEnTree = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
+
+        const leadership = isEnTree ? [
+            { level: 1, name: "Board of Directors", en: "", icon: "fa-users-gear", id: "board" },
+            { level: 2, name: "Chief Executive Officer", en: "", icon: "fa-user-tie", id: "ceo" },
+            { level: 3, name: "Executive Director - Contracting Sector", en: "", icon: "fa-building-user", id: "director" }
+        ] : [
             { level: 1, name: "مجلس الإدارة", en: "Board of Directors", icon: "fa-users-gear", id: "board" },
             { level: 2, name: "الرئيس التنفيذي", en: "Chief Executive Officer", icon: "fa-user-tie", id: "ceo" },
             { level: 3, name: "المدير التنفيذي لقطاع المقاولات", en: "Executive Director - Contracting Sector", icon: "fa-building-user", id: "director" }
         ];
+
+        const sec1Badge = isEnTree ? "SECTOR 01" : "القطاع الأول";
+        const sec1Title = isEnTree ? "Construction & Infrastructure Execution" : "تنفيذ المشاريع الإنشائية والبنية التحتية";
+        const sec1Sub = "Core Project Delivery";
+
+        const sec2Badge = isEnTree ? "SECTOR 02" : "القطاع الثاني";
+        const sec2Title = isEnTree ? "Operations, Technical & Logistics Support" : "العمليات والمساندة الفنية واللوجستية";
+        const sec2Sub = "Operations & Support";
 
         let mobileHtml = `
             <div class="org-mobile-tree">
@@ -1402,7 +1859,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="node-icon"><i class="fa-solid ${leadership[0].icon}"></i></div>
                     <div class="node-info">
                         <h3>${leadership[0].name}</h3>
-                        <span>${leadership[0].en}</span>
+                        ${leadership[0].en ? `<span>${leadership[0].en}</span>` : ''}
                     </div>
                 </div>
 
@@ -1414,7 +1871,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="node-icon"><i class="fa-solid ${leadership[1].icon}"></i></div>
                     <div class="node-info">
                         <h3>${leadership[1].name}</h3>
-                        <span>${leadership[1].en}</span>
+                        ${leadership[1].en ? `<span>${leadership[1].en}</span>` : ''}
                     </div>
                 </div>
 
@@ -1426,7 +1883,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="node-icon"><i class="fa-solid ${leadership[2].icon}"></i></div>
                     <div class="node-info">
                         <h3>${leadership[2].name}</h3>
-                        <span>${leadership[2].en}</span>
+                        ${leadership[2].en ? `<span>${leadership[2].en}</span>` : ''}
                     </div>
                 </div>
 
@@ -1435,12 +1892,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 <!-- Sector 1 Header -->
                 <div class="org-tree-sector-header sec-1 clickable-sector-header" data-target="trunk-1">
-                    <div class="sector-badge">القطاع الأول</div>
+                    <div class="sector-badge">${sec1Badge}</div>
                     <div class="sector-header-title-group">
-                        <h4>تنفيذ المشاريع الإنشائية والبنية التحتية</h4>
+                        <h4>${sec1Title}</h4>
                         <i class="fa-solid fa-chevron-down sector-toggle-icon"></i>
                     </div>
-                    <span>Core Project Delivery</span>
+                    <span>${sec1Sub}</span>
                 </div>
 
                 <!-- Sector 1 Trunk & Branches -->
@@ -1448,7 +1905,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="org-tree-trunk-line"></div>
                     ${orgChartData
                         .filter(d => d.row === 1)
-                        .map(d => `
+                        .map(d => {
+                            const title = isEnTree ? (d.en || d.name) : d.name;
+                            const subText = isEnTree ? '' : d.en;
+                            const listItems = isEnTree ? (d.responsibilitiesEn || d.responsibilities) : d.responsibilities;
+                            return `
                             <div class="org-tree-department-wrapper" data-id="${d.id}">
                                 <div class="org-tree-node level-4" id="m-node-${d.id}">
                                     <div class="node-corner-accent top-left"></div>
@@ -1458,16 +1919,16 @@ document.addEventListener('DOMContentLoaded', () => {
                                     <div class="node-card-header">
                                         <div class="node-card-icon"><i class="fa-solid ${d.icon}"></i></div>
                                         <div class="node-card-title-group">
-                                            <h4>${d.name}</h4>
-                                            ${d.en ? `<span class="node-card-en">${d.en}</span>` : ''}
+                                            <h4>${title}</h4>
+                                            ${subText ? `<span class="node-card-en">${subText}</span>` : ''}
                                         </div>
                                         <i class="fa-solid fa-chevron-down branch-toggle-icon"></i>
                                     </div>
                                     
-                                    <!-- Dynamic Responsibilities List (Expands Downwards inside the tree structure) -->
+                                    <!-- Dynamic Responsibilities List -->
                                     <div class="org-tree-sub-branch" id="m-branch-${d.id}" style="display:none; opacity:0; max-height:0; overflow:hidden;">
                                         <ul class="org-tree-sub-list">
-                                            ${d.responsibilities.map(r => `
+                                            ${listItems.map(r => `
                                                 <li class="org-tree-sub-node">
                                                     <i class="fa-regular fa-circle-check"></i>
                                                     <span>${r}</span>
@@ -1477,18 +1938,19 @@ document.addEventListener('DOMContentLoaded', () => {
                                     </div>
                                 </div>
                             </div>
-                        `)
+                        `;
+                        })
                         .join('')}
                 </div>
 
                 <!-- Sector 2 Header -->
                 <div class="org-tree-sector-header sec-2 clickable-sector-header" data-target="trunk-2">
-                    <div class="sector-badge">القطاع الثاني</div>
+                    <div class="sector-badge">${sec2Badge}</div>
                     <div class="sector-header-title-group">
-                        <h4>العمليات والمساندة الفنية واللوجستية</h4>
+                        <h4>${sec2Title}</h4>
                         <i class="fa-solid fa-chevron-down sector-toggle-icon"></i>
                     </div>
-                    <span>Operations & Support</span>
+                    <span>${sec2Sub}</span>
                 </div>
 
                 <!-- Sector 2 Trunk & Branches -->
@@ -1496,7 +1958,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="org-tree-trunk-line"></div>
                     ${orgChartData
                         .filter(d => d.row === 2)
-                        .map(d => `
+                        .map(d => {
+                            const title = isEnTree ? (d.en || d.name) : d.name;
+                            const subText = isEnTree ? '' : d.en;
+                            const listItems = isEnTree ? (d.responsibilitiesEn || d.responsibilities) : d.responsibilities;
+                            return `
                             <div class="org-tree-department-wrapper" data-id="${d.id}">
                                 <div class="org-tree-node level-4" id="m-node-${d.id}">
                                     <div class="node-corner-accent top-left"></div>
@@ -1506,16 +1972,16 @@ document.addEventListener('DOMContentLoaded', () => {
                                     <div class="node-card-header">
                                         <div class="node-card-icon"><i class="fa-solid ${d.icon}"></i></div>
                                         <div class="node-card-title-group">
-                                            <h4>${d.name}</h4>
-                                            ${d.en ? `<span class="node-card-en">${d.en}</span>` : ''}
+                                            <h4>${title}</h4>
+                                            ${subText ? `<span class="node-card-en">${subText}</span>` : ''}
                                         </div>
                                         <i class="fa-solid fa-chevron-down branch-toggle-icon"></i>
                                     </div>
                                     
-                                    <!-- Dynamic Responsibilities List (Expands Downwards inside the tree structure) -->
+                                    <!-- Dynamic Responsibilities List -->
                                     <div class="org-tree-sub-branch" id="m-branch-${d.id}" style="display:none; opacity:0; max-height:0; overflow:hidden;">
                                         <ul class="org-tree-sub-list">
-                                            ${d.responsibilities.map(r => `
+                                            ${listItems.map(r => `
                                                 <li class="org-tree-sub-node">
                                                     <i class="fa-regular fa-circle-check"></i>
                                                     <span>${r}</span>
@@ -1525,7 +1991,8 @@ document.addEventListener('DOMContentLoaded', () => {
                                     </div>
                                 </div>
                             </div>
-                        `)
+                        `;
+                        })
                         .join('')}
                 </div>
             </div>
@@ -2020,7 +2487,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
     function getDesktopNodeMarkup(d) {
-        const enLabel = d.en ? `<span class="node-card-en">${d.en}</span>` : '';
+        const isEn = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
+        const title = isEn ? (d.en || d.name) : d.name;
+        const enLabel = (!isEn && d.en) ? `<span class="node-card-en">${d.en}</span>` : '';
+        const ctaText = isEn ? 'View Responsibilities' : 'عرض المسؤوليات';
+        const chevron = isEn ? 'fa-chevron-right' : 'fa-chevron-left';
         return `
             <div class="org-node-card" data-id="${d.id}" id="node-${d.id}">
                 <div class="node-corner-accent top-left"></div>
@@ -2030,12 +2501,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="node-card-header">
                     <div class="node-card-icon"><i class="fa-solid ${d.icon}"></i></div>
                     <div class="node-card-title-group">
-                        <h4>${d.name}</h4>
+                        <h4>${title}</h4>
                         ${enLabel}
                     </div>
                 </div>
                 <div class="node-card-cta">
-                    <span>عرض المسؤوليات</span> <i class="fa-solid fa-chevron-left"></i>
+                    <span>${ctaText}</span> <i class="fa-solid ${chevron}"></i>
                 </div>
             </div>
         `;
@@ -2053,9 +2524,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const data = orgChartData.find(d => d.id === nodeId);
         if (!data || !orgModal) return;
 
-        orgModalTitle.textContent = data.name;
-        orgModalSubtitle.textContent = data.en || '';
-        orgModalList.innerHTML = data.responsibilities.map(r => `<li><i class="fa-regular fa-circle-check"></i> ${r}</li>`).join('');
+        const isEn = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
+        const title = isEn ? (data.en || data.name) : data.name;
+        const subtitle = isEn ? '' : (data.en || '');
+        const listItems = isEn ? (data.responsibilitiesEn || data.responsibilities) : data.responsibilities;
+
+        orgModalTitle.textContent = title;
+        orgModalSubtitle.textContent = subtitle;
+        orgModalList.innerHTML = listItems.map(r => `<li><i class="fa-regular fa-circle-check"></i> ${r}</li>`).join('');
 
         orgModal.style.display = 'flex';
         orgModal.setAttribute('aria-hidden', 'false');
@@ -2252,81 +2728,113 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(drawConnectorLines, 500);
 
     /* --- CREDENTIALS SECTION LOGIC --- */
+    const isEnCert = document.documentElement.lang === 'en' || window.location.pathname.includes('index-en.html');
+
     const credentialsData = [
         {
             title: "شهادة السجل التجاري",
+            titleEn: "Commercial Registration Certificate",
             type: "وثيقة رسمية",
+            typeEn: "Official Document",
             theme: "theme-green",
             issuer: "وزارة التجارة - المملكة العربية السعودية",
+            issuerEn: "Ministry of Commerce - Kingdom of Saudi Arabia",
             icon: "fa-building-columns",
             pdf: "assets/documents/certificate1.pdf",
             preview: "assets/certificate1.png"
         },
         {
             title: "شهادة تسجيل في ضريبة القيمة المضافة",
+            titleEn: "VAT Registration Certificate",
             type: "وثيقة رسمية",
+            typeEn: "Official Document",
             theme: "theme-navy",
             issuer: "هيئة الزكاة والضريبة والجمارك",
+            issuerEn: "Zakat, Tax and Customs Authority (ZATCA)",
             icon: "fa-receipt",
             pdf: "assets/documents/certificate2.pdf",
             preview: "assets/certificate2.png"
         },
         {
             title: "شهادة ISO/IEC 27001:2022",
+            titleEn: "ISO/IEC 27001:2022 Certification",
             subtitle: "نظام إدارة أمن المعلومات (ISMS)",
+            subtitleEn: "Information Security Management System (ISMS)",
             type: "شهادة دولية",
+            typeEn: "International Certification",
             theme: "theme-navy",
             issuer: "Magnitude Management Services Pvt. Ltd.",
+            issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-shield-halved",
             pdf: "assets/documents/certificate3.pdf",
             preview: "assets/certificate3.png"
         },
         {
             title: "شهادة ISO 14001:2015",
+            titleEn: "ISO 14001:2015 Certification",
             subtitle: "نظام إدارة البيئة (EMS)",
+            subtitleEn: "Environmental Management System (EMS)",
             type: "شهادة دولية",
+            typeEn: "International Certification",
             theme: "theme-green",
             issuer: "Magnitude Management Services Pvt. Ltd.",
+            issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-leaf",
             pdf: "assets/documents/certificate5.pdf",
             preview: "assets/certificate5.png"
         },
         {
             title: "شهادة ISO 41001:2018",
+            titleEn: "ISO 41001:2018 Certification",
             subtitle: "نظام إدارة المرافق (FMS)",
+            subtitleEn: "Facility Management System (FMS)",
             type: "شهادة دولية",
+            typeEn: "International Certification",
             theme: "theme-gold",
             issuer: "Magnitude Management Services Pvt. Ltd.",
+            issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-toolbox",
             pdf: "assets/documents/certificate4.pdf",
             preview: "assets/certificate4.png"
         },
         {
             title: "شهادة ISO 45001:2018",
+            titleEn: "ISO 45001:2018 Certification",
             subtitle: "نظام إدارة الصحة والسلامة المهنية",
+            subtitleEn: "Occupational Health & Safety Management System",
             type: "شهادة دولية",
+            typeEn: "International Certification",
             theme: "theme-red",
             issuer: "Magnitude Management Services Pvt. Ltd.",
+            issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-helmet-safety",
             pdf: "assets/documents/certificate6.pdf",
             preview: "assets/certificate6.png"
         },
         {
             title: "شهادة ISO 20000-1:2018",
+            titleEn: "ISO 20000-1:2018 Certification",
             subtitle: "نظام إدارة خدمات تقنية المعلومات",
+            subtitleEn: "IT Service Management System (ITSMS)",
             type: "شهادة دولية",
+            typeEn: "International Certification",
             theme: "theme-purple",
             issuer: "Magnitude Management Services Pvt. Ltd.",
+            issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-network-wired",
             pdf: "assets/documents/certificate7.pdf",
             preview: "assets/certificate7.png"
         },
         {
             title: "شهادة ISO 20000-1:2018",
+            titleEn: "ISO 20000-1:2018 Certification",
             subtitle: "نظام إدارة خدمات تقنية المعلومات",
+            subtitleEn: "IT Service Management System (ITSMS)",
             type: "شهادة دولية",
+            typeEn: "International Certification",
             theme: "theme-purple",
             issuer: "Magnitude Management Services Pvt. Ltd.",
+            issuerEn: "Magnitude Management Services Pvt. Ltd.",
             icon: "fa-network-wired",
             pdf: "assets/documents/certificate8.pdf",
             preview: "assets/certificate8.png"
@@ -2336,12 +2844,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const credentialsWrapper = document.getElementById('credentialsWrapper');
     if (credentialsWrapper) {
         credentialsWrapper.innerHTML = credentialsData.map(doc => {
-            const subtitleHtml = doc.subtitle ? `<h5>${doc.subtitle}</h5>` : '';
+            const title = isEnCert ? (doc.titleEn || doc.title) : doc.title;
+            const subtitle = isEnCert ? (doc.subtitleEn || doc.subtitle) : doc.subtitle;
+            const btnText = isEnCert ? 'View Original Document' : 'عرض الوثيقة الأصلية';
+            const countryText = isEnCert ? 'Kingdom of Saudi Arabia<br>Elite Integrated Business Co.' : 'المملكة العربية السعودية<br>شركة إيليت إنتيغريتد بيزنس';
+            const subtitleHtml = subtitle ? `<h5>${subtitle}</h5>` : '';
 
             // Choose between Image preview and CSS mockup preview
             const previewHtml = doc.preview ? `
                 <div class="cert-preview-image-container">
-                    <img src="${doc.preview}" alt="${doc.title}" class="cert-preview-img">
+                    <img src="${doc.preview}" alt="${title}" class="cert-preview-img">
                 </div>
             ` : `
                 <!-- Framed Mini-Document Preview (Pure CSS) -->
@@ -2351,9 +2863,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         <span>EIB OFFICIAL REGISTER</span>
                     </div>
                     <div class="cert-preview-body">
-                        <h4>${doc.title}</h4>
+                        <h4>${title}</h4>
                         ${subtitleHtml}
-                        <p>المملكة العربية السعودية<br>شركة إيليت إنتيغريتد بيزنس</p>
+                        <p>${countryText}</p>
                     </div>
                     <div class="cert-preview-footer">
                         <div class="cert-preview-signature">
@@ -2378,7 +2890,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <!-- Action Button -->
                         <div class="cert-actions-wrapper">
                             <a href="${doc.pdf}" target="_blank" rel="noopener" class="cert-btn cert-btn-primary">
-                                عرض الوثيقة الأصلية <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                ${btnText} <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
                         </div>
                     </div>
@@ -2494,23 +3006,33 @@ function setupFilterSlider(wrapperSelector, prevBtnId, nextBtnId, scrollStep = 2
     setTimeout(updateState, 500);
 }
 
-// EIB Hero Slider Implementation
+// EIB Hero Slider + Premium Thumbnail Preview + Lightbox
 function initHeroSlider() {
     const slider = document.querySelector('.hero-slider');
     if (!slider) return;
 
     const slides = document.querySelectorAll('.hero-slide');
-    const prevBtn = document.querySelector('.hero-slider-arrow.prev-slide');
-    const nextBtn = document.querySelector('.hero-slider-arrow.next-slide');
-    const indicators = document.querySelectorAll('.hero-slider-indicators .indicator-item');
-    
     let currentIndex = 0;
     const slideCount = slides.length;
     const intervalTime = 5000; // 5 seconds
     let slideInterval;
     let isTransitioning = false;
 
-    // Preload slide images sequentially after page load
+    // Extract image URLs from slides
+    const heroImages = Array.from(slides).map(slide => {
+        const imgEl = slide.querySelector('.hero-slide-img');
+        if (!imgEl) return '';
+        const dataBg = imgEl.getAttribute('data-bg');
+        if (dataBg) return dataBg;
+        const styleBg = imgEl.style.backgroundImage;
+        if (styleBg) {
+            const match = styleBg.match(/url\(['"]?(.*?)['"]?\)/);
+            if (match) return match[1];
+        }
+        return '';
+    }).filter(url => url !== '');
+
+    // Preload slide images
     function preloadAllImages() {
         slides.forEach((slide) => {
             const imgEl = slide.querySelector('.hero-slide-img');
@@ -2531,11 +3053,92 @@ function initHeroSlider() {
         window.addEventListener('load', preloadAllImages);
     }
 
+    // === Lightbox DOM ===
+    const lightbox = document.getElementById('heroLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+    const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+    const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+    const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+
+    let lightboxIndex = 0;
+
+    function openLightbox(index) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxIndex = index;
+        updateLightboxContent();
+        document.documentElement.classList.add('lightbox-active');
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        stopTimer();
+    }
+
+    function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('lightbox-active');
+        // Sync slider to whichever image was last viewed in lightbox
+        if (currentIndex !== lightboxIndex) {
+            showSlide(lightboxIndex);
+        }
+        startTimer();
+    }
+
+    function updateLightboxContent() {
+        if (!lightboxImg || !lightboxCounter) return;
+        lightboxImg.src = heroImages[lightboxIndex];
+        const padCur = String(lightboxIndex + 1).padStart(2, '0');
+        const padTot = String(slideCount).padStart(2, '0');
+        lightboxCounter.textContent = `${padCur} / ${padTot}`;
+    }
+
+    function nextLightbox() {
+        lightboxIndex = (lightboxIndex + 1) % slideCount;
+        updateLightboxContent();
+    }
+
+    function prevLightbox() {
+        lightboxIndex = (lightboxIndex - 1 + slideCount) % slideCount;
+        updateLightboxContent();
+    }
+
+    // Lightbox event listeners
+    if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+    if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+    if (lightboxPrevBtn) lightboxPrevBtn.addEventListener('click', prevLightbox);
+    if (lightboxNextBtn) lightboxNextBtn.addEventListener('click', nextLightbox);
+
+    // === Dynamic Thumbnail Strip ===
+    const thumbnailsContainer = document.getElementById('heroThumbnails');
+    if (thumbnailsContainer && heroImages.length > 0) {
+        const strip = thumbnailsContainer.querySelector('.hero-thumbnails-strip');
+        if (strip) {
+            heroImages.forEach((imgUrl, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `hero-thumbnail ${idx === 0 ? 'active' : ''}`;
+                btn.setAttribute('data-index', idx);
+                btn.setAttribute('aria-label', `View Image ${idx + 1}`);
+                btn.innerHTML = `
+                    <img src="${imgUrl}" alt="Thumbnail ${idx + 1}">
+                    <span class="thumbnail-cue"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                `;
+                // Click ANY thumbnail → open lightbox for that image
+                btn.addEventListener('click', () => {
+                    openLightbox(idx);
+                });
+                strip.appendChild(btn);
+            });
+        }
+    }
+
+    // === Slide Navigation ===
     function showSlide(index) {
         if (isTransitioning) return;
         isTransitioning = true;
 
-        // Ensure target image is loaded immediately
+        // Ensure target image is loaded
         const targetSlide = slides[index];
         const imgEl = targetSlide.querySelector('.hero-slide-img');
         if (imgEl && imgEl.dataset.bg) {
@@ -2545,20 +3148,36 @@ function initHeroSlider() {
 
         // Deactivate current slide
         slides[currentIndex].classList.remove('active');
-        indicators[currentIndex].classList.remove('active');
 
         // Activate new slide
         currentIndex = index;
         slides[currentIndex].classList.add('active');
-        indicators[currentIndex].classList.add('active');
 
-        // Reset progress lines
-        resetProgressLines();
-        startProgressLine(currentIndex);
+        // Sync thumbnails without jumping window scroll
+        const thumbnailButtons = document.querySelectorAll('.hero-thumbnail');
+        thumbnailButtons.forEach((btn, btnIdx) => {
+            if (btnIdx === currentIndex) {
+                btn.classList.add('active');
+                if (thumbnailsContainer) {
+                    const strip = thumbnailsContainer.querySelector('.hero-thumbnails-strip');
+                    if (strip) {
+                        const btnLeft = btn.offsetLeft;
+                        const btnWidth = btn.offsetWidth;
+                        const stripWidth = strip.offsetWidth;
+                        strip.scrollTo({
+                            left: btnLeft - (stripWidth / 2) + (btnWidth / 2),
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            } else {
+                btn.classList.remove('active');
+            }
+        });
 
         setTimeout(() => {
             isTransitioning = false;
-        }, 1200); // matches CSS opacity transition
+        }, 1200);
     }
 
     function nextSlide() {
@@ -2583,52 +3202,6 @@ function initHeroSlider() {
         }
     }
 
-    // Progress Bar Animation
-    function resetProgressLines() {
-        indicators.forEach(ind => {
-            const line = ind.querySelector('.indicator-line-fill');
-            if (line) {
-                line.style.transition = 'none';
-                line.style.width = '0%';
-            }
-        });
-    }
-
-    function startProgressLine(index) {
-        const activeInd = indicators[index];
-        if (!activeInd) return;
-        const line = activeInd.querySelector('.indicator-line-fill');
-        if (line) {
-            // Force reflow
-            void line.offsetWidth;
-            line.style.transition = `width ${intervalTime}ms linear`;
-            line.style.width = '100%';
-        }
-    }
-
-    // Event Listeners for Nav Arrows
-    if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-            prevSlide();
-            startTimer(); // reset timer
-        });
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-            nextSlide();
-            startTimer(); // reset timer
-        });
-    }
-
-    // Event Listeners for Pagination Indicators
-    indicators.forEach((ind, idx) => {
-        ind.addEventListener('click', () => {
-            showSlide(idx);
-            startTimer(); // reset timer
-        });
-    });
-
     // Touch Support for Mobile Swiping
     let touchStartX = 0;
     let touchEndX = 0;
@@ -2647,21 +3220,31 @@ function initHeroSlider() {
         const diff = touchEndX - touchStartX;
         if (Math.abs(diff) > swipeThreshold) {
             if (diff > 0) {
-                // Swipe Left-to-Right: Go to previous slide (Backward in RTL)
                 prevSlide();
             } else {
-                // Swipe Right-to-Left: Go to next slide (Forward in RTL)
                 nextSlide();
             }
             startTimer();
         }
     }
 
-    // Keyboard Navigation (Only if slider is partially in viewport)
+    // Keyboard Navigation
     document.addEventListener('keydown', (e) => {
+        // If lightbox is open, handle lightbox navigation
+        if (lightbox && lightbox.classList.contains('open')) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            } else if (e.key === 'ArrowLeft') {
+                prevLightbox();
+            } else if (e.key === 'ArrowRight') {
+                nextLightbox();
+            }
+            return;
+        }
+
+        // Otherwise handle slider navigation if in viewport
         const rect = slider.getBoundingClientRect();
         const inViewport = rect.top < window.innerHeight && rect.bottom > 0;
-        
         if (inViewport) {
             if (e.key === 'ArrowLeft') {
                 nextSlide();
@@ -2673,10 +3256,52 @@ function initHeroSlider() {
         }
     });
 
-    // Init first progress bar and timer
-    resetProgressLines();
-    startProgressLine(0);
+    // Init timer
     startTimer();
+}
+
+// Mobile Hamburger & Full-Screen Menu Toggle
+function initMobileMenu() {
+    const toggleBtn = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (!toggleBtn || !navMenu) return;
+
+    function closeMenu() {
+        navMenu.classList.remove('active');
+        toggleBtn.classList.remove('active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        document.documentElement.classList.remove('menu-open');
+    }
+
+    toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navMenu.classList.toggle('active');
+        toggleBtn.classList.toggle('active', isOpen);
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        document.documentElement.classList.toggle('menu-open', isOpen);
+    });
+
+    // Close mobile menu when clicking any link inside it
+    const menuLinks = navMenu.querySelectorAll('a');
+    menuLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            closeMenu();
+        });
+    });
+
+    // Close when clicking outside of the menu
+    document.addEventListener('click', (e) => {
+        if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !toggleBtn.contains(e.target)) {
+            closeMenu();
+        }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+            closeMenu();
+        }
+    });
 }
 
 // Initialize on DOM ready
@@ -2687,6 +3312,7 @@ function initFilterSliders() {
 
 // Initialize all DOM components
 function initAll() {
+    initMobileMenu();
     initFilterSliders();
     initHeroSlider();
 }

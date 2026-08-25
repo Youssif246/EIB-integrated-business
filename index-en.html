@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EIB — Elite Integrated Business | Construction & MEP Contracting</title>
+
+    <!-- Google Fonts - Outfit for primary typography & JetBrains Mono for technical coordinate metrics -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Shared Main Stylesheetheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Cinematic Blueprint Preloader -->
+    <div id="eibPreloader" class="eib-preloader">
+        <div class="preloader-panel preloader-panel-top"></div>
+        <div class="preloader-panel preloader-panel-bottom"></div>
+
+        <div class="preloader-content">
+            <!-- Grid lines overlay -->
+            <div class="preloader-blueprint-grid"></div>
+
+            <!-- Technical drawings details -->
+            <div class="preloader-tech-coords top-left">GRID_REF_X-01 / L = 2840.50m</div>
+            <div class="preloader-tech-coords bottom-right">COORDS: 24.8117° N / 46.6344° E</div>
+
+            <div class="preloader-logo-container">
+                <svg class="preloader-svg-logo" width="120" height="120" viewBox="0 0 120 120" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <!-- Red box outline drawing -->
+                    <rect class="blueprint-line rect-red-line" x="6" y="6" width="75" height="75" rx="12"
+                        stroke="var(--gold-primary)" stroke-width="1.5" fill="none" />
+                    <!-- Orange box outline drawing -->
+                    <rect class="blueprint-line rect-orange-line" x="39" y="39" width="75" height="75" rx="12"
+                        stroke="var(--gold-primary)" stroke-width="1.5" fill="none" />
+
+                    <!-- Solid color reveals -->
+                    <rect class="solid-fill fill-red" x="6" y="6" width="75" height="75" rx="12" fill="#e52b2b" />
+                    <rect class="solid-fill fill-orange" x="39" y="39" width="75" height="75" rx="12" fill="#f28f1c"
+                        fill-opacity="0.85" />
+                </svg>
+
+                <h2 class="preloader-logo-title">EIB</h2>
+                <h3 class="preloader-logo-subtitle">ELITE INTEGRATED BUSINESS</h3>
+            </div>
+
+            <!-- Horizontal Split Line -->
+            <div class="preloader-split-line"></div>
+        </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Header & Navigation -->
+    <header class="main-header" id="mainHeader">
+        <div class="container header-container">
+            <a href="#home" class="logo-area" aria-label="EIB Homepage">
+                <div class="logo-top-row">
+                    <svg class="logo-icon-svg" width="30" height="30" viewBox="0 0 40 40" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="25" height="25" rx="4" fill="#e52b2b" />
+                        <rect x="13" y="13" width="25" height="25" rx="4" fill="#f28f1c" fill-opacity="0.85" />
+                    </svg>
+                    <span class="logo-title">EIB</span>
+                </div>
+                <span class="logo-subtitle">ELITE INTEGRATED<br>BUSINESS</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="Full-Screen Navigation">
+                <!-- Architectural Blueprint Details Overlay -->
+                <div class="menu-blueprint-overlay">
+                    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="rgba(212, 175, 55, 0.04)" stroke-width="1" fill="none">
+                            <line x1="50" y1="120" x2="950" y2="120" stroke-dasharray="8 6" />
+                            <line x1="50" y1="880" x2="950" y2="880" stroke-dasharray="8 6" />
+                            <line x1="120" y1="50" x2="120" y2="950" stroke-dasharray="8 6" />
+                            <circle cx="880" cy="180" r="60" stroke-dasharray="4 4" />
+                            <circle cx="120" cy="820" r="40" stroke-dasharray="4 4" />
+                        </g>
+                        <text x="50" y="105" fill="rgba(212, 175, 55, 0.18)" font-family="monospace" font-size="10">GRID_REF_NAV-01 / L = 2840.50m</text>
+                        <text x="50" y="905" fill="rgba(255, 255, 255, 0.12)" font-family="monospace" font-size="9">EIB_NAV_SYSTEM_v2.0 | COORDS: 24.8117° N / 46.6344° E</text>
+                    </svg>
+                </div>
+
+                <div class="mobile-menu-inner">
+                    <!-- Branded Header -->
+                    <div class="mobile-menu-header">
+                        <div class="mobile-menu-brand">
+                            <svg class="logo-icon-svg" width="34" height="34" viewBox="0 0 40 40" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="2" width="25" height="25" rx="4" fill="#e52b2b" />
+                                <rect x="13" y="13" width="25" height="25" rx="4" fill="#f28f1c" fill-opacity="0.85" />
+                            </svg>
+                            <div class="mobile-brand-text">
+                                <span class="logo-title">EIB</span>
+                                <span class="logo-subtitle">ELITE INTEGRATED BUSINESS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation List -->
+                    <ul class="mobile-nav-list">
+                        <li><a href="#home" class="active"><span class="nav-label">Home</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a></li>
+                        <li><a href="#about"><span class="nav-label">About</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a></li>
+                        <li><a href="#org-chart"><span class="nav-label">Org Chart</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a></li>
+                        <li><a href="#services"><span class="nav-label">Services</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a></li>
+                        <li><a href="#sectors"><span class="nav-label">Sectors</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a></li>
+                        <li><a href="#projects"><span class="nav-label">Projects</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a></li>
+                        <li><a href="#quality-safety"><span class="nav-label">Quality & Safety</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a></li>
+                        <li><a href="#credentials"><span class="nav-label">Credentials</span><i class="fa-solid fa-chevron-right nav-arrow"></i></a></li>
+                        <li class="lang-switch-item desktop-lang-switch"><a href="index.html" class="lang-switch-link"><i class="fa-solid fa-globe"></i> العربية</a></li>
+                    </ul>
+
+                    <!-- Utility Area (Language Control & Contact CTA) -->
+                    <div class="mobile-menu-footer">
+                        <div class="mobile-utility-row">
+                            <a href="index.html" class="lang-switch-control" aria-label="Switch to Arabic">
+                                <i class="fa-solid fa-globe"></i>
+                                <span class="lang-text"><strong class="active-lang">English</strong> <span class="lang-divider">|</span> العربية</span>
+                            </a>
+                        </div>
+                        <a href="#contact" class="btn btn-gold btn-mobile-cta">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="header-cta">
+                <a href="#contact" class="btn btn-gold btn-header">Contact Us</a>
+                <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <!-- Cinematic Background Slider -->
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <div class="hero-slide-img" data-bg="assets/hero_slider1.png"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-img" data-bg="assets/hero_slider2.png"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-img" data-bg="assets/hero_slider3.png"></div>
+            </div>
+            <div class="hero-slide">
+                <div class="hero-slide-img" data-bg="assets/hero_slider4.png"></div>
+            </div>
+        </div>
+        <!-- Dark Overlay -->
+        <div class="hero-slider-overlay"></div>
+
+        <div class="hero-grid-overlay"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Fine construction lines (gold) -->
+                <g stroke="rgba(212, 175, 55, 0.15)" stroke-width="0.75" fill="none">
+                    <!-- Main horizontal measurement line -->
+                    <line x1="100" y1="180" x2="1820" y2="180" stroke-dasharray="8 6" />
+                    <!-- Vertical axis on the right side -->
+                    <line x1="1600" y1="50" x2="1600" y2="950" />
+                    <!-- Measuring ticks and dimensions -->
+                    <line x1="100" y1="170" x2="100" y2="190" stroke-width="1.5" />
+                    <line x1="1820" y1="170" x2="1820" y2="190" stroke-width="1.5" />
+                    <circle cx="1600" cy="500" r="40" stroke-dasharray="3 3" />
+                    <circle cx="1600" cy="500" r="10" />
+                    <line x1="1540" y1="500" x2="1660" y2="500" />
+                    <line x1="1600" y1="440" x2="1600" y2="560" />
+                </g>
+                <!-- White details for contrast -->
+                <g stroke="rgba(255, 255, 255, 0.05)" stroke-width="0.5" fill="none">
+                    <line x1="300" y1="0" x2="300" y2="1000" />
+                    <line x1="1100" y1="0" x2="1100" y2="1000" />
+                </g>
+                <!-- Technical texts -->
+                <text x="960" y="165" fill="rgba(212, 175, 55, 0.35)" font-family="monospace" font-size="12"
+                    text-anchor="middle" letter-spacing="2">L = 2840.50m (DIM_X_AXIS)</text>
+                <text x="1620" y="480" fill="rgba(212, 175, 55, 0.3)" font-family="monospace"
+                    font-size="10">GRID_REF_A-1</text>
+                <text x="1620" y="515" fill="rgba(255, 255, 255, 0.25)" font-family="monospace" font-size="10">COORDS:
+                    24.8117° N / 46.6344° E</text>
+            </svg>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-layout">
+                <!-- Content Column -->
+                <div class="hero-content animate-left">
+                    <span class="hero-badge">
+                        <span class="badge-dot"></span>
+                        Your Leading Construction & MEP Partner in the Kingdom
+                    </span>
+                    <h1 class="hero-title">
+                        Building with Confidence. <br class="mobile-only-br"> <span class="gold-text-accent">Delivering
+                            with Precision.</span>
+                    </h1>
+                    <h2 class="hero-subtitle">
+                        Construction & Electromechanical Contracting
+                    </h2>
+                    <div class="hero-actions">
+                        <a href="#services" class="btn btn-gold btn-lg">Explore Our Services <i
+                                class="fa-solid fa-gears"></i></a>
+                        <a href="#contact" class="btn btn-outline btn-lg">Get a Quote <i
+                                class="fa-solid fa-file-invoice-dollar"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium image-preview thumbnails (no arrows — all visible) -->
+            <div class="hero-thumbnails-container" id="heroThumbnails">
+                <div class="hero-thumbnails-strip"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div id="heroLightbox" class="hero-lightbox" aria-hidden="true">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxCloseBtn" aria-label="Close">&times;</button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Previous">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <img id="lightboxImg" class="lightbox-image" src="" alt="Project Preview">
+            <button class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <div class="lightbox-counter" id="lightboxCounter"></div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding">
+        <div class="blueprint-grid-bg"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Structural details (gold) -->
+                <g stroke="rgba(212, 175, 55, 0.15)" stroke-width="0.75" fill="none">
+                    <line x1="300" y1="0" x2="300" y2="1000" />
+                    <line x1="1100" y1="0" x2="1100" y2="1000" />
+                    <rect x="150" y="200" width="280" height="600" stroke-dasharray="6 4" />
+                    <line x1="150" y1="200" x2="430" y2="800" />
+                    <line x1="430" y1="200" x2="150" y2="800" />
+                    <circle cx="290" cy="500" r="150" stroke-dasharray="3 3" />
+                </g>
+                <!-- White references -->
+                <g stroke="rgba(255, 255, 255, 0.05)" stroke-width="0.5" fill="none">
+                    <line x1="0" y1="350" x2="1920" y2="350" />
+                    <line x1="0" y1="750" x2="1920" y2="750" />
+                </g>
+                <text x="170" y="175" fill="rgba(212, 175, 55, 0.35)" font-family="monospace" font-size="11">PLAN VIEW:
+                    COL_SEC_D-4</text>
+                <text x="170" y="835" fill="rgba(255, 255, 255, 0.25)" font-family="monospace" font-size="10">SCALE:
+                    1:50</text>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="editorial-about-grid">
+                <!-- Info Column -->
+                <div class="about-info-col animate-left">
+                    <div class="section-badge-technical">
+                        <span class="badge-num">01</span>
+                        <span class="badge-label">OVERVIEW — ABOUT US</span>
+                    </div>
+                    <h2 class="section-headline">Engineering Leadership & Integrated Construction</h2>
+
+                    <div class="text-block-with-line">
+                        <p class="about-description">
+                            Elite Contracting (EIB) offers an integrated system of construction, electromechanical,
+                            finishing, and project management solutions, serving various residential, commercial,
+                            government, industrial, healthcare, and educational sectors, with a strict focus on quality,
+                            safety, on-time delivery, and maximizing project value.
+                        </p>
+                    </div>
+
+                    <div class="stats-editorial-layout" id="statsObserverTarget">
+                        <div class="stat-entry">
+                            <div class="stat-big-num" data-target="150" data-suffix="+">0</div>
+                            <div class="stat-meta">Vital Projects</div>
+                        </div>
+                        <div class="stat-entry">
+                            <div class="stat-big-num" data-target="10" data-suffix="+">0</div>
+                            <div class="stat-meta">Years of Experience</div>
+                        </div>
+                        <div class="stat-entry">
+                            <div class="stat-big-num" data-target="500" data-suffix="+">0</div>
+                            <div class="stat-meta">Satisfied Clients</div>
+                        </div>
+                        <div class="stat-entry">
+                            <div class="stat-big-num" data-target="2" data-suffix="M+">0</div>
+                            <div class="stat-meta">Safe Man-Hours</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic Column -->
+                <div class="about-graphic-col animate-right">
+                    <div class="curved-graphic-mask">
+                        <img src="assets/about_image.png" alt="EIB Engineering Vision" class="about-img">
+                        <div class="graphic-gold-contour"></div>
+                        <div class="metadata-floating-box">
+                            <span class="meta-title">EIB DESIGN HEADQUARTERS</span>
+                            <span class="meta-subtitle">PRECISE EXECUTION</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizational Structure Section -->
+    <section id="org-chart" class="org-chart-section section-padding">
+        <div class="blueprint-grid-bg"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1080" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(212, 175, 55, 0.08)" stroke-width="0.75" fill="none">
+                    <line x1="0" y1="120" x2="1920" y2="120" stroke-dasharray="10 6" />
+                    <line x1="0" y1="320" x2="1920" y2="320" stroke-dasharray="10 6" />
+                    <line x1="0" y1="520" x2="1920" y2="520" stroke-dasharray="10 6" />
+                    <line x1="960" y1="0" x2="960" y2="1080" stroke-dasharray="10 6" />
+                    <circle cx="960" cy="320" r="100" />
+                    <circle cx="960" cy="520" r="150" stroke-dasharray="5 5" />
+                </g>
+                <text x="50" y="100" fill="rgba(212, 175, 55, 0.2)" font-family="monospace" font-size="11">DWG REF:
+                    EIB_ORG_LAYOUT_V1</text>
+            </svg>
+        </div>
+
+        <div class="container relative-org-container">
+            <div class="section-header-editorial text-center animate-up">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">02</span>
+                    <span class="badge-label">STRUCTURE — ORGANIZATIONAL CHART</span>
+                </div>
+                <h2 class="section-headline">Contracting & Infrastructure Organizational Structure</h2>
+                <p class="section-sub-desc">
+                    An integrated organizational structure that ensures operational efficiency, quality control, and
+                    project delivery according to the highest standards of safety and compliance.
+                </p>
+            </div>
+
+            <!-- Leadership Nodes (Visual Tier) -->
+            <div class="org-leadership-tier animate-up d-none-mobile">
+                <!-- Board of Directors -->
+                <div class="org-leadership-node board-node">
+                    <div class="node-icon"><i class="fa-solid fa-users-gear"></i></div>
+                    <div class="node-info">
+                        <h3>Board of Directors</h3>
+                    </div>
+                </div>
+
+                <!-- Vertical Link -->
+                <div class="org-link-vertical"></div>
+
+                <!-- CEO -->
+                <div class="org-leadership-node ceo-node">
+                    <div class="node-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <div class="node-info">
+                        <h3>Chief Executive Officer</h3>
+                    </div>
+                </div>
+
+                <!-- Vertical Link -->
+                <div class="org-link-vertical"></div>
+
+                <!-- Executive Director -->
+                <div class="org-leadership-node director-node" id="directorNode">
+                    <div class="node-icon"><i class="fa-solid fa-building-user"></i></div>
+                    <div class="node-info">
+                        <h3>Executive Director - Contracting</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector SVG Canvas for Desktop -->
+            <div class="org-connector-svg-container d-none-mobile">
+                <svg id="orgConnectorSvg" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Lines drawn dynamically by JavaScript -->
+                </svg>
+            </div>
+
+            <!-- Desktop Map View (Grid of Nodes) -->
+            <div class="org-map-desktop d-none-mobile">
+                <div class="org-grid-row row-1" id="orgDesktopRow1">
+                    <!-- Dynamic Row 1 Nodes injected by JS -->
+                </div>
+                <div class="org-grid-row row-2" id="orgDesktopRow2">
+                    <!-- Dynamic Row 2 Nodes injected by JS -->
+                </div>
+            </div>
+
+            <!-- Mobile Interactive Accordion List -->
+            <div class="org-map-mobile d-none-desktop" id="orgMobileContainer">
+                <!-- Dynamic Accordions injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Node Details Modal -->
+    <div class="org-modal" id="orgNodeModal" role="dialog" aria-hidden="true">
+        <div class="org-modal-backdrop" id="orgModalBackdrop"></div>
+        <div class="org-modal-container">
+            <button class="org-modal-close" id="orgModalCloseBtn" aria-label="Close Details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="org-modal-header">
+                <div class="org-modal-badge" id="orgModalBadge">Department</div>
+                <h3 class="org-modal-title" id="orgModalTitle">Project Management</h3>
+                <span class="org-modal-subtitle" id="orgModalSubtitle">PMO</span>
+            </div>
+            <div class="org-modal-body">
+                <h4>Core Responsibilities & Functions:</h4>
+                <ul class="org-modal-list" id="orgModalList">
+                    <!-- Dynamic list items -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section section-padding bg-navy-secondary">
+        <div class="blueprint-grid-bg grid-fine"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(212, 175, 55, 0.15)" stroke-width="0.75" fill="none">
+                    <circle cx="960" cy="500" r="350" />
+                    <circle cx="960" cy="500" r="200" stroke-dasharray="8 4" />
+                    <line x1="960" y1="100" x2="960" y2="900" />
+                    <line x1="560" y1="500" x2="1360" y2="500" />
+                    <line x1="680" y1="220" x2="1240" y2="780" stroke-dasharray="4 4" />
+                    <line x1="1240" y1="220" x2="680" y2="780" stroke-dasharray="4 4" />
+                </g>
+                <g stroke="rgba(255, 255, 255, 0.05)" stroke-width="0.5" fill="none">
+                    <line x1="300" y1="0" x2="300" y2="1000" />
+                    <line x1="1600" y1="0" x2="1600" y2="1000" />
+                </g>
+                <text x="980" y="475" fill="rgba(212, 175, 55, 0.35)" font-family="monospace" font-size="12">RADIUS =
+                    350.00mm</text>
+                <text x="980" y="525" fill="rgba(255, 255, 255, 0.25)" font-family="monospace" font-size="11">ANGULAR
+                    ROTATION: 45° 00' 00"</text>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="section-header-editorial text-center">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">02</span>
+                    <span class="badge-label">CAPABILITIES — SERVICES</span>
+                </div>
+                <h2 class="section-headline inline-headline">Integrated Solutions for Every Stage of the Project</h2>
+                <p class="section-lead-subtitle">
+                    From planning and execution to operation and maintenance, we offer an integrated system of
+                    engineering, construction, and electromechanical services.
+                </p>
+            </div>
+
+            <!-- Interactive Services Explorer -->
+            <div class="services-explorer animate-up">
+                <!-- Left Navigation -->
+                <div class="explorer-nav-panel">
+                    <div class="category-tabs">
+                        <button class="cat-tab-btn active" data-category="const">General Construction</button>
+                        <button class="cat-tab-btn" data-category="mep">MEP Services</button>
+                        <button class="cat-tab-btn" data-category="finishing">Finishes & Fit-Out</button>
+                        <button class="cat-tab-btn" data-category="mgmt">Management & Specialty</button>
+                        <button class="cat-tab-btn" data-category="bridges">Bridges</button>
+                        <button class="cat-tab-btn" data-category="tunnels">Tunnels</button>
+                        <button class="cat-tab-btn" data-category="stormwater">Stormwater Drainage</button>
+                    </div>
+
+                    <!-- Services List -->
+                    <div class="services-list-container">
+                        <!-- Category 1: Construction -->
+                        <div class="services-sub-list active" id="list-const">
+                            <div class="service-list-item active" data-service="general-contract">
+                                <span class="service-idx">01</span>
+                                <span class="service-name">General Contracting</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="civil-const">
+                                <span class="service-idx">02</span>
+                                <span class="service-name">Civil & Structural Works</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="infra-const">
+                                <span class="service-idx">03</span>
+                                <span class="service-name">Infrastructure Works</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category 2: MEP -->
+                        <div class="services-sub-list" id="list-mep">
+                            <div class="service-list-item" data-service="mep-coordination">
+                                <span class="service-idx">04</span>
+                                <span class="service-name">MEP Coordination</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="electrical-works">
+                                <span class="service-idx">05</span>
+                                <span class="service-name">Electrical Works</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="hvac-works">
+                                <span class="service-idx">06</span>
+                                <span class="service-name">HVAC Works</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="plumbing-works">
+                                <span class="service-idx">07</span>
+                                <span class="service-name">Plumbing & Water Networks</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="fire-fighting">
+                                <span class="service-idx">08</span>
+                                <span class="service-name">Fire Fighting Systems</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category 3: Finishing -->
+                        <div class="services-sub-list" id="list-finishing">
+                            <div class="service-list-item" data-service="interior-finishes">
+                                <span class="service-idx">09</span>
+                                <span class="service-name">Interior Finishes</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="exterior-finishes">
+                                <span class="service-idx">10</span>
+                                <span class="service-name">Exterior Finishes & Facades</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category 4: Management -->
+                        <div class="services-sub-list" id="list-mgmt">
+                            <div class="service-list-item" data-service="project-mgmt">
+                                <span class="service-idx">11</span>
+                                <span class="service-name">Project Management</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="supply-chain">
+                                <span class="service-idx">12</span>
+                                <span class="service-name">Procurement & Supply Chain</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="qa-qc">
+                                <span class="service-idx">13</span>
+                                <span class="service-name">QA/QC Quality Control</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="hse-management">
+                                <span class="service-idx">14</span>
+                                <span class="service-name">HSE Safety Management</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="operation-maintenance">
+                                <span class="service-idx">15</span>
+                                <span class="service-name">Operations & Maintenance</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="value-eng">
+                                <span class="service-idx">16</span>
+                                <span class="service-name">Value Engineering</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category 5: Bridges -->
+                        <div class="services-sub-list" id="list-bridges">
+                            <div class="service-list-item" data-service="bridge-construction">
+                                <span class="service-idx">17</span>
+                                <span class="service-name">Concrete & Steel Bridge Execution</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-foundations">
+                                <span class="service-idx">18</span>
+                                <span class="service-name">Foundations, Piles & Abutments</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-girders">
+                                <span class="service-idx">19</span>
+                                <span class="service-name">Girders, Slabs & Superstructure</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-finishes">
+                                <span class="service-idx">20</span>
+                                <span class="service-name">Barriers, Expansion Joints & Waterproofing</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-coordination">
+                                <span class="service-idx">21</span>
+                                <span class="service-name">Associated Civil & MEP Coordination</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-management">
+                                <span class="service-idx">22</span>
+                                <span class="service-name">Execution Management & Quality / Safety</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="bridge-maintenance">
+                                <span class="service-idx">23</span>
+                                <span class="service-name">Rehabilitation, Maintenance & Upgrades</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category 6: Tunnels -->
+                        <div class="services-sub-list" id="list-tunnels">
+                            <div class="service-list-item" data-service="tunnel-excavation">
+                                <span class="service-idx">24</span>
+                                <span class="service-name">Excavation, Cutting & Shoring</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-lining">
+                                <span class="service-idx">25</span>
+                                <span class="service-name">Structural Concrete & Lining</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-waterproofing">
+                                <span class="service-idx">26</span>
+                                <span class="service-name">Waterproofing & Leak Protection</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-drainage">
+                                <span class="service-idx">27</span>
+                                <span class="service-name">Drainage Networks inside Tunnels</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-service-chambers">
+                                <span class="service-idx">28</span>
+                                <span class="service-name">Service Passages & Technical Chambers</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-systems">
+                                <span class="service-idx">29</span>
+                                <span class="service-name">Coordination with Ventilation & Lighting</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-safety">
+                                <span class="service-idx">30</span>
+                                <span class="service-name">Safety Systems & Emergency Exits</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="tunnel-maintenance">
+                                <span class="service-idx">31</span>
+                                <span class="service-name">Rehabilitation & Structural Maintenance</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Category 7: Stormwater -->
+                        <div class="services-sub-list" id="list-stormwater">
+                            <div class="service-list-item" data-service="stormwater-piping">
+                                <span class="service-idx">32</span>
+                                <span class="service-name">Stormwater Lines & Networks Execution</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-manholes">
+                                <span class="service-idx">33</span>
+                                <span class="service-name">Manholes & Inspection Chambers</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-catch-basins">
+                                <span class="service-idx">34</span>
+                                <span class="service-name">Water Catchments & Gully Pots</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-culverts">
+                                <span class="service-idx">35</span>
+                                <span class="service-name">Box & Pipe Culverts</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-channels">
+                                <span class="service-idx">36</span>
+                                <span class="service-name">Open & Closed Channels</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-earthworks">
+                                <span class="service-idx">37</span>
+                                <span class="service-name">Excavation, Backfilling & Restoration</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-connections">
+                                <span class="service-idx">38</span>
+                                <span class="service-name">Networks Connection to Outfalls</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-erosion-control">
+                                <span class="service-idx">39</span>
+                                <span class="service-name">Erosion Control & Flood Protection</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-testing">
+                                <span class="service-idx">40</span>
+                                <span class="service-name">Network Testing & Flow Efficiency</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                            <div class="service-list-item" data-service="stormwater-maintenance">
+                                <span class="service-idx">41</span>
+                                <span class="service-name">Cleaning, Maintenance & Rehabilitation</span>
+                                <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Display Showcase -->
+                <div class="explorer-display-panel">
+                    <div class="display-blueprint-mark">EIB / SPEC-SHEET</div>
+                    <div class="display-content-container">
+                        <div class="display-header">
+                            <span class="display-category-label" id="serviceDetailCat">General Contracting</span>
+                            <span class="display-index" id="serviceDetailIdx">01</span>
+                        </div>
+                        <h3 class="display-title" id="serviceDetailTitle">General Contracting</h3>
+                        <p class="display-description" id="serviceDetailDesc">
+                            We offer integrated contracting solutions starting from project studies and planning to
+                            execution and final delivery, with effective management of time, cost, quality, and
+                            multi-disciplinary coordination.
+                        </p>
+                        <div class="display-technical-labels">
+                            <span class="tech-item-pill">ISO COMPLIANCE</span>
+                            <span class="tech-item-pill">INTEGRATED BIM</span>
+                            <span class="tech-item-pill">PROJECT MANAGEMENT</span>
+                        </div>
+                    </div>
+                    <div class="display-image-container">
+                        <img src="assets/service_general.jpg" alt="EIB General Contracting" id="serviceDetailImg">
+                        <div class="display-image-overlay"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Accordion Version -->
+            <div class="services-mobile-accordion">
+                <!-- Accordion 1 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">General Construction <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="mobile-accordion-content active">
+                        <div class="mobile-service-card">
+                            <h4>General Contracting</h4>
+                            <p>We offer integrated contracting solutions starting from project studies and planning to
+                                execution and final delivery, with effective management of time, cost, quality, and
+                                multi-disciplinary coordination.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Civil & Structural Works</h4>
+                            <p>Execution of reinforced concrete works, steel structures, buildings, and associated civil
+                                works, in accordance with approved drawings, specifications, quality, and safety
+                                requirements.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Infrastructure Works</h4>
+                            <p>Execution of water, sewerage, utilities, road networks, external civil works, and
+                                facilities associated with projects and urban development.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Accordion 2 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">MEP Services <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="mobile-accordion-content">
+                        <div class="mobile-service-card">
+                            <h4>MEP Coordination</h4>
+                            <p>Execution and coordination of electrical, mechanical, and plumbing systems within an
+                                integrated system that ensures operational efficiency, ease of maintenance, and high
+                                execution quality.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Electrical Works</h4>
+                            <p>Execution of power, distribution, lighting, control panels, cable installations, and
+                                support systems in accordance with the project's technical specifications.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>HVAC Works</h4>
+                            <p>Design, execution, and installation of central air conditioning systems, ventilation,
+                                ductwork, and cooling units to achieve thermal comfort and operational efficiency.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Plumbing & Water Networks</h4>
+                            <p>Execution of water supply networks, drainage systems, pumps, tanks, and sanitary
+                                installations with high reliability and efficiency.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Fire Fighting Systems</h4>
+                            <p>Execution of automatic sprinkler networks, fire pumps, hose reels, and associated fire
+                                protection systems in compliance with technical specifications and NFPA codes.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Accordion 3 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">Finishes & Fit-Out <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="mobile-accordion-content">
+                        <div class="mobile-service-card">
+                            <h4>Interior Finishes</h4>
+                            <p>Execution of gypsum, paint, flooring, ceilings, decorations, woodwork, lighting, and
+                                interior details with a high level of quality and luxury.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Exterior Finishes & Facades</h4>
+                            <p>Execution of stone, cladding, glass, exterior painting, insulation, and architectural
+                                details to highlight the building's identity and improve its performance and appearance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Accordion 4 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">Management & Technical <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="mobile-accordion-content">
+                        <div class="mobile-service-card">
+                            <h4>Project Management</h4>
+                            <p>Integrated management covering planning, scheduling, coordination, monitoring, cost
+                                control, reporting, and progress tracking until final hand-over.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Procurement & Supply Chain</h4>
+                            <p>Managing material and equipment procurement, supplier qualification, submittals tracking,
+                                and delivery to ensure project continuity and minimize delays.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>QA/QC Quality Control</h4>
+                            <p>Implementing quality control plans, testing, documentation, and monitoring on-site works
+                                and materials to ensure compliance with drawings, specifications, and client
+                                requirements.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>HSE Safety Management</h4>
+                            <p>Managing construction site risks and enforcing safety and preventative procedures to
+                                protect workers, properties, and support a safe and orderly work environment.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Operations & Maintenance</h4>
+                            <p>Providing preventative and corrective maintenance and operation services for systems and
+                                facilities to support performance continuity and extend asset lifetime.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Value Engineering</h4>
+                            <p>Studying technical solutions and alternatives that help reduce costs and improve
+                                efficiency without affecting quality or core project performance requirements.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 5 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">Bridges <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="mobile-accordion-content">
+                        <div class="mobile-service-card">
+                            <h4>Concrete & Steel Bridge Execution</h4>
+                            <p>Construction and execution of bridges with various precast or cast-in-place concrete
+                                structures and high-efficiency steel structural bridges.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Foundations, Piles & Abutments</h4>
+                            <p>Drilling and executing deep foundations, piles, concrete abutments, and bridge piers to
+                                ensure structural stability and safe load transfers.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Girders, Slabs & Superstructure</h4>
+                            <p>Installing support girders of various weights and spans, and executing deck slabs to link
+                                the bridge structural parts.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Barriers, Expansion Joints & Waterproofing</h4>
+                            <p>Installing flexible expansion joints, safety side barriers, deck waterproofing to prevent
+                                leaks, and paving asphalt finishes.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Associated Civil & MEP Coordination</h4>
+                            <p>Integrating civil paths with electrical systems, road lighting, stormwater drainage
+                                networks, and service utility extensions on the bridge.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Execution Management & Quality / Safety</h4>
+                            <p>Full supervision of execution phases in accordance with international standards to ensure
+                                site safety, defined quality compliance, and schedule adherence.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Rehabilitation, Maintenance & Upgrades</h4>
+                            <p>Periodic inspection of bridge structures, treating concrete cracks, and maintaining
+                                expansion joints to raise operational efficiency and ensure public safety.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 6 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">Tunnels <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="mobile-accordion-content">
+                        <div class="mobile-service-card">
+                            <h4>Excavation, Cutting & Shoring</h4>
+                            <p>Execution of specialized tunnel excavation using cutting machinery and temporary shoring
+                                walls, with permanent stabilization of rock and soil layers.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Structural Concrete & Lining</h4>
+                            <p>Constructing the permanent tunnel concrete lining to protect the inner structure and
+                                ensure its structural stability against external pressures.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Waterproofing & Leak Protection</h4>
+                            <p>Installing advanced waterproofing membranes to handle groundwater leaks and protect
+                                reinforcement steel and tunnel operational systems.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Drainage Networks inside Tunnels</h4>
+                            <p>Executing integrated drainage systems and collection channels inside the tunnel to
+                                prevent water accumulation and maintain safe traffic flow.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Service Passages & Technical Chambers</h4>
+                            <p>Constructing emergency side passages and technical utility rooms required to house
+                                control panels, generators, and safety equipment.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Coordination with Ventilation & Lighting</h4>
+                            <p>Connecting and facilitating extensions for giant mechanical ventilation fans, specialized
+                                tunnel lighting, gas detection, and fire systems.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Safety Systems & Emergency Exits</h4>
+                            <p>Establishing safety systems, fire-resistant doors, escape routes, and emergency
+                                ventilation to protect tunnel users.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Rehabilitation & Structural Maintenance</h4>
+                            <p>Repairing damaged concrete structures, checking waterproofing systems, and maintaining
+                                drainage and ventilation to ensure long-term tunnel safety.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accordion 7 -->
+                <div class="mobile-accordion-group">
+                    <div class="mobile-accordion-header">Stormwater Drainage <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="mobile-accordion-content">
+                        <div class="mobile-service-card">
+                            <h4>Stormwater Lines & Networks Execution</h4>
+                            <p>Installing pipelines of various diameters and materials (such as reinforced concrete,
+                                HDPE) to drain stormwater and flood flows with high efficiency.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Manholes & Inspection Chambers</h4>
+                            <p>Constructing precast or cast-in-place concrete manholes to facilitate access and
+                                maintenance for the drainage network.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Water Catchments & Gully Pots</h4>
+                            <p>Installing vertical and horizontal catch basins (gully pots) on roads and courtyards to
+                                collect surface water quickly and efficiently.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Box & Pipe Culverts</h4>
+                            <p>Constructing large box culverts and pipe culverts to pass flood streams below roads and
+                                transport corridors.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Open & Closed Channels</h4>
+                            <p>Excavating and lining open channels with concrete to prevent soil erosion, or building
+                                closed channels to transfer large water flows.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Excavation, Backfilling & Restoration</h4>
+                            <p>Excavation works for laying pipes and culverts, backfilling in accordance with the Saudi
+                                Building Code, and road asphalt restoration.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Networks Connection to Outfalls</h4>
+                            <p>Connecting local stormwater drainage networks to approved outfall points, valleys, or
+                                public drainage mainlines.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Erosion Control & Flood Protection</h4>
+                            <p>Executing riprap erosion protection and retaining walls to protect drainage pathways and
+                                avoid irregular water pooling.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Network Testing & Flow Efficiency</h4>
+                            <p>Conducting flow, leakage, and hydrostatic tests to ensure all network components comply
+                                with specifications and operate efficiently.</p>
+                        </div>
+                        <div class="mobile-service-card">
+                            <h4>Cleaning, Maintenance & Rehabilitation</h4>
+                            <p>Removing sediments, soil, and waste from drainage networks, channels, catch basins, and
+                                manholes to guarantee readiness before the rainy season.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors Section -->
+    <section id="sectors" class="sectors-section section-padding">
+        <div class="blueprint-grid-bg"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(212, 175, 55, 0.15)" stroke-width="0.75" fill="none">
+                    <line x1="100" y1="100" x2="1820" y2="100" />
+                    <line x1="100" y1="50" x2="100" y2="950" />
+                    <line x1="400" y1="90" x2="400" y2="110" />
+                    <line x1="700" y1="90" x2="700" y2="110" />
+                    <line x1="1000" y1="90" x2="1000" y2="110" />
+                    <line x1="1300" y1="90" x2="1300" y2="110" />
+                    <line x1="1600" y1="90" x2="1600" y2="110" />
+                </g>
+                <text x="120" y="85" fill="rgba(212, 175, 55, 0.35)" font-family="monospace"
+                    font-size="11">SECTOR_AXIS_X_08</text>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="section-header-editorial text-center">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">03</span>
+                    <span class="badge-label">MARKETS — TARGET SECTORS</span>
+                </div>
+                <h2 class="section-headline">Sectors We Serve with Integrated Expertise</h2>
+                <p class="section-lead-subtitle">
+                    Specialized solutions designed to meet the unique requirements of each sector, in full compliance
+                    with technical standards and local regulations.
+                </p>
+            </div>
+
+            <!-- Editorial Interactive Sector Layout -->
+            <div class="sectors-editorial-explorer animate-up">
+                <!-- Sector List Navigation Slider Wrapper -->
+                <div class="sectors-nav-slider-wrapper">
+                    <button class="filter-nav-arrow filter-nav-arrow--prev" id="sectorScrollPrev"
+                        aria-label="Previous Sectors">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="filter-nav-track">
+                        <div class="sectors-nav-list" id="sectorsNavList">
+                            <div class="sector-nav-item active" data-sector="residential">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Residential Sector</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="commercial">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Commercial Sector</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="governmental">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Government Sector</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="industrial">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Industrial Sector</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="medical">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Healthcare Sector</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="educational">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Educational Sector</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="logistics">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Warehousing & Logistics</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="public-services">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Public Facilities & Utilities</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="airports">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Airports & Special Facilities</span>
+                            </div>
+                            <div class="sector-nav-item" data-sector="hospitality">
+                                <span class="sector-dot"></span>
+                                <span class="sector-nav-title">Hospitality & Hotels</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="filter-nav-arrow filter-nav-arrow--next" id="sectorScrollNext"
+                        aria-label="Next Sectors">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+                <!-- Sector Detailed Showcase -->
+                <div class="sectors-details-panel">
+                    <div class="panel-border-glow"></div>
+                    <div class="panel-image-holder">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&h=800&q=80"
+                            alt="Residential Sector" id="sectorImg">
+                        <div class="panel-image-overlay"></div>
+                    </div>
+                    <div class="panel-text-content">
+                        <span class="panel-tech-label" id="sectorTechLabel">SECTOR ANALYSIS — S-01</span>
+                        <h3 class="panel-title" id="sectorTitle">Residential Sector</h3>
+                        <p class="panel-description" id="sectorDesc">
+                            Execution of villas, residential complexes, and multi-unit buildings, including integrated
+                            civil, electromechanical, and premium finishing works.
+                        </p>
+                        <div class="panel-gold-foot-accent">EIB / BUILT WITH TRUST</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why EIB Section -->
+    <section class="why-eib-section section-padding bg-navy-secondary">
+        <div class="blueprint-grid-bg grid-fine"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Structural steel truss skeleton (gold) -->
+                <g stroke="rgba(212, 175, 55, 0.16)" stroke-width="1" fill="none">
+                    <path d="M 200 400 L 800 150 L 1400 400 L 1400 900 L 800 650 L 200 900 Z" />
+                    <path d="M 800 150 L 800 650" />
+                    <path d="M 200 400 L 800 400 L 1400 400" stroke-dasharray="6 4" stroke-width="0.75" />
+                    <line x1="200" y1="400" x2="800" y2="650" />
+                    <line x1="800" y1="400" x2="1400" y2="900" />
+                    <line x1="800" y1="150" x2="1400" y2="400" />
+                    <line x1="200" y1="400" x2="800" y2="150" />
+                </g>
+                <line x1="150" y1="400" x2="150" y2="900" stroke="rgba(255, 255, 255, 0.2)" stroke-width="0.75" />
+                <line x1="140" y1="400" x2="160" y2="400" stroke="rgba(255, 255, 255, 0.3)" stroke-width="1" />
+                <line x1="140" y1="900" x2="160" y2="900" stroke="rgba(255, 255, 255, 0.3)" stroke-width="1" />
+                <text x="120" y="650" fill="rgba(255, 255, 255, 0.3)" font-family="monospace" font-size="12"
+                    transform="rotate(-90 120 650)" text-anchor="middle">SPAN H = 50.00m</text>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="section-header-editorial text-center">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">04</span>
+                    <span class="badge-label">VALUES — WHY ELITE</span>
+                </div>
+                <h2 class="section-headline">Values of Construction Excellence</h2>
+            </div>
+
+            <!-- Large Editorial Statements -->
+            <div class="why-eib-grid animate-up">
+                <!-- Pillar 1 -->
+                <div class="pillar-editorial-card">
+                    <div class="pillar-line-accent"></div>
+                    <div class="pillar-header">
+                        <span class="pillar-num">01</span>
+                        <h3 class="pillar-title">Uncompromising Quality</h3>
+                    </div>
+                    <p class="pillar-desc">
+                        Commitment to superior quality and engineering precision in every phase of the project, from
+                        blueprint study to final hand-over.
+                    </p>
+                </div>
+                <!-- Pillar 2 -->
+                <div class="pillar-editorial-card">
+                    <div class="pillar-line-accent"></div>
+                    <div class="pillar-header">
+                        <span class="pillar-num">02</span>
+                        <h3 class="pillar-title">Precision in Execution</h3>
+                    </div>
+                    <p class="pillar-desc">
+                        Deep technical expertise and comprehensive on-site management that ensures civil and MEP details
+                        are executed with absolute technical and engineering accuracy.
+                    </p>
+                </div>
+                <!-- Pillar 3 -->
+                <div class="pillar-editorial-card">
+                    <div class="pillar-line-accent"></div>
+                    <div class="pillar-header">
+                        <span class="pillar-num">03</span>
+                        <h3 class="pillar-title">Sustainable Partnership</h3>
+                    </div>
+                    <p class="pillar-desc">
+                        We build long-term relationships with our clients through total transparency, integrity, and
+                        collaborative teamwork to successfully achieve project goals.
+                    </p>
+                </div>
+                <!-- Pillar 4 -->
+                <div class="pillar-editorial-card">
+                    <div class="pillar-line-accent"></div>
+                    <div class="pillar-header">
+                        <span class="pillar-num">04</span>
+                        <h3 class="pillar-title">On-Time Delivery</h3>
+                    </div>
+                    <p class="pillar-desc">
+                        Rigorous and efficient management of schedules and supply chains to guarantee that major
+                        projects are delivered on time and within budget constraints.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section section-padding">
+        <div class="blueprint-grid-bg"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(212, 175, 55, 0.15)" stroke-width="0.75" fill="none">
+                    <line x1="100" y1="900" x2="1820" y2="900" />
+                    <line x1="100" y1="880" x2="100" y2="920" stroke-width="1.5" />
+                    <line x1="1820" y1="880" x2="1820" y2="920" stroke-width="1.5" />
+                </g>
+                <text x="960" y="870" fill="rgba(212, 175, 55, 0.35)" font-family="monospace" font-size="11"
+                    text-anchor="middle">TOTAL PORTFOLIO DISTANCE = 1720.00m</text>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="section-header-editorial text-center">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">05</span>
+                    <span class="badge-label">PORTFOLIO — PREVIOUS WORKS</span>
+                </div>
+                <h2 class="section-headline">Projects We Are Proud to Have Executed</h2>
+                <p class="section-lead-subtitle">
+                    Selected examples of our work reflecting our engineering and construction excellence, and our
+                    capability to manage complex projects.
+                </p>
+            </div>
+
+            <!-- Architectural Filters -->
+            <div class="projects-filter-slider-wrapper text-center animate-up">
+                <button class="filter-nav-arrow filter-nav-arrow--prev" id="projectScrollPrev"
+                    aria-label="Previous Filters">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div class="filter-nav-track">
+                    <div class="projects-filter-bar" id="projectsFilterBar">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="medical">Healthcare</button>
+                        <button class="filter-btn" data-filter="educational">Education</button>
+                        <button class="filter-btn" data-filter="governmental">Government</button>
+                        <button class="filter-btn" data-filter="industrial_logistics">Industrial & Logistics</button>
+                        <button class="filter-btn" data-filter="residential_commercial">Residential &
+                            Commercial</button>
+                    </div>
+                </div>
+                <button class="filter-nav-arrow filter-nav-arrow--next" id="projectScrollNext"
+                    aria-label="Next Filters">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Asymmetric Editorial Gallery -->
+            <div class="projects-asymmetric-gallery animate-up">
+                <!-- Project 1 -->
+                <div class="project-item-wrapper large-span" data-category="medical">
+                    <div class="project-architectural-card">
+                        <div class="project-img-holder">
+                            <img src="assets/project2.jpg" alt="Madinah General Hospital" loading="lazy">
+                            <div class="project-img-darkener"></div>
+                        </div>
+                        <div class="project-details-overlay">
+                            <div class="proj-header">
+                                <span class="proj-badge">Healthcare / Government</span>
+                                <span class="proj-value">73,000,000 SAR</span>
+                            </div>
+                            <h3 class="proj-title">Madinah General Hospital - 500 Beds</h3>
+                            <p class="proj-meta">Owner: Ministry of Health • Role: MEP Subcontractor</p>
+                        </div>
+                        <div class="technical-corners">
+                            <span class="tc-1"></span><span class="tc-2"></span>
+                            <span class="tc-3"></span><span class="tc-4"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-item-wrapper" data-category="residential_commercial">
+                    <div class="project-architectural-card">
+                        <div class="project-img-holder">
+                            <img src="assets/project1.jpg" alt="Durrat Al Riyadh Villas" loading="lazy">
+                            <div class="project-img-darkener"></div>
+                        </div>
+                        <div class="project-details-overlay">
+                            <div class="proj-header">
+                                <span class="proj-badge">Commercial / Residential</span>
+                                <span class="proj-value">33,000,000 SAR</span>
+                            </div>
+                            <h3 class="proj-title">Durrat Al Riyadh Full Villas Construction</h3>
+                            <p class="proj-meta">Owner: Sheikh Saleh Kamel • Role: Main Subcontractor</p>
+                        </div>
+                        <div class="technical-corners">
+                            <span class="tc-1"></span><span class="tc-2"></span>
+                            <span class="tc-3"></span><span class="tc-4"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-item-wrapper" data-category="educational">
+                    <div class="project-architectural-card">
+                        <div class="project-img-holder">
+                            <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&h=800&q=80"
+                                alt="Najran Community College" loading="lazy">
+                            <div class="project-img-darkener"></div>
+                        </div>
+                        <div class="project-details-overlay">
+                            <div class="proj-header">
+                                <span class="proj-badge">Education / Government</span>
+                                <span class="proj-value">45,500,000 SAR</span>
+                            </div>
+                            <h3 class="proj-title">Najran Community College</h3>
+                            <p class="proj-meta">Owner: Ministry of Higher Education • Role: Subcontractor</p>
+                        </div>
+                        <div class="technical-corners">
+                            <span class="tc-1"></span><span class="tc-2"></span>
+                            <span class="tc-3"></span><span class="tc-4"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-item-wrapper" data-category="educational">
+                    <div class="project-architectural-card">
+                        <div class="project-img-holder">
+                            <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&h=800&q=80"
+                                alt="Aseer College of Technology" loading="lazy">
+                            <div class="project-img-darkener"></div>
+                        </div>
+                        <div class="project-details-overlay">
+                            <div class="proj-header">
+                                <span class="proj-badge">Education / Government</span>
+                                <span class="proj-value">2,000,000 SAR</span>
+                            </div>
+                            <h3 class="proj-title">Aseer College of Technology</h3>
+                            <p class="proj-meta">Owner: Technical & Vocational Training Corp • Role: Concrete Subcontractor</p>
+                        </div>
+                        <div class="technical-corners">
+                            <span class="tc-1"></span><span class="tc-2"></span>
+                            <span class="tc-3"></span><span class="tc-4"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-item-wrapper" data-category="governmental">
+                    <div class="project-architectural-card">
+                        <div class="project-img-holder">
+                            <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ecc?auto=format&fit=crop&w=1200&h=800&q=80"
+                                alt="Buraidah Court Complex" loading="lazy">
+                            <div class="project-img-darkener"></div>
+                        </div>
+                        <div class="project-details-overlay">
+                            <div class="proj-header">
+                                <span class="proj-badge">Facilities / Government</span>
+                                <span class="proj-value">1,819,000 SAR</span>
+                            </div>
+                            <h3 class="proj-title">Buraidah Court Complex (HVAC Supply)</h3>
+                            <p class="proj-meta">Owner: Ministry of Justice • Role: HVAC Subcontractor</p>
+                        </div>
+                        <div class="technical-corners">
+                            <span class="tc-1"></span><span class="tc-2"></span>
+                            <span class="tc-3"></span><span class="tc-4"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-item-wrapper large-span" data-category="industrial_logistics">
+                    <div class="project-architectural-card">
+                        <div class="project-img-holder">
+                            <img src="assets/project4.jpg" alt="General Factory in Dammam" loading="lazy">
+                            <div class="project-img-darkener"></div>
+                        </div>
+                        <div class="project-details-overlay">
+                            <div class="proj-header">
+                                <span class="proj-badge">Industrial & Logistics</span>
+                                <span class="proj-value">1,050,000 SAR</span>
+                            </div>
+                            <h3 class="proj-title">General Factory in Dammam (HVAC Works)</h3>
+                            <p class="proj-meta">Owner: General Factory • Role: HVAC Subcontractor</p>
+                        </div>
+                        <div class="technical-corners">
+                            <span class="tc-1"></span><span class="tc-2"></span>
+                            <span class="tc-3"></span><span class="tc-4"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality & Safety Section -->
+    <section id="quality-safety" class="quality-safety-section section-padding bg-navy-secondary">
+        <div class="blueprint-grid-bg grid-fine"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(212, 175, 55, 0.16)" stroke-width="1" fill="none">
+                    <rect x="500" y="100" width="920" height="700" />
+                    <rect x="520" y="120" width="880" height="660" stroke-dasharray="6 4" stroke-width="0.75" />
+                </g>
+                <path d="M 560 160 L 400 50" stroke="rgba(255, 255, 255, 0.2)" stroke-width="0.75" fill="none" />
+                <text x="380" y="40" fill="rgba(255, 255, 255, 0.3)" font-family="monospace" font-size="12"
+                    text-anchor="end">CONC_BEAM_REBAR_T1</text>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="section-header-editorial text-center">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">06</span>
+                    <span class="badge-label">STANDARDS — QUALITY & SAFETY</span>
+                </div>
+                <h2 class="section-headline">Quality & Safety at the Core of Every Project</h2>
+            </div>
+
+            <div class="quality-safety-grid animate-up">
+                <!-- QA / QC -->
+                <div class="standards-editorial-panel">
+                    <div class="standards-icon-box"><i class="fa-solid fa-award"></i></div>
+                    <div class="standards-panel-header">
+                        <span class="panel-tech-id">SPECIFICATION QA/QC</span>
+                        <h3>Quality Assurance & Quality Control</h3>
+                    </div>
+                    <p class="standards-panel-desc">
+                        At Elite Contracting, we implement rigorous quality control plans compliant with local and
+                        international codes. This includes periodic laboratory and on-site testing to verify material
+                        compliance, and documenting all execution steps to ensure defect-free project hand-overs.
+                    </p>
+                    <ul class="standards-features">
+                        <li><i class="fa-regular fa-circle-check"></i> Implementation of strict quality plans and
+                            continuous inspections on site.</li>
+                        <li><i class="fa-regular fa-circle-check"></i> Procuring and verifying materials from the best
+                            approved suppliers.</li>
+                        <li><i class="fa-regular fa-circle-check"></i> Accurate engineering documentation for each phase
+                            using BIM.</li>
+                    </ul>
+                </div>
+
+                <!-- HSE -->
+                <div class="standards-editorial-panel">
+                    <div class="standards-icon-box hse-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+                    <div class="standards-panel-header">
+                        <span class="panel-tech-id">SAFETY CODE HSE</span>
+                        <h3>Occupational Health, Safety & Environment</h3>
+                    </div>
+                    <p class="standards-panel-desc">
+                        Protecting human resources and the work environment is our absolute priority. We manage site
+                        risks preventatively, committing to personal protective equipment (PPE), emergency plans, and
+                        regular safety training, while minimizing construction waste to support a clean, sustainable
+                        environment.
+                    </p>
+                    <ul class="standards-features">
+                        <li><i class="fa-regular fa-circle-check"></i> Managing site hazards and enforcing strict
+                            preventative measures.</li>
+                        <li><i class="fa-regular fa-circle-check"></i> Regular safety training and full provision of
+                            Personal Protective Equipment (PPE) for workers.</li>
+                        <li><i class="fa-regular fa-circle-check"></i> Integrated environmental management to reduce
+                            industrial waste across all our sites.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates & Accreditations Section -->
+    <section id="credentials" class="credentials-section section-padding">
+        <div class="blueprint-grid-bg"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="rgba(212, 175, 55, 0.1)" stroke-width="0.75" fill="none">
+                    <circle cx="200" cy="200" r="150" stroke-dasharray="6 4" />
+                    <line x1="0" y1="200" x2="1920" y2="200" stroke-dasharray="10 10" />
+                    <line x1="200" y1="0" x2="200" y2="1000" stroke-dasharray="10 10" />
+                </g>
+                <text x="50" y="240" fill="rgba(212, 175, 55, 0.25)" font-family="monospace"
+                    font-size="11">REF_CREDENTIALS_GRID</text>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="section-header-editorial text-center animate-up">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">07</span>
+                    <span class="badge-label">CREDENTIALS — ACCREDITATIONS & CERTIFICATES</span>
+                </div>
+                <h2 class="section-headline">Official Certificates & Accreditations</h2>
+                <p class="section-sub-desc">
+                    We document our commitment to quality, compliance, and professional standards through a
+                    comprehensive set of official certificates, classifications, and accreditations.
+                </p>
+            </div>
+
+            <!-- Swiper Slider Wrapper -->
+            <div class="credentials-slider-container animate-up">
+                <div class="swiper-container credentials-swiper">
+                    <div class="swiper-wrapper" id="credentialsWrapper">
+                        <!-- Dynamic slides loaded by JS -->
+                    </div>
+                </div>
+
+                <!-- Custom Navigation Controls -->
+                <div class="slider-controls-wrapper">
+                    <button class="swiper-nav-btn swiper-button-prev-cred" aria-label="Previous Slide">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <div class="swiper-pagination-cred swiper-pagination-bullets"></div>
+                    <button class="swiper-nav-btn swiper-button-next-cred" aria-label="Next Slide">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta-section section-padding">
+        <div class="cta-backdrop-image">
+            <img src="assets/project3.jpg" alt="Have a construction project" class="cta-bg-img">
+            <div class="cta-bg-darkener"></div>
+            <div class="technical-drawing-overlay">
+                <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <g stroke="rgba(212, 175, 55, 0.12)" stroke-width="0.75" fill="none">
+                        <circle cx="960" cy="500" r="450" />
+                        <circle cx="960" cy="500" r="250" stroke-dasharray="10 6" />
+                        <line x1="0" y1="500" x2="1920" y2="500" stroke-dasharray="12 12" />
+                    </g>
+                </svg>
+            </div>
+        </div>
+        <div class="container relative-cta-container">
+            <div class="cta-editorial-box animate-up text-center">
+                <span class="cta-technical-label">EIB — BUSINESS ENGAGEMENT</span>
+                <h2 class="cta-headline">Have a Project in Mind? Let's Start Here.</h2>
+                <p class="cta-desc">
+                    We are pleased to listen to your project needs and deliver the right integrated solutions with
+                    efficiency and professionalism.
+                </p>
+                <div class="cta-actions">
+                    <a href="#contact" class="btn btn-gold btn-lg">Contact Us <i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://wa.me/966551715783" target="_blank" rel="noopener"
+                        class="btn btn-outline btn-lg btn-whatsapp">WhatsApp <i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="blueprint-grid-bg"></div>
+        <div class="technical-drawing-overlay">
+            <svg viewBox="0 0 1920 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Dimension lines connecting contact boxes -->
+                <g stroke="rgba(212, 175, 55, 0.12)" stroke-width="0.75" fill="none">
+                    <rect x="200" y="100" width="1520" height="800" />
+                    <line x1="200" y1="100" x2="1720" y2="900" stroke-dasharray="4 4" />
+                    <line x1="1720" y1="100" x2="200" y2="900" stroke-dasharray="4 4" />
+                </g>
+                <text x="220" y="130" fill="rgba(212, 175, 55, 0.3)" font-family="monospace" font-size="11">PLAN REF:
+                    CONT_DIR_LAYOUT</text>
+            </svg>
+        </div>
+        <div class="container">
+            <div class="section-header-editorial text-center">
+                <div class="section-badge-technical center-badge">
+                    <span class="badge-num">07</span>
+                    <span class="badge-label">CONTACT — GET IN TOUCH</span>
+                </div>
+                <h2 class="section-headline">Your Trusted Partner in Construction & Success</h2>
+            </div>
+
+            <div class="contact-layout-grid animate-up">
+                <!-- Info Column -->
+                <div class="contact-editorial-info">
+                    <div class="contact-tech-label">EIB HEADQUARTERS DIRECTORY</div>
+                    <h3>Official Contact Details</h3>
+                    <p class="contact-lead-text">Reach out to Elite Contracting's official channels for engineering
+                        consultations or to request a project quotation.</p>
+
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <div class="ci-icon"><i class="fa-solid fa-phone-volume"></i></div>
+                            <div class="ci-text">
+                                <h4>Phone & Mobile</h4>
+                                <p dir="ltr"><a href="tel:+966551715783">+966 55 171 5783</a></p>
+                                <p dir="ltr"><a href="tel:+966582026325">+966 58 202 6325</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="ci-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                            <div class="ci-text">
+                                <h4>Official Verified Email</h4>
+                                <p><a href="mailto:info@eliteintegrated.sa">info@eliteintegrated.sa</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="ci-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="ci-text">
+                                <h4>Office Location</h4>
+                                <p>Kingdom of Saudi Arabia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Column -->
+                <div class="contact-editorial-form-box">
+                    <h3>Send Your Inquiry</h3>
+                    <p>Please fill out the form below, and our engineering consultant will contact you within 24 working
+                        hours.</p>
+
+                    <form id="contactForm" novalidate class="custom-contact-form">
+                        <div class="form-row-group">
+                            <div class="form-input-container">
+                                <label for="name">Full Name *</label>
+                                <div class="form-input-wrapper">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="name" placeholder="Enter your full name" required>
+                                </div>
+                                <span class="error-msg" id="nameError">Please enter your full name</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row-group grid-split-2">
+                            <div class="form-input-container">
+                                <label for="email">Email Address *</label>
+                                <div class="form-input-wrapper">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="email" placeholder="example@mail.com" required>
+                                </div>
+                                <span class="error-msg" id="emailError">Please enter a valid email address</span>
+                            </div>
+
+                            <div class="form-input-container">
+                                <label for="phone">Mobile Number *</label>
+                                <div class="form-input-wrapper">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                    <input type="tel" id="phone" placeholder="05xxxxxxxx" required>
+                                </div>
+                                <span class="error-msg" id="phoneError">Please enter a valid mobile number</span>
+                            </div>
+                        </div>
+
+                        <div class="form-row-group">
+                            <div class="form-input-container">
+                                <label for="message">Project Details & Message *</label>
+                                <div class="form-input-wrapper text-area-align">
+                                    <i class="fa-regular fa-comment-dots"></i>
+                                    <textarea id="message" rows="4"
+                                        placeholder="Write your project details or inquiry here..." required></textarea>
+                                </div>
+                                <span class="error-msg" id="messageError">Please enter your message details</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-gold btn-block btn-lg" id="submitBtn">
+                            Send Request Now <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+
+                    <!-- Success State -->
+                    <div class="success-alert" id="successAlert">
+                        <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <h4>Your message has been sent successfully!</h4>
+                        <p>Thank you for contacting Elite Contracting. Our engineering team will review the details and
+                            get back to you shortly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-columns-grid">
+                <!-- Brand Column -->
+                <div class="footer-column brand-info-col">
+                    <a href="#home" class="logo-area" aria-label="EIB Homepage">
+                        <div class="logo-top-row">
+                            <svg class="logo-icon-svg" width="30" height="30" viewBox="0 0 40 40" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="2" width="25" height="25" rx="4" fill="#e52b2b" />
+                                <rect x="13" y="13" width="25" height="25" rx="4" fill="#f28f1c" fill-opacity="0.85" />
+                            </svg>
+                            <span class="logo-title">EIB</span>
+                        </div>
+                        <span class="logo-subtitle">ELITE INTEGRATED<br>BUSINESS</span>
+                    </a>
+                    <p class="footer-about-description">
+                        We are your trusted partner for executing major construction, MEP, and infrastructure projects
+                        in the Kingdom of Saudi Arabia with advanced engineering visions and rigorous quality standards.
+                    </p>
+                    <div class="footer-tagline-motto">Quality in Execution | Commitment to Deadlines | Partner in
+                        Success</div>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="footer-column links-col">
+                    <h3>Quick Access</h3>
+                    <ul class="footer-nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#org-chart">Org Chart</a></li>
+                        <li><a href="#services">Our Services</a></li>
+                        <li><a href="#sectors">Sectors</a></li>
+                        <li><a href="#projects">Our Projects</a></li>
+                        <li><a href="#quality-safety">Quality & Safety</a></li>
+                        <li><a href="#credentials">Credentials</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support Column -->
+                <div class="footer-column contact-col">
+                    <h3>Contact & Support</h3>
+                    <ul class="footer-contact-details">
+                        <li><i class="fa-solid fa-phone"></i>&lrm;+966 55 171 5783</li>
+                        <li><i class="fa-solid fa-envelope"></i> info@eliteintegrated.sa</li>
+                        <li><i class="fa-solid fa-location-dot"></i>Kingdom of Saudi Arabia</li>
+                    </ul>
+                    <div class="footer-social-wrapper">
+                        <h4>Follow Us</h4>
+
+                        <div class="footer-social-icons">
+                            <a href="https://www.facebook.com/profile.php?id=61590651866288" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+
+                            <a href="https://www.instagram.com/eliteintegratedbusiness/" aria-label="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-legal-bar text-center">
+                <p>&copy; 2026 Elite Contracting (EIB). All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to Top">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Floating WhatsApp Widget -->
+    <a href="https://wa.me/966551715783" target="_blank" rel="noopener" class="whatsapp-floating-widget"
+        aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Premium Image Lightbox -->
+    <div id="heroLightbox" class="hero-lightbox" aria-hidden="true" role="dialog">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-container">
+            <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close Lightbox">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="lightbox-content-wrapper">
+                <div class="lightbox-image-container">
+                    <img id="lightboxImg" src="" alt="EIB Hero Slider Detail">
+                </div>
+                <div class="lightbox-nav-controls">
+                    <div class="lightbox-arrows-row">
+                        <button class="lightbox-arrow prev-btn" id="lightboxPrevBtn" aria-label="Previous Image">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button class="lightbox-arrow next-btn" id="lightboxNextBtn" aria-label="Next Image">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="lightbox-counter" id="lightboxCounter">01 / 04</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="project-details-modal" aria-hidden="true" role="dialog">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-container">
+            <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-image-wrapper">
+                    <img id="modalProjectImg" src="" alt="">
+                    <div class="modal-image-overlay"></div>
+                </div>
+                <div class="modal-info-wrapper">
+                    <span class="modal-category" id="modalProjectCategory">Sector</span>
+                    <h3 class="modal-title" id="modalProjectTitle">Project Title</h3>
+
+                    <div class="modal-details-grid">
+                        <div class="modal-detail-item">
+                            <span class="detail-label"><i class="fa-solid fa-user-tie"></i> Client / Owner</span>
+                            <span class="detail-value" id="modalProjectOwner">-</span>
+                        </div>
+                        <div class="modal-detail-item">
+                            <span class="detail-label"><i class="fa-solid fa-building-user"></i> Role</span>
+                            <span class="detail-value" id="modalProjectRole">-</span>
+                        </div>
+                        <div class="modal-detail-item">
+                            <span class="detail-label"><i class="fa-solid fa-coins"></i> Value</span>
+                            <span class="detail-value price-highlight" id="modalProjectValue">-</span>
+                        </div>
+                        <div class="modal-detail-item" id="modalProjectLocationContainer">
+                            <span class="detail-label"><i class="fa-solid fa-location-dot"></i> Location</span>
+                            <span class="detail-value" id="modalProjectLocation">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GSAP Core & ScrollTrigger Plugin CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

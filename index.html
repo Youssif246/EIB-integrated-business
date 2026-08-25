@@ -35,31 +35,35 @@
     <div id="eibPreloader" class="eib-preloader">
         <div class="preloader-panel preloader-panel-top"></div>
         <div class="preloader-panel preloader-panel-bottom"></div>
-        
+
         <div class="preloader-content">
             <!-- Grid lines overlay -->
             <div class="preloader-blueprint-grid"></div>
-            
+
             <!-- Technical drawings details -->
             <div class="preloader-tech-coords top-left">GRID_REF_X-01 / L = 2840.50m</div>
             <div class="preloader-tech-coords bottom-right">COORDS: 24.8117° N / 46.6344° E</div>
-            
+
             <div class="preloader-logo-container">
-                <svg class="preloader-svg-logo" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="preloader-svg-logo" width="120" height="120" viewBox="0 0 120 120" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
                     <!-- Red box outline drawing -->
-                    <rect class="blueprint-line rect-red-line" x="6" y="6" width="75" height="75" rx="12" stroke="var(--gold-primary)" stroke-width="1.5" fill="none" />
+                    <rect class="blueprint-line rect-red-line" x="6" y="6" width="75" height="75" rx="12"
+                        stroke="var(--gold-primary)" stroke-width="1.5" fill="none" />
                     <!-- Orange box outline drawing -->
-                    <rect class="blueprint-line rect-orange-line" x="39" y="39" width="75" height="75" rx="12" stroke="var(--gold-primary)" stroke-width="1.5" fill="none" />
-                    
+                    <rect class="blueprint-line rect-orange-line" x="39" y="39" width="75" height="75" rx="12"
+                        stroke="var(--gold-primary)" stroke-width="1.5" fill="none" />
+
                     <!-- Solid color reveals -->
                     <rect class="solid-fill fill-red" x="6" y="6" width="75" height="75" rx="12" fill="#e52b2b" />
-                    <rect class="solid-fill fill-orange" x="39" y="39" width="75" height="75" rx="12" fill="#f28f1c" fill-opacity="0.85" />
+                    <rect class="solid-fill fill-orange" x="39" y="39" width="75" height="75" rx="12" fill="#f28f1c"
+                        fill-opacity="0.85" />
                 </svg>
-                
+
                 <h2 class="preloader-logo-title">EIB</h2>
                 <h3 class="preloader-logo-subtitle">ELITE INTEGRATED BUSINESS</h3>
             </div>
-            
+
             <!-- Horizontal Split Line -->
             <div class="preloader-split-line"></div>
         </div>
@@ -83,17 +87,62 @@
                 <span class="logo-subtitle">ELITE INTEGRATED<br>BUSINESS</span>
             </a>
 
-            <nav class="nav-menu" id="navMenu">
-                <ul>
-                    <li><a href="#home" class="active">الرئيسية</a></li>
-                    <li><a href="#about">من نحن</a></li>
-                    <li><a href="#org-chart">الهيكل التنظيمي</a></li>
-                    <li><a href="#services">خدماتنا</a></li>
-                    <li><a href="#sectors">القطاعات</a></li>
-                    <li><a href="#projects">مشاريعنا</a></li>
-                    <li><a href="#quality-safety">الجودة والسلامة</a></li>
-                    <li><a href="#credentials">الشهادات والاعتمادات</a></li>
-                </ul>
+            <nav class="nav-menu" id="navMenu" aria-label="قائمة التنقل">
+                <!-- Architectural Blueprint Details Overlay -->
+                <div class="menu-blueprint-overlay">
+                    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <g stroke="rgba(212, 175, 55, 0.04)" stroke-width="1" fill="none">
+                            <line x1="50" y1="120" x2="950" y2="120" stroke-dasharray="8 6" />
+                            <line x1="50" y1="880" x2="950" y2="880" stroke-dasharray="8 6" />
+                            <line x1="880" y1="50" x2="880" y2="950" stroke-dasharray="8 6" />
+                            <circle cx="120" cy="180" r="60" stroke-dasharray="4 4" />
+                            <circle cx="880" cy="820" r="40" stroke-dasharray="4 4" />
+                        </g>
+                        <text x="950" y="105" text-anchor="end" fill="rgba(212, 175, 55, 0.18)" font-family="monospace" font-size="10">GRID_REF_NAV-01 / L = 2840.50m</text>
+                        <text x="950" y="905" text-anchor="end" fill="rgba(255, 255, 255, 0.12)" font-family="monospace" font-size="9">EIB_NAV_SYSTEM_v2.0 | COORDS: 24.8117° N / 46.6344° E</text>
+                    </svg>
+                </div>
+
+                <div class="mobile-menu-inner">
+                    <!-- Branded Header -->
+                    <div class="mobile-menu-header">
+                        <div class="mobile-menu-brand">
+                            <svg class="logo-icon-svg" width="34" height="34" viewBox="0 0 40 40" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="2" width="25" height="25" rx="4" fill="#e52b2b" />
+                                <rect x="13" y="13" width="25" height="25" rx="4" fill="#f28f1c" fill-opacity="0.85" />
+                            </svg>
+                            <div class="mobile-brand-text">
+                                <span class="logo-title">EIB</span>
+                                <span class="logo-subtitle">إيليت للمقاولات والإنشاءات</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation List -->
+                    <ul class="mobile-nav-list">
+                        <li><a href="#home" class="active"><span class="nav-label">الرئيسية</span><i class="fa-solid fa-chevron-left nav-arrow"></i></a></li>
+                        <li><a href="#about"><span class="nav-label">من نحن</span><i class="fa-solid fa-chevron-left nav-arrow"></i></a></li>
+                        <li><a href="#org-chart"><span class="nav-label">الهيكل التنظيمي</span><i class="fa-solid fa-chevron-left nav-arrow"></i></a></li>
+                        <li><a href="#services"><span class="nav-label">خدماتنا</span><i class="fa-solid fa-chevron-left nav-arrow"></i></a></li>
+                        <li><a href="#sectors"><span class="nav-label">القطاعات</span><i class="fa-solid fa-chevron-left nav-arrow"></i></a></li>
+                        <li><a href="#projects"><span class="nav-label">مشاريعنا</span><i class="fa-solid fa-chevron-left nav-arrow"></i></a></li>
+                        <li><a href="#quality-safety"><span class="nav-label">الجودة والسلامة</span><i class="fa-solid fa-chevron-left nav-arrow"></i></a></li>
+                        <li><a href="#credentials"><span class="nav-label">الشهادات والاعتمادات</span><i class="fa-solid fa-chevron-left nav-arrow"></i></a></li>
+                        <li class="lang-switch-item desktop-lang-switch"><a href="index-en.html" class="lang-switch-link"><i class="fa-solid fa-globe"></i> English</a></li>
+                    </ul>
+
+                    <!-- Utility Area (Language Control & Contact CTA) -->
+                    <div class="mobile-menu-footer">
+                        <div class="mobile-utility-row">
+                            <a href="index-en.html" class="lang-switch-control" aria-label="الانتقال إلى اللغة الإنجليزية">
+                                <i class="fa-solid fa-globe"></i>
+                                <span class="lang-text"><strong class="active-lang">العربية</strong> <span class="lang-divider">|</span> English</span>
+                            </a>
+                        </div>
+                        <a href="#contact" class="btn btn-gold btn-mobile-cta">تواصل معنا <i class="fa-solid fa-arrow-left"></i></a>
+                    </div>
+                </div>
             </nav>
 
             <div class="header-cta">
@@ -172,10 +221,6 @@
                     <h2 class="hero-subtitle">
                         إيليت للمقاولات الإنشائية والكهروميكانيكية
                     </h2>
-                    <p class="hero-lead">
-                        نحن شركة سعودية رائدة، نلتزم بتقديم حلول هندسية متكاملة وبناء البنية التحتية والمشروعات الصناعية
-                        والسكنية والخدمات الكهروميكانيكية بأعلى كفاءة ووفق الأكواد العالمية.
-                    </p>
                     <div class="hero-actions">
                         <a href="#services" class="btn btn-gold btn-lg">استكشف خدماتنا <i
                                 class="fa-solid fa-gears"></i></a>
@@ -185,35 +230,28 @@
                 </div>
             </div>
 
-            <!-- Slider Controls (Pagination & Arrows) -->
-            <div class="hero-slider-controls">
-                <button class="hero-slider-arrow prev-slide" aria-label="الشريحة السابقة">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </button>
-                <div class="hero-slider-indicators">
-                    <div class="indicator-item active" data-index="0">
-                        <span class="indicator-num">01</span>
-                        <div class="indicator-line"><span class="indicator-line-fill"></span></div>
-                    </div>
-                    <div class="indicator-item" data-index="1">
-                        <span class="indicator-num">02</span>
-                        <div class="indicator-line"><span class="indicator-line-fill"></span></div>
-                    </div>
-                    <div class="indicator-item" data-index="2">
-                        <span class="indicator-num">03</span>
-                        <div class="indicator-line"><span class="indicator-line-fill"></span></div>
-                    </div>
-                    <div class="indicator-item" data-index="3">
-                        <span class="indicator-num">04</span>
-                        <div class="indicator-line"><span class="indicator-line-fill"></span></div>
-                    </div>
-                </div>
-                <button class="hero-slider-arrow next-slide" aria-label="الشريحة التالية">
-                    <i class="fa-solid fa-arrow-left"></i>
-                </button>
+            <!-- معاينة الصور المصغرة — بدون أسهم -->
+            <div class="hero-thumbnails-container" id="heroThumbnails">
+                <div class="hero-thumbnails-strip"></div>
             </div>
         </div>
     </section>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div id="heroLightbox" class="hero-lightbox" aria-hidden="true">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightboxCloseBtn" aria-label="إغلاق">&times;</button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="السابق">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+            <img id="lightboxImg" class="lightbox-image" src="" alt="معاينة المشروع">
+            <button class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="التالي">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div class="lightbox-counter" id="lightboxCounter"></div>
+        </div>
+    </div>
 
     <!-- About Section -->
     <section id="about" class="about-section section-padding">
@@ -1514,8 +1552,7 @@
                     نسعد بالاستماع إلى احتياجات مشروعك وتقديم الحلول المتكاملة المناسبة بكفاءة واحترافية.
                 </p>
                 <div class="cta-actions">
-                    <a href="#contact" class="btn btn-gold btn-lg">تواصل معنا الآن <i
-                            class="fa-solid fa-envelope"></i></a>
+                    <a href="#contact" class="btn btn-gold btn-lg">تواصل معنا <i class="fa-solid fa-envelope"></i></a>
                     <a href="https://wa.me/966551715783" target="_blank" rel="noopener"
                         class="btn btn-outline btn-lg btn-whatsapp">واتساب <i class="fa-brands fa-whatsapp"></i></a>
                 </div>
@@ -1728,6 +1765,32 @@
         aria-label="Chat on WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
+
+    <!-- Premium Image Lightbox -->
+    <div id="heroLightbox" class="hero-lightbox" aria-hidden="true" role="dialog">
+        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+        <div class="lightbox-container">
+            <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close Lightbox">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="lightbox-content-wrapper">
+                <div class="lightbox-image-container">
+                    <img id="lightboxImg" src="" alt="EIB Hero Slider Detail">
+                </div>
+                <div class="lightbox-nav-controls">
+                    <div class="lightbox-arrows-row">
+                        <button class="lightbox-arrow prev-btn" id="lightboxPrevBtn" aria-label="Previous Image">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <button class="lightbox-arrow next-btn" id="lightboxNextBtn" aria-label="Next Image">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="lightbox-counter" id="lightboxCounter">01 / 04</div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Project Details Modal -->
     <div id="projectModal" class="project-details-modal" aria-hidden="true" role="dialog">
